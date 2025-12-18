@@ -104,7 +104,7 @@ for (pair.test in rownames(PH.ANOVA)) {
 POST.HOC.Phodnoty
 
 
-# ** Funkce pro aoutomatizované znaménkové schéma (ručně napsané a z balíčku) ####
+# ** Funkce pro automatizované znaménkové schéma (ručně napsané a z balíčku) ####
 # *** Ručně napsané funkce (to co bychom dělali na papír) ####
 
 
@@ -119,7 +119,7 @@ tabulka.phodnot <- function(setrizene.typy, parove.testy.nazvy,
     colnames(POST.HOC.Phodnoty) <- setrizene.typy
     rownames(POST.HOC.Phodnoty) <- setrizene.typy
 
-    # smyčka přes všechny testy v post-hoc (řes názvy sloupců)
+    # smyčka přes všechny testy v post-hoc (přes názvy sloupců)
     for (i in seq_along(parove.testy.nazvy)) {
         pair.test <- parove.testy.nazvy[i]
         # kteří trpaslíci jsou přítomni v tomto párovém testu?

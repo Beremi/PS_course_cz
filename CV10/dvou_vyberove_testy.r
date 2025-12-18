@@ -9,7 +9,7 @@
 
 #
 #  1. Párová vs. dvouvýběrová data ####
-# - Párová data označují data, která jsou vstažena k dvěma měřením stejných entit ->
+# - Párová data označují data, která jsou vztažena k dvěma měřením stejných entit ->
 # datové sloupce jsou závislé.
 # - Pokud jsou nezávislé, jedná se o dvouvýběrový test.
 # - Pro párová data napočítáme rozdíl mezi sloupci (případně jinou funkci dle zadání) a
@@ -471,7 +471,7 @@ deprese.s %>%
 
 # alespoň orientačne zkontrolujeme podobnost rozdělení
 
-# vybereme si data pro jednodušší spracování
+# vybereme si data pro jednodušší zpracování
 
 neuro <- deprese.s$hodnoty[deprese.s$skupina == "neuro"]
 endo <- deprese.s$hodnoty[deprese.s$skupina == "endo"]

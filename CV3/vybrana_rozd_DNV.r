@@ -384,7 +384,7 @@ pnbinom(10 - k, k, pp) - dnbinom(10 - k, k, pp)
 pnbinom(10 - k, k, pp) - pnbinom(5 - k, k, pp)
 
 
-# **f)** Jaký je průměrný počet sloupců které musí hráž vyplnit dokud nevyhraje?
+# **f)** Jaký je průměrný počet sloupců které musí hráč vyplnit dokud nevyhraje?
 
 
 # X ~ NB(k = 1, p = pp)

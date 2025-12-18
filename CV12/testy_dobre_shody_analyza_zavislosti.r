@@ -26,7 +26,7 @@
 # ukázka viz příklad 1
 
 
-# * Test dobré shody pro spojitou náhodnou veličinu (případně diskrétní o nekonežném ####
+# * Test dobré shody pro spojitou náhodnou veličinu (případně diskrétní o nekonečném ####
 # počtu hodnot)
 # - musíme převést na tabulku s konečným počtem hodnot
 # - u diskrétní (např. poison) shlukneme od určitého  počtu kolonek např. 4,5,6,... na
@@ -98,7 +98,7 @@
 
 # * Povinný tvar asociační tabulky ####
 # - řádky označují možnosti nezávislé proměnné
-#     - první řádek je takzvaná exponovaná část populace (ta vystavena jevu který
+#     - první řádek je takzvaná exponovaná část populace (ta vystavena jevu, který
 # zkoumáme - např. kuřáci poku zkoumáme vliv kouření)
 #     - druhý řádek je neexponovaná část populace
 # - sloupce označují možnosti závislé proměnné
@@ -417,7 +417,7 @@ lsr::cramersV(kont.tab)
 # Test nezávislosti v kontingenční tabulce
 
 # H0: Data jsou nezávislá -> to jestli je jedinec muž nebo žena
-# neovlivní jeho pravděpodobnost, že budemít tetování
+# neovlivní jeho pravděpodobnost, že bude mít tetování
 # HA: negace H0 (existuje závislost)
 
 pom <- chisq.test(kont.tab)

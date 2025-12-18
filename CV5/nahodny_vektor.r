@@ -30,7 +30,7 @@ P
 sum(P)
 
 
-# nespoštějte tuto buňku 2krát, jinak si hodnotu zase nastavíte na 0,
+# nespouštějte tuto buňku 2krát, jinak si hodnotu zase nastavíte na 0,
 # víte proč?
 p_5_3 <- 1 - sum(P)
 P["5", "3"] <- p_5_3

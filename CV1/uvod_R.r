@@ -93,7 +93,7 @@ rbind(a, b)
 c(a, b)
 
 
-## definování matice
+# definování matice
 A <- matrix(c(3, 4, 6, 7, 3, 2), nrow = 2, ncol = 3)
 B <- matrix(c(3, 4, 6, 7, 3, 2), nrow = 2, ncol = 3, byrow = TRUE)
 C <- matrix(c(3, 4, 6, 7, 3, 2), nrow = 3, ncol = 2)
@@ -118,7 +118,7 @@ diag(4)
 diag(4, 2)
 
 
-## operace s maticemi - pozor na maticové násobení -> %*%
+# operace s maticemi - pozor na maticové násobení -> %*%
 A + B
 
 

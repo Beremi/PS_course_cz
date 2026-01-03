@@ -388,7 +388,7 @@ P_ANO_PC
 
 
 n <- 10000 # počet pokusů
-cena <- sample.int(n = 3, size = n, replace = TRUE) # náhdný výběr dveří
+cena <- sample.int(n = 3, size = n, replace = TRUE) # náhodný výběr dveří
 head(cena) # head vykresli prvních 6 prvků/řádků
 
 

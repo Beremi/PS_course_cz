@@ -101,7 +101,7 @@ t.test(data$data, mu = 105, alternative = "two.sided")$p.value
 
 # Výsledkem čistého testu významnosti je p-hodnota. Na jejím základě rozhodujeme o
 # zamítnutí či nezamítnutí $H_0$.
-# p-hodnota se dá chápat jako nejvyšší možná hladina váznamnosti, taková aby naše
+# p-hodnota se dá chápat jako nejvyšší možná hladina významnosti, taková aby naše
 # rozhodnutí bylo - nezamítám. Tedy IO/obor přijetí by obsahoval zkoumanou hodnotu:
 
 
@@ -479,7 +479,7 @@ sd(krouzky$hodnoty.bez, na.rm = TRUE) # sd a míry polohy zaokr. na tisíciny
 
 
 # * Příklad 5. ####
-# Firma TT udává, že 1% jejich rezistorů nesplňuje požadovaná kritéria. V testované
+# Firma TT udává, že 1 % jejich rezistorů nesplňuje požadovaná kritéria. V testované
 # dodávce 1000 ks bylo nalezeno 15 nevyhovujících rezistorů. Potvrzuje tento výsledek
 # tvrzení TT? Ověřte čistým testem významnosti.
 

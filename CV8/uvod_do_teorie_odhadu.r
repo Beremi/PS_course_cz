@@ -204,7 +204,7 @@ qqline(vyber)
 
 # exaktně test normality dat
 shapiro.test(vyber)$p.value
-# vysledná p-hodnota musím být větší než hl. výz. (př. 0.05)
+# vysledná p-hodnota musí být větší než hl. výz. (př. 0.05)
 
 
 # bodový odhad
@@ -235,7 +235,7 @@ hist(vyber, breaks = 5)
 # exaktně: test symetrie
 # install.packages("lawstat")
 lawstat::symmetry.test(vyber, boot = FALSE)$p.value
-# vysledná p-hodnota musím být větší než hl. výz. (př. 0.05)
+# vysledná p-hodnota musí být větší než hl. výz. (př. 0.05)
 
 
 # bodový odhad
@@ -304,7 +304,7 @@ qqline(vyber)
 
 # exaktně test normality dat
 shapiro.test(vyber)$p.value
-# vysledná p-hodnota musím být větší než hl. výz. (př. 0.05)
+# vysledná p-hodnota musí být větší než hl. výz. (př. 0.05)
 
 
 # bodový odhad
@@ -416,7 +416,7 @@ binom::binom.confint(n = celk_pocet, x = pocet_poz)
 #  Příklady ####
 # * Příklad 1. ####
 # Při kontrolních zkouškách 16 žárovek byl stanoven odhad střední hodnoty $\bar x$ = 3
-# 000 hodin a směrodatné odchylky s = 20 hodin jejich životnosti. Za předpokladu,že
+# 000 hodin a směrodatné odchylky s = 20 hodin jejich životnosti. Za předpokladu, že
 # životnost žárovky má normální rozdělení, určete 90% intervalový odhad pro parametry µ
 # a σ
 
@@ -522,7 +522,7 @@ x.bar - dol_q * s / sqrt(n) # horní mez IO
 
 
 # Odhadujeme podíl mužů s vyšší hladinou cholesterolu v celé populaci,
-# tj. pravděpodobnost,že náhodně vybraný muž bude mít vyšší hladinu cholesterolu
+# tj. pravděpodobnost, že náhodně vybraný muž bude mít vyšší hladinu cholesterolu
 
 n <- 200 # rozsah souboru
 x <- 120 # počet "úspěchů"
@@ -657,7 +657,7 @@ hist(data$cas_h)
 # tedy identifikované "OP" jsou ve skutečnosti "správná" data
 
 # můžeme jít rovnou bodový a intervalový odhad mediánu
-# tedy znaménkový test, exponentiální rozdělení není symetrické
+# tedy znaménkový test, exponenciální rozdělení není symetrické
 median(data$cas_h)
 # IO
 # install.packages("BSDA")

@@ -87,7 +87,7 @@ variace_opak(3, 4)
 # Příklad: Kolik různých slov lze vytvořit jako anagram z písmen slova "AUTOMAT"?
 
 
-permutace_opak <- function(vec_n) # vec_n je vektro počtů hodnot př.: vec_n = c(2,2,2,4,3)
+permutace_opak <- function(vec_n) # vec_n je vektor počtů hodnot př.: vec_n = c(2,2,2,4,3)
 {
     n <- sum(vec_n) # spočteme kolik máme hodnot celkem
     res_temp <- factorial(n) # jejich faktoriál = hodnota v čitateli

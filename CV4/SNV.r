@@ -73,7 +73,7 @@ plot(x, FX, type = "l") # vykreslit tečky (cex je velikost)
 
 f.dens <- function(x) {
     res <- 2 * x + 2
-    # pozor na x<-1 protože '<-' je v rku přiřazení
+    # pozor na x<-1 protože '<-' je v Rku přiřazení
     res[x < -1] <- 0 # 0 pro x<=0
     res[x > 0] <- 0 # 1 pro x>1
     return(res)

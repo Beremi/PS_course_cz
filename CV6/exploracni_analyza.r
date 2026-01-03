@@ -84,8 +84,8 @@ head(data)
 
 
 # cesta souboru může být relativní, absulutní nebo lze použít i URL
-# data <- read.csv2(file = "C:/Users/username/Documents/aku.csv")
 # data <- read.csv2(file = "./data/aku.csv")
+# data <- read.csv2(file = "C:/Users/username/Documents/aku.csv")
 # data <- read.csv2(file = "http://am-nas.vsb.cz/lit40/DATA/aku.csv")
 
 
@@ -399,7 +399,7 @@ head(a5)
 dataS %>% summarise(prum = mean(tok5), median = median(tok5))
 
 
-# *** seskupí hodnot do skupin podle zvolené proměnné (`group_by`) ####
+# *** seskupení hodnot do skupin podle zvolené proměnné (`group_by`) ####
 # - Výsledkem je tzv. `grouped_df` (tibble), který obsahuje informace o seskupení.
 # - Jedná se zejména o mezioperace, které nám umožní provádět další operace nad
 # seskupenými daty.
@@ -721,7 +721,7 @@ dataS$id <- seq_along(dataS$tok5)
 dataS <- dataS %>% mutate(id = row_number())
 head(dataS)
 
-# pro srovnán vykreslíme oba grafy s i bez OP
+# pro srovnání vykreslíme oba grafy s i bez OP
 boxplot(tok5 ~ vyrobce, dataS)
 
 
@@ -795,7 +795,7 @@ xfit <- seq(min(a5), max(a5), length = 100)
 # generování hodnot pro osu y
 yfit <- dnorm(xfit, mean = mean(a5), sd = sd(a5))
 
-# přidání křivky odhdu pomocí normálního rozdělení
+# přidání křivky odhadu pomocí normálního rozdělení
 lines(xfit, yfit, col = "blue", lwd = 2)
 # Takto kombinovaný graf může posloužit k vizuálnímu posouzení normality.
 

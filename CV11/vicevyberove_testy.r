@@ -37,7 +37,7 @@ head(data)
 
 
 boxplot(data$hodnota ~ data$typ)
-# pokud jsou k dispozici nějaká OP, budu je igrorovat
+# pokud jsou k dispozici nějaká OP, budu je ignorovat
 # (vím, že data jsou z normálního rozdělení!)
 # (vím i že mají stejný rozptyl)
 
@@ -494,7 +494,7 @@ s2
 
 max(s2$var) / min(s2$var)
 # Dle krabicového grafu a informace o poměru největšího a nejmenšího
-# rozptylů (<2) ze předpokládat shodu rozptylů.
+# rozptylů (<2) lze předpokládat shodu rozptylů.
 # (Kruskalův - Wallisův test má větší sílu testu, jsou-li data homosk.)
 
 
@@ -604,7 +604,7 @@ kruskal.test(trombin.s$hodnoty, trombin.s$skupina)
 # ovlivněn preparátem. -> mnohonásobné porovnávání
 
 
-# altP = T nastavuje p-hodnotu tak,aby se při rozhodování
+# altP = T nastavuje p-hodnotu tak, aby se při rozhodování
 # o statistické významnosti srovnávala s alfa
 # (defaultně: altp = FALSE, pak srovnáváme s alfa/2)
 

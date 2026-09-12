@@ -27,6 +27,10 @@
 # Pro sloupcový graf stačí `plot(..., type = "h")`. Distribuční funkci konečného rozdělení
 # vykreslíme pomocí `stepfun()`; vstupní hodnoty musí být seřazené a nesmějí se opakovat.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 graf_pravdepodobnosti <- function(hodnoty, pravdepodobnosti) {
   plot(hodnoty, pravdepodobnosti,
     type = "h", lwd = 2,

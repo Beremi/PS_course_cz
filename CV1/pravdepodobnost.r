@@ -70,6 +70,10 @@
 # Pro nezávislé jevy dosadíme $P(A\cap B)=P(A)P(B)$. Podmíněné pravděpodobnosti vyžadují kladný
 # jmenovatel.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 0.7 + 0.5 - 1
 (1 / 2)^10
 (3 / 6)^10

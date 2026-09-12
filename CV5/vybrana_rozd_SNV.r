@@ -8,7 +8,7 @@
 # ## Funkce pro práci s rozdělením
 #
 # | Prefix | Význam | Příklad |
-# |  |  |  |
+# | --- | --- | --- |
 # | `d` | Hustota $f(x)$, nikoli pravděpodobnost bodu | `dnorm(x, mean, sd)` |
 # | `p` | Distribuční funkce $P(X\leq x)$ | `pnorm(x, mean, sd)` |
 # | `q` | Kvantil: nejmenší $x$ s $F(x)\geq p$ | `qnorm(p, mean, sd)` |
@@ -29,6 +29,10 @@
 # & \text{pro } x \geq b \end{cases}$$
 # $$E(X) = \frac{a+b}{2}$$
 # $$D(X) = \frac{(b-a)^2}{12}$$
+
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
 
 # Hustota pravděpodobnosti f(x)
 a <- 2 # odkud

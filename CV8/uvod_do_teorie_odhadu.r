@@ -7,6 +7,10 @@
 #
 # ---
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 set.seed(123)
 suppressPackageStartupMessages(library(dplyr))
 alpha <- 0.05
@@ -411,7 +415,7 @@ for (system in unique(hraci$system)) {
 # testu.
 #
 # | Antigen | PCR pozitivní | PCR negativní |
-# |---|---:|---:|
+# | --- | ---: | ---: |
 # | Pozitivní | 231 | 1 |
 # | Negativní | 12 | 264 |
 #
@@ -419,7 +423,7 @@ for (system in unique(hraci$system)) {
 # 25 šlo o 202 pozitivních a 3 negativní výsledky antigenu. Leták uvádí:
 #
 # | Ukazatel | Odhad (%) | Uvedený 95% interval (%) |
-# |---|---:|---:|
+# | --- | ---: | ---: |
 # | Senzitivita | 95,06 | 91,57–97,15 |
 # | Specificita | 99,62 | 97,89–99,93 |
 # | Senzitivita při Ct ≤ 32 | 96,60 | 93,43–98,27 |

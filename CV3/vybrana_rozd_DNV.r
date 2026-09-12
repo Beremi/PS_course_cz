@@ -8,7 +8,7 @@
 # ## Funkce pro práci s rozdělením
 #
 # | Prefix | Význam | Příklad |
-# |  |  |  |
+# | --- | --- | --- |
 # | `d` | Pravděpodobnost jednotlivé hodnoty $P(X=x)$ | `dbinom(x, size, prob)` |
 # | `p` | Distribuční funkce $P(X\leq x)$ | `pbinom(x, size, prob)` |
 # | `q` | Nejmenší hodnota $x$, pro kterou $F(x)\geq p$ | `qbinom(p, size, prob)` |
@@ -25,6 +25,10 @@
 #
 # $$E(X) = n\pi, \quad D(X) = n\pi(1-\pi)$$
 # Pokusy jsou nezávislé a pravděpodobnost úspěchu je v každém z nich stejná.
+
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
 
 # Pravděpodobnostní funkce P(X = x)
 x <- 10 # hodnota, pro níž hledáme p-stní funkci

@@ -12,6 +12,10 @@
 # V(n,k) - variace bez opakování, první argument bude celkový počet entit, druhý argument velikost
 # výběru
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 variace <- function(n, k) {
   factorial(n) / factorial(n - k)
 }

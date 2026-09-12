@@ -7,6 +7,10 @@
 #
 # Nepovinný notebook ukazuje párová srovnání po ANOVĚ a Kruskalově–Wallisově testu.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 set.seed(123)
 suppressPackageStartupMessages(library(dplyr))
 data <- readxl::read_excel("data/snehurka.xlsx")

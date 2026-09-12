@@ -32,6 +32,10 @@
 # Příklad: Kolika způsoby může dopadnout závod (zlatá, stříbrná, bronzová medaile), soutěží-li 10
 # běžců?
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 # Funkce přijímá počet dostupných prvků n a velikost výběru k.
 variace <- function(n, k) {
   factorial(n) / factorial(n - k)

@@ -7,6 +7,10 @@
 #
 # ---
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 set.seed(123)
 suppressPackageStartupMessages(library(dplyr))
 alpha <- 0.05
@@ -186,7 +190,7 @@ for (promenna in c("odehrane_hod_2018", "odehrane_hod_2019", "narust")) {
 # ### Příklad 1 — Jednofaktorová ANOVA z agregovaných údajů
 #
 # | Skupina | Rozsah | Průměr | Výběrová směrodatná odchylka |
-# |---|---:|---:|---:|
+# | --- | ---: | ---: | ---: |
 # | 1 | 40 | 300 | 33 |
 # | 2 | 40 | 290 | 34 |
 # | 3 | 42 | 310 | 31 |

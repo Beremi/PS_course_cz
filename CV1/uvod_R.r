@@ -10,6 +10,10 @@
 #
 # ## Základní výpočty a datové typy
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 # jednoduché početní operace
 2 + 4
 5 / 2

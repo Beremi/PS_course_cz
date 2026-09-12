@@ -16,6 +16,10 @@
 # integrálu je v položce `$value`. Integrujeme pokud možno přímo přes nosič hustoty. Numerický
 # výpočet doplňuje ruční odvození, které je hlavním cílem cvičení.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 funkce <- function(x) x^2
 integrate(funkce, lower = -1, upper = 2)$value
 

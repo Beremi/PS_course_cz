@@ -20,6 +20,10 @@
 # $$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.$$
 # Parametr je počet stupňů volnosti. Vztah je přesný při uvedené normalitě a nezávislosti.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 n <- 5 # počet stupňů volnosti
 x <- seq(from = 0, to = 30, by = 0.01) # osa x
 fx <- dchisq(x = x, df = n) # hustota pravděpodobnosti chí-kvad. rozdělení

@@ -7,6 +7,10 @@
 #
 # ---
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 set.seed(123)
 suppressPackageStartupMessages(library(dplyr))
 alpha <- 0.05
@@ -149,7 +153,7 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 # ### Úloha 1 — Rodinný stav a vzdělání
 #
 # | Vzdělání | Svobodný | Ženatý | Rozvedený | Vdovec |
-# |---|---:|---:|---:|---:|
+# | --- | ---: | ---: | ---: | ---: |
 # | Bez maturity nebo nižší | 18 | 12 | 6 | 3 |
 # | S maturitou | 36 | 36 | 9 | 9 |
 # | Bakalářské | 21 | 45 | 9 | 9 |
@@ -314,7 +318,7 @@ data.frame(lambda, X2 = x2, df, p_hodnota = pchisq(x2, df, lower.tail = FALSE))
 # Výsledky měření rychlosti připojení jsou:
 #
 # | Připojení | Rychlost pod 18 | Rychlost nejméně 18 |
-# |---|---:|---:|
+# | --- | ---: | ---: |
 # | ADSL | 65 | 65 |
 # | SATELIT | 45 | 77 |
 #
@@ -354,7 +358,7 @@ test_pripojeni
 # ### Příklad 1 — Spravedlivost hrací kostky
 #
 # | Počet ok | 1 | 2 | 3 | 4 | 5 | 6 |
-# |---|---:|---:|---:|---:|---:|---:|
+# | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 # | Četnost | 979 | 1002 | 1015 | 980 | 1040 | 984 |
 
 # H0: Kostka je férová. (tedy všechny pravděpodobnosti jsou 1/6)
@@ -379,7 +383,7 @@ p_hodnota
 # ### Příklad 2 — Poissonův model se zadaným parametrem
 #
 # | Počet poruch | 0 | 1 | 2 | 3 | 4 |
-# |---|---:|---:|---:|---:|---:|
+# | --- | ---: | ---: | ---: | ---: | ---: |
 # | Četnost | 52 | 48 | 36 | 10 | 4 |
 
 # Úplně specifikovaný test
@@ -413,7 +417,7 @@ p_hodnota
 # ### Příklad 3 — Poissonův model s odhadnutým parametrem
 #
 # | Počet poruch | 0 | 1 | 2 | 3 | 4 |
-# |---|---:|---:|---:|---:|---:|
+# | --- | ---: | ---: | ---: | ---: | ---: |
 # | Četnost | 52 | 48 | 36 | 10 | 4 |
 
 # Neúplně specifikovaný test
@@ -595,7 +599,7 @@ pom
 # ### Příklad 6 — Spokojenost a místo pracoviště
 #
 # | Stupeň spokojenosti | Praha | Venkov |
-# |---|---:|---:|
+# | --- | ---: | ---: |
 # | Velmi spokojen | 15 | 40 |
 # | Spíše spokojen | 50 | 130 |
 # | Spíše nespokojen | 25 | 10 |

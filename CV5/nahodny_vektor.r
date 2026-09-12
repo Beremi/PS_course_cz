@@ -40,6 +40,10 @@
 #
 # - **g)** kovarianci a korelaci.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 x <- c(3, 5, 7)
 y <- c(1, 2, 3, 4)
 pravdepodobnosti <- matrix(c(

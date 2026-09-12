@@ -7,6 +7,10 @@
 #
 # ---
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 set.seed(123)
 suppressPackageStartupMessages(library(dplyr))
 alpha <- 0.05

@@ -13,6 +13,10 @@
 # V připraveném kontejneru jsou balíčky již nainstalované. V novém kernelu je pouze načteme. Pro
 # jednotlivou funkci z jiného balíčku použijeme zápis `balicek::funkce`.
 
+# Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
+pdf.options(bg = "white")
+par(bg = "white")
+
 set.seed(123)
 library(dplyr)
 

@@ -1,184 +1,131 @@
-# ......................................................................................
-# ....................................Náhodný vektor....................................
-# ..................Michal Béreš, Martina Litschmannová, Adéla Vrtková..................
-# ......................................................................................
+# Generováno z CV5/nahodny_vektor.ipynb. Upravujte zdrojový notebook.
 
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
 
-#  Příklad ze sbírky ####
-# Náhodný vektor $Z =(Y;X)^T$ má pravděpodobnostní funkci zadanou tabulkou
+# # Cvičení 5 — Náhodný vektor
 #
-# Obrázek viz sbírka úloh.
-# * a) Určete chybějící hodnotu sdružené pravděpodobnostní funkce, ####
+# Michal Béreš, Martina Litschmannová, Adéla Vrtková
+#
+# ## Sdružené rozdělení
+#
+# Pro vektor $Z=(Y,X)^T$ používáme $F_Z(y,x)=P(Y\leq y,X\leq x)$. Sdružené pravděpodobnosti jsou
+# nezáporné a jejich součet je jedna. Marginální rozdělení získáme součty přes druhou proměnnou.
+# Podmíněné pravděpodobnosti dělíme pravděpodobností podmínky, která musí být kladná.
+#
+# ## Původní ze sbírky
+#
+# ### Zadání
+#
+# Vektor $Z=(Y,X)^T$ má sdruženou pravděpodobnostní funkci:
+#
+# | $Y\backslash X$ | 3 | 5 | 7 |
+# | --- | ---: | ---: | ---: |
+# | 1 | 0,01 | 0,04 | 0,12 |
+# | 2 | 0,02 | 0,16 | 0,07 |
+# | 3 | 0,03 | ? | 0,06 |
+# | 4 | 0,25 | 0,05 | 0,01 |
+#
+# Určete
+#
+# - **a)** chybějící hodnotu,
+#
+# - **b)** sdruženou distribuční funkci,
+#
+# - **c)** marginální rozdělení,
+#
+# - **d)** podmíněné pravděpodobnosti a rozdělení,
+#
+# - **e)** základní charakteristiky X a Y,
+#
+# - **f)** $E(X\mid Y=2)$,
+#
+# - **g)** kovarianci a korelaci.
 
+x <- c(3, 5, 7)
+y <- c(1, 2, 3, 4)
+pravdepodobnosti <- matrix(c(
+  0.01, 0.04, 0.12,
+  0.02, 0.16, 0.07,
+  0.03, 0,    0.06,
+  0.25, 0.05, 0.01
+), nrow = 4, byrow = TRUE, dimnames = list(y, x))
+# Buňka je opakovatelná: chybějící pozici před dopočtem vyloučíme.
+pravdepodobnosti["3", "5"] <- 1 - sum(pravdepodobnosti[-3, ]) -
+  sum(pravdepodobnosti[3, -2])
+pravdepodobnosti
+sum(pravdepodobnosti)
 
-data <- c(
-    0.01, 0.04, 0.12,
-    0.02, 0.16, 0.07,
-    0.03, 0, 0.06,
-    0.25, 0.05, 0.01
+# ### b) Distribuční funkce
+#
+# Pro libovolné meze sečteme pravděpodobnosti v odpovídajících řádcích a sloupcích. V prvním
+# argumentu je mez pro Y.
+
+distribucni_funkce <- function(mez_y, mez_x) {
+  sum(pravdepodobnosti[y <= mez_y, x <= mez_x, drop = FALSE])
+}
+distribucni_funkce(2.8, 7.1)
+# Tabulka hladin: řádky (-Inf,1), [1,2), [2,3), [3,4), [4,Inf);
+# sloupce (-Inf,3), [3,5), [5,7), [7,Inf).
+hladiny <- matrix(0, nrow = 5, ncol = 4)
+meze_y <- c(0, 1, 2, 3, 4)
+meze_x <- c(2, 3, 5, 7)
+for (i in seq_along(meze_y)) {
+  for (j in seq_along(meze_x)) {
+    hladiny[i, j] <- distribucni_funkce(meze_y[i], meze_x[j])
+  }
+}
+hladiny
+
+# ### c) Marginální rozdělení
+
+p_x <- colSums(pravdepodobnosti)
+p_y <- rowSums(pravdepodobnosti)
+data.frame(x, p_x, distribucni_funkce = cumsum(p_x))
+data.frame(y, p_y, distribucni_funkce = cumsum(p_y))
+
+# ### d) Podmíněné pravděpodobnosti a rozdělení
+#
+# Určíme $P(Y>2{,}1\mid X<5{,}3)$, $P(X=5\mid Y=1)$ a obě celé podmíněné tabulky.
+
+sum(pravdepodobnosti[y > 2.1, x < 5.3]) / sum(pravdepodobnosti[, x < 5.3])
+pravdepodobnosti["1", "5"] / p_y["1"]
+p_x_podminene_y <- pravdepodobnosti
+p_y_podminene_x <- pravdepodobnosti
+for (i in seq_along(y)) {
+  p_x_podminene_y[i, ] <- pravdepodobnosti[i, ] / p_y[i]
+}
+for (j in seq_along(x)) {
+  p_y_podminene_x[, j] <- pravdepodobnosti[, j] / p_x[j]
+}
+p_x_podminene_y
+rowSums(p_x_podminene_y)
+p_y_podminene_x
+colSums(p_y_podminene_x)
+
+# ### e) Střední hodnoty a rozptyly
+
+stredni_hodnota_x <- sum(x * p_x)
+stredni_hodnota_y <- sum(y * p_y)
+rozptyl_x <- sum(x^2 * p_x) - stredni_hodnota_x^2
+rozptyl_y <- sum(y^2 * p_y) - stredni_hodnota_y^2
+c(
+  stredni_hodnota_x = stredni_hodnota_x, rozptyl_x = rozptyl_x,
+  stredni_hodnota_y = stredni_hodnota_y, rozptyl_y = rozptyl_y
 )
-P <- matrix(data, nrow = 3, ncol = 4) # případně byrow = ...
-X <- c(3, 5, 7)
-Y <- c(1, 2, 3, 4)
-dimnames(P) <- list(X, Y)
-P
 
+# ### f) Podmíněná střední hodnota
 
-sum(P)
+sum(x * p_x_podminene_y["2", ])
 
+# ### g) Kovariance a korelace
+#
+# Vypočteme E(XY) a odečteme součin středních hodnot. Korelace je kovariance dělená součinem
+# kladných směrodatných odchylek.
 
-# nespouštějte tuto buňku 2krát, jinak si hodnotu zase nastavíte na 0,
-# víte proč?
-p_5_3 <- 1 - sum(P)
-P["5", "3"] <- p_5_3
-P
-
-
-# * b) Určete distribuční funkci ####
-# **Pozor! Vektor Z je $(Y,X)^T$ tedy první parametr je hodnota Y a druhý hodnota X.**
-
-
-# F(2.8; 7.1)
-# = P(Y<2.8,X<7.1)
-P[X < 7.1, Y < 2.8]
-sum(P[X < 7.1, Y < 2.8])
-
-
-F_x <- matrix(rep(0, 4 * 5), nrow = 4, ncol = 5)
-dimnames(F_x) <- list(
-    c("(-inf,3>", "(3,5>", "(5,7>", "(7,inf)"),
-    c("(-inf,1>", "(1,2>", "(2,3>", "(3,4>", "(4,inf)")
-)
-F_x
-
-
-# projdeme řádky a sloupce, vždy si vezmeme jednu hodnotu
-# z příslušného řádku nebo sloupce
-x_vals <- c(3, 5, 7, 8)
-y_vals <- c(1, 2, 3, 4, 5)
-for (i in 1:4) {
-    for (j in 1:5) {
-        x <- x_vals[i]
-        y <- y_vals[j]
-        F_x[i, j] <- sum(P[X < x, Y < y])
-    }
+stredni_hodnota_xy <- 0
+for (i in seq_along(y)) {
+  for (j in seq_along(x)) {
+    stredni_hodnota_xy <- stredni_hodnota_xy + x[j] * y[i] * pravdepodobnosti[i, j]
+  }
 }
-F_x
-
-
-# * c) Určete marginální rozdělení ####
-
-
-P_x <- rowSums(P)
-P_x
-
-
-F_x <- c(0, cumsum(P_x))
-F_x
-
-
-P_y <- colSums(P)
-P_y
-
-
-F_y <- c(0, cumsum(P_y))
-F_y
-
-
-# * d) Podmíněné pravděpodobnosti a podmíněné pravděpodobnostní funkce $P(x|y), P(y|x)$ ####
-
-
-# P(Y > 2.1 | X < 5.3)
-#  = P(Y > 2.1 ∧ X < 5.3) / P(X < 5.3)
-sum(P[X < 5.3, Y > 2.1])
-sum(P[X < 5.3, ])
-sum(P[X < 5.3, Y > 2.1]) / sum(P[X < 5.3, ])
-
-
-# P(X = 5|Y = 1)
-# = P(X = 5 ∧ Y = 1) / P(Y = 1)
-P["5", "1"] / sum(P[, "1"])
-P["5", "1"] / sum(P_y["1"])
-
-
-# **$P(x|y)=\frac{P(X=x,Y=y)}{P_Y(y)}$**
-
-
-P_xy <- P # má to stejnou velikost, tak si ukradneme formátování
-X_lab <- c("3", "5", "7")
-Y_lab <- c("1", "2", "3", "4")
-for (x in X_lab) {
-    for (y in Y_lab) {
-        P_xy[x, y] <- P[x, y] / P_y[y]
-    }
-}
-P_xy
-colSums(P_xy)
-
-
-# **$P(y|x)$**
-
-
-P_yx <- P # má to stejnou velikost, tak si ukradneme formátování
-for (x in X_lab) {
-    for (y in Y_lab) {
-        P_yx[x, y] <- P[x, y] / P_x[x]
-    }
-}
-P_yx
-rowSums(P_yx)
-
-
-# * e) zákládní charakteristiky náhodných veličin X a Y ####
-
-
-E_X <- sum(X * P_x)
-E_X
-E_XX <- sum(X * X * P_x)
-D_X <- E_XX - E_X^2
-D_X
-
-
-E_Y <- sum(Y * P_y)
-E_Y
-E_YY <- sum(Y * Y * P_y)
-D_Y <- E_YY - E_Y^2
-D_Y
-
-
-# * f) podmíněná střední hodnota  E(X|Y = 2) ####
-
-
-# P(x|Y=2)
-P_xy[, "2"]
-E_X_Y2 <- sum(X * P_xy[, "2"])
-E_X_Y2
-
-
-# * g) kovariance a korelace ####
-
-
-X_Y <- P # matice kde v každé kolonce je hodnota x*y
-for (x in X) {
-    for (y in Y) {
-        X_Y[x == X, y == Y] <- x * y
-    }
-}
-X_Y
-
-
-# střední hodnota E(X*Y)
-E_XY <- sum(X_Y * P)
-E_XY
-
-
-# kovariance
-cov_XY <- E_XY - E_X * E_Y
-cov_XY
-
-
-# korelace
-cov_XY / sqrt(D_X * D_Y)
+kovariance <- stredni_hodnota_xy - stredni_hodnota_x * stredni_hodnota_y
+c(kovariance = kovariance, korelace = kovariance / sqrt(rozptyl_x * rozptyl_y))

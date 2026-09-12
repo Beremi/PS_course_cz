@@ -1,28 +1,148 @@
-# ......................................................................................
-# ........................Cvičení 2 - Diskrétní náhodná veličina........................
-# ..................Michal Béreš, Adéla Vrtková, Martina Litschmannová..................
-# ......................................................................................
+# Generováno z CV2/DNV.ipynb. Upravujte zdrojový notebook.
 
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
 
-#  Příklady ####
-# * Příklad 1. ####
-# Majitel servisního střediska nabídl prodejně automobilů, která si zřídila autopůjčovnu
-# své
-# služby. Za každý automobil zapůjčený jeho prostřednictvím obdrží od autopůjčovny 500,-
-# Kč.
-# Zároveň se však zavázal, že každý den investuje do údržby zapůjčených automobilů 800,-
-# Kč.
-# Počet automobilů zapůjčených prostřednictvím servisního střediska za 1 den je popsán
-# následující pravděpodobnostní funkcí:
-# Obrázek viz sbírka úloh.
+# # Cvičení 2 — Diskrétní náhodná veličina
+#
+# Michal Béreš, Adéla Vrtková, Martina Litschmannová
+#
+# ## Základní pojmy
+#
+# Náhodná veličina $X$ přiřazuje výsledkům pokusu reálná čísla (formálně jde o měřitelnou funkci).
+# Diskrétní veličina nabývá konečně nebo spočetně mnoha hodnot $x_i$. Pravděpodobnostní funkce je
+# $p(x_i)=P(X=x_i)$, kde $p(x_i)\geq0$ a $\sum_i p(x_i)=1$.
+#
+# V celém kurzu používáme **pravostrannou distribuční funkci**
+# $$F(x)=P(X\leq x)=\sum_{x_i\leq x}p(x_i).$$
+# Některé původní podklady používají $P(X<x)$. Při přepisu proto měníme otevřenost intervalů, nikoli
+# polohu skoků ani pravděpodobnosti jednotlivých hodnot.
+#
+# Střední hodnota a rozptyl jsou
+# $$E(X)=\sum_i x_i p(x_i),\qquad D(X)=E(X^2)-E(X)^2.$$
+# Směrodatná odchylka je $\sqrt{D(X)}$. Pro funkci $g$ platí $E(g(X))=\sum_i g(x_i)p(x_i)$, pokud
+# příslušný moment existuje. Modus je každá hodnota s maximální pravděpodobností; modů může být
+# více.
+#
+# ## Jednoduché grafy
+#
+# Pro sloupcový graf stačí `plot(..., type = "h")`. Distribuční funkci konečného rozdělení
+# vykreslíme pomocí `stepfun()`; vstupní hodnoty musí být seřazené a nesmějí se opakovat.
+
+graf_pravdepodobnosti <- function(hodnoty, pravdepodobnosti) {
+  plot(hodnoty, pravdepodobnosti,
+    type = "h", lwd = 2,
+    xlab = "x", ylab = "p(x)"
+  )
+  points(hodnoty, pravdepodobnosti, pch = 19)
+}
+graf_distribucni_funkce <- function(hodnoty, pravdepodobnosti) {
+  plot(stepfun(hodnoty, c(0, cumsum(pravdepodobnosti))),
+    xlab = "x", ylab = "F(x)", main = "Distribuční funkce"
+  )
+}
+
+# ## Doplňující úlohy
+#
+# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+#
+# Zdroj: `ps_doplnkove_priklady_DNV_ML` (PDF/DOCX), příklady 1–2 a odpovídající `skript_3`.
+#
+# ### 1. Hodinář
+#
+# Počet hodinek opravených za den má ve zdroji levostrannou distribuční funkci se skoky v bodech 5,
+# 6, 7, 8 a 9. V naší pravostranné konvenci totéž rozdělení zapíšeme
+# $$F(x)=\begin{cases}
+# 0,&x<5,\\
+# 0{,}1,&5\leq x<6,\\
+# 0{,}3,&6\leq x<7,\\
+# 0{,}7,&7\leq x<8,\\
+# 0{,}9,&8\leq x<9,\\
+# 1,&x\geq9.
+# \end{cases}$$
 #
 #
-# **1. a)**  Hodnota pravděpodobnostní funkce pro 5 automobilů byla špatně čitelná.
-# Určete ji:
+#
+# - **a)** Určete pravděpodobnost opravy právě deseti hodinek.
+#
+# - **b)** Určete pravděpodobnost opravy alespoň sedmi.
+#
+# - **c)** Určete střední hodnotu, směrodatnou odchylku a modus.
+#
+# - **d)** Hodinář si dá za odměnu $S=X^2$ dýňových semínek. Určete pravděpodobnostní funkci,
+# střední hodnotu, směrodatnou odchylku a modus $S$.
+#
+# **Postup.** Hmotnosti získáme rozdílem sousedních hladin distribuční funkce. Deset hodinek je mimo
+# obor možných hodnot.
 
+hodnoty <- 5:9
+pravdepodobnosti <- diff(c(0, 0.1, 0.3, 0.7, 0.9, 1))
+data.frame(hodnoty, pravdepodobnosti)
+sum(pravdepodobnosti[hodnoty == 10])
+sum(pravdepodobnosti[hodnoty >= 7])
+stredni_hodnota <- sum(hodnoty * pravdepodobnosti)
+rozptyl <- sum(hodnoty^2 * pravdepodobnosti) - stredni_hodnota^2
+c(stredni_hodnota = stredni_hodnota, smerodatna_odchylka = sqrt(rozptyl))
+hodnoty[pravdepodobnosti == max(pravdepodobnosti)]
+
+seminka <- hodnoty^2
+data.frame(seminka, pravdepodobnosti)
+stredni_hodnota_seminek <- sum(seminka * pravdepodobnosti)
+rozptyl_seminek <- sum(seminka^2 * pravdepodobnosti) - stredni_hodnota_seminek^2
+c(
+  stredni_hodnota = stredni_hodnota_seminek,
+  smerodatna_odchylka = sqrt(rozptyl_seminek)
+)
+seminka[pravdepodobnosti == max(pravdepodobnosti)]
+
+# ### 2. Novorozenecká žloutenka
+#
+# V modelu převzatém ze zadání má každý donošený novorozenec pravděpodobnost žloutenky 0,49.
+#
+# - **a)** Popište rozdělení indikátoru X (1 při výskytu, jinak 0), jeho střední hodnotu a
+# směrodatnou odchylku.
+#
+# - **b)** Pro šest nezávislých novorozenců určete rozdělení počtu Y s výskytem žloutenky, jeho
+# střední hodnotu, směrodatnou odchylku a modus.
+#
+# - **c)** Určete pravděpodobnost alespoň čtyř výskytů.
+#
+# **Postup.** X má alternativní rozdělení, Y binomické. Hodnotu 0,49 zde bereme jako zadaný parametr
+# početního modelu.
+
+pravdepodobnost <- 0.49
+x <- 0:1
+p_x <- c(1 - pravdepodobnost, pravdepodobnost)
+data.frame(x, p_x)
+c(
+  stredni_hodnota = pravdepodobnost,
+  smerodatna_odchylka = sqrt(pravdepodobnost * (1 - pravdepodobnost))
+)
+y <- 0:6
+p_y <- choose(6, y) * pravdepodobnost^y * (1 - pravdepodobnost)^(6 - y)
+data.frame(y, p_y)
+c(
+  stredni_hodnota = sum(y * p_y),
+  smerodatna_odchylka = sqrt(sum(y^2 * p_y) - sum(y * p_y)^2)
+)
+y[p_y == max(p_y)]
+sum(p_y[y >= 4])
+graf_pravdepodobnosti(y, p_y)
+
+# ## Původní ze sbírky
+
+# ### Příklad 1.
+# Majitel servisního střediska nabídl prodejně automobilů, která si zřídila autopůjčovnu své
+# služby. Za každý automobil zapůjčený jeho prostřednictvím obdrží od autopůjčovny 500,- Kč.
+# Zároveň se však zavázal, že každý den investuje do údržby zapůjčených automobilů 800,- Kč.
+# Počet automobilů zapůjčených prostřednictvím servisního střediska za 1 den je popsán následující
+# pravděpodobnostní funkcí:
+#
+# | x | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+# | --- | --- | --- | --- | --- | --- | --- | --- |
+# | p(x) | 0,01 | 0,40 | 0,25 | 0,15 | 0,10 | ? | 0,03 |
+#
+#
+#
+# **1. a)**  Hodnota pravděpodobnostní funkce pro 5 automobilů byla špatně čitelná. Určete ji:
 
 x <- c(0, 1, 2, 3, 4, 5, 6)
 p <- c(0.01, 0.40, 0.25, 0.15, 0.10, 0, 0.03)
@@ -31,291 +151,199 @@ round(1 - sum(p), digits = 2) # zaokrouhlíme na setiny
 p[6] <- round(1 - sum(p), digits = 2) # zápis pro x=5 je 6-tá pozice
 p
 
-
-# Pravděpodobnostní funkce
-pravd.f <- function(x, p) {
-    plot(x, p, # plná kolečka - v skutečných hodnotách
-        ylab = "p(x)", xaxt = "n", pch = 19, ylim = c(0, max(p)), main = "Pravdepodobnostni funkce"
-    )
-    lines(c(min(x) - 100, max(x) + 100), c(0, 0))
-    for (i in seq_along(x)) {
-        lines(c(min(x) - 100, max(x) + 100), c(p[i], p[i]),
-            type = "l", lty = 3, lwd = 0.5
-        ) # horizontální grid
-        lines(c(x[i], x[i]), c(-0.1, 1.1),
-            type = "l", lty = 3, lwd = 0.5
-        ) # vertikální grid
-    }
-    par(new = TRUE) # že chceme kreslit do jednoho grafu
-    plot(x, p * 0, # prázdná kolečka - tam kde je definovaná nenulová hodnota
-        ylab = "p(x)", xaxt = "n", ylim = c(0, max(p))
-    )
-    axis(1, at = x, labels = x) # nastavení hodnot na X
-    axis(4, at = p, labels = p, las = 2, cex.axis = 0.7, tck = -.01) # a Y
-}
-
-pravd.f(x, p)
+graf_pravdepodobnosti(x, p)
 
 # **1. b)**
-# Určete a zakreslete distribuční funkci náhodné veličiny X, která je definována jako
-# počet
+# Určete a zakreslete distribuční funkci náhodné veličiny X, která je definována jako počet
 # zapůjčených automobilů.
 
-
 p
-F_x <- cumsum(p)
-F_x
+distribucni_hodnoty <- cumsum(p)
+distribucni_hodnoty
 
-
-# Funkce pro výpočet a vykreslení distribuční funkce
-dist.f <- function(x, p) {
-    F_x <- cumsum(p)
-    F_ext <- c(0, F_x) # natáhneme F o 0 na začátku
-    length_int <- max(x) - min(x)
-    x_ext <- c(x[1] - 0.1 * length_int, x, x[length(x)] + 0.1 * length_int) # a x z obou stran
-
-
-    plot(x, F_x,
-        ylab = "F(x)", xaxt = "n", ylim = c(0, 1), # prazdná kolečka
-        type = "p", main = "Distribucni funkce"
-    )
-    par(new = TRUE) # že chceme kreslit do jednoho grafu
-    plot(x, F_ext[1:(length(F_ext) - 1)], # plná kolečka
-        ylab = "F(x)", xaxt = "n", ylim = c(0, 1), type = "p", pch = 19
-    )
-
-    for (i in 1:(length(x_ext) - 1)) {
-        lines(c(min(x) - 0.1 * length_int, max(x) + 0.1 * length_int),
-            c(F_ext[i], F_ext[i]),
-            type = "l", lty = 3, lwd = 0.5
-        ) # horizontální grid
-        lines(c(x_ext[i], x_ext[i]), c(-0.1, 1.1),
-            type = "l", lty = 3, lwd = 0.5
-        ) # vertikální grid
-        lines(x_ext[i:(i + 1)], c(F_ext[i], F_ext[i])) # graf - čáry
-    }
-    axis(1, at = x, labels = x) # nastavení hodnot na X
-    axis(4, at = F_x, labels = F_x, las = 2, cex.axis = 0.7, tck = -.01) # a Y
-}
-
-dist.f(x, p)
-
+graf_distribucni_funkce(x, p)
 
 # **1. c)**
-# Určete střední hodnotu, rozptyl, směrodatnou odchylku a modus počtu zapůjčených
-# automobilů během jednoho dne.
-
+# Určete střední hodnotu, rozptyl, směrodatnou odchylku a modus počtu zapůjčených automobilů během
+# jednoho dne.
 
 # Střední hodnota
 x * p
-EX <- sum(x * p)
-EX
-
+stredni_hodnota_x <- sum(x * p)
+stredni_hodnota_x
 
 # Rozptyl
-EX2 <- sum(x * x * p) # druhý obecný moment
-DX <- EX2 - EX^2
-DX
-
+druhy_moment <- sum(x * x * p) # druhý obecný moment
+rozptyl_x <- druhy_moment - stredni_hodnota_x^2
+rozptyl_x
 
 # Směrodatná odchylka
-sigma.X <- sqrt(DX)
-sigma.X
-
+odchylka_x <- sqrt(rozptyl_x)
+odchylka_x
 
 # modus
 x[which.max(p)]
 
 # **1. d)**
-# Určete pravděpodobnostní funkci a distribuční funkci náhodné veličiny $Z$, která je
-# definována jako zisk majitele servisu.
-
+# Určete pravděpodobnostní funkci a distribuční funkci náhodné veličiny $Z$, která je definována
+# jako zisk majitele servisu.
 
 z <- 500 * x - 800
 z
 
-
-pravd.f(z, p)
-
+graf_pravdepodobnosti(z, p)
 
 # Distribuční funkce
-dist.f(z, p)
-
+graf_distribucni_funkce(z, p)
 
 # **1. e)**
-# Určete střední hodnotu, směrodatnou odchylku a modus zisku majitele servisu ze
-# zapůjčených automobilů během jednoho dne.
-
+# Určete střední hodnotu, směrodatnou odchylku a modus zisku majitele servisu ze zapůjčených
+# automobilů během jednoho dne.
 
 # použijeme vzorec pro střední hodnotu a rozptyl
 # E(aX + b) = aE(X) + b
 # D(aX + b) = a^2D(X)
 
-EZ <- 500 * EX - 800
-EZ
+stredni_hodnota_z <- 500 * stredni_hodnota_x - 800
+stredni_hodnota_z
 
-DZ <- 500^2 * DX
-DZ
+rozptyl_z <- 500^2 * rozptyl_x
+rozptyl_z
 
-sigma.Z <- sqrt(DZ)
-sigma.Z
+odchylka_z <- sqrt(rozptyl_z)
+odchylka_z
 
 # modus
 z[which.max(p)]
 
-
 # **1. f)**
-# Určete pravděpodobnost, že v daný den nebude majitel autoservisu prodělávat (kladný
-# zisk).
-
+# Určete pravděpodobnost, že v daný den nebude majitel autoservisu prodělávat (kladný zisk).
 
 # příjem převýší výdaje, když je zisk kladný
 p
 z > 0
 sum(p[z > 0])
 
-# * Příklad č. 2 ####
+# ### Příklad č. 2
 # Pro distribuční funkci náhodné veličiny $X$ platí:
 #
 # $F(x)=\begin{cases}
-# 0   &      x \leq -1 \\
-# 0.3 & -1 < x \leq  0 \\
-# 0.7 &  0 < x \leq  1 \\
-# 1   & 1 < x
+# 0   &      x < -1 \\
+# 0.3 & -1 \leq x < 0 \\
+# 0.7 &  0 \leq x < 1 \\
+# 1   & 1 \leq x
 # \end{cases}$
 #
 # **2. a)**
-# Určete pravděpodobnostní funkci náhodné veličiny $X$, její střední hodnotu a
-# směrodatnou odchylku.
+# Určete pravděpodobnostní funkci náhodné veličiny $X$, její střední hodnotu a směrodatnou odchylku.
 
-
-F_x <- c(0, 0.3, 0.7, 1)
-F_x
+distribucni_hodnoty <- c(0, 0.3, 0.7, 1)
+distribucni_hodnoty
 x <- c(-1, 0, 1)
 x
 
-
-p <- diff(F_x)
+p <- diff(distribucni_hodnoty)
 x
 p
 
+graf_pravdepodobnosti(x, p)
 
-pravd.f(x, p)
-
-
-dist.f(x, p)
-
+graf_distribucni_funkce(x, p)
 
 # střední hodnota
-EX <- sum(x * p)
-EX
+stredni_hodnota_x <- sum(x * p)
+stredni_hodnota_x
 # rozptyl
-EX2 <- sum(x * x * p)
-DX <- EX2 - EX^2
-DX
+druhy_moment <- sum(x * x * p)
+rozptyl_x <- druhy_moment - stredni_hodnota_x^2
+rozptyl_x
 # směrodatná odchylka
-sigma.X <- sqrt(DX)
-sigma.X
+odchylka_x <- sqrt(rozptyl_x)
+odchylka_x
 
 # **2. b)**
 # Náhodná veličina $Y = 1 − 3X$, určete $P(y), F(y), E(Y), D(Y)$.
 
-
 y <- 1 - 3 * x
-pravd.f(y, p)
+graf_pravdepodobnosti(y, p)
 
-
-dist.f(y, p) # Nesmyslný výstup - čím je to způsobeno?
+# Před výpočtem distribuční funkce seřadíme hodnoty i jejich pravděpodobnosti.
 y
 p
 
-
 y
 sort(y)
-idx_sorted <- order(y) # funkce order vrátí indexy setřízeného pořadí
-idx_sorted
-y <- y[idx_sorted]
-p_y <- p[idx_sorted]
+poradi <- order(y) # funkce order vrátí indexy setřízeného pořadí
+poradi
+y <- y[poradi]
+p_y <- p[poradi]
 p_y
 
-
-dist.f(y, p_y)
-
+graf_distribucni_funkce(y, p_y)
 
 # zde stále můžeme použít vzorec pro střední hodnotu a rozptyl
 # E(aX + b) = aE(X) + b
 # D(aX + b) = a^2D(X)
 
-EY <- 1 - 3 * EX
-EY
+stredni_hodnota_y <- 1 - 3 * stredni_hodnota_x
+stredni_hodnota_y
 
-DY <- 3^2 * DX
-DY
+rozptyl_y <- 3^2 * rozptyl_x
+rozptyl_y
 
-sigma.Y <- sqrt(DY)
-sigma.Y
+odchylka_y <- sqrt(rozptyl_y)
+odchylka_y
 
 # **2. c)**
 # Náhodná veličina $W = 3X^2$, určete $P(w), F(w), E(W), D(W)$.
 
-
 w <- 3 * x * x
 w
 
-
-pravd.f(w, p)
-dist.f(w, p)
-
+# Transformace X^2 sloučí hodnoty -1 a 1. Nejprve jejich pravděpodobnosti sečteme.
+data.frame(w, p)
 
 # distribuční funkce opět vypadá rozbitě, máme duplicitní hodnoty ve w
 
 w
-w_uniq <- unique(w)
-w_uniq
-w_sorted <- sort(w_uniq)
-w_sorted
-
+ruzna_w <- unique(w)
+ruzna_w
+serazena_w <- sort(ruzna_w)
+serazena_w
 
 # ale jak se změní pravděpodobnosti?
-p_w <- w_sorted * 0 # inicializace pole o stejné velikosti
-for (i in seq_along(w_sorted)) {
-    p_w[i] <- sum(p[w == w_sorted[i]])
+p_w <- serazena_w * 0 # inicializace pole o stejné velikosti
+for (i in seq_along(serazena_w)) {
+  p_w[i] <- sum(p[w == serazena_w[i]])
 }
 p_w
 
-
-pravd.f(w_sorted, p_w)
-dist.f(w_sorted, p_w)
-
+graf_pravdepodobnosti(serazena_w, p_w)
+graf_distribucni_funkce(serazena_w, p_w)
 
 # charakteristiky
 
-EW <- sum(w_sorted * p_w)
-EW
+stredni_hodnota_w <- sum(serazena_w * p_w)
+stredni_hodnota_w
 
-DW <- sum(w_sorted * w_sorted * p_w) - EW^2
-DW
+rozptyl_w <- sum(serazena_w * serazena_w * p_w) - stredni_hodnota_w^2
+rozptyl_w
 
-sigma.W <- sqrt(DW)
-sigma.W
+odchylka_w <- sqrt(rozptyl_w)
+odchylka_w
 
-
-# * Příklad 3. ####
-# V dílně jsou dva stroje pracující nezávisle na sobě. Pravděpodobnost poruchy prvního
-# stroje
-# je 0,2, pravděpodobnost poruchy druhého stroje je 0,3. Náhodná veličina $X$ je
-# definována jako
+# ### Příklad 3.
+# V dílně jsou dva stroje pracující nezávisle na sobě. Pravděpodobnost poruchy prvního stroje
+# je 0,2, pravděpodobnost poruchy druhého stroje je 0,3. Náhodná veličina $X$ je definována jako
 # počet současně porouchaných strojů. Určete:
 #
 # **3. a)**
 # pravděpodobnostní funkci náhodné veličiny $X$,
 
-
 x <- c(0, 1, 2)
 x
 p1 <- 0.2
 p2 <- 0.3
-
 
 p <- x * 0
 # spočteme jednotlivé pravděpodobnosti počtu porouchaných strojů
@@ -326,31 +354,25 @@ p
 p[2] <- (1 - p1) * p2 + p1 * (1 - p2) # právě jeden - buď první nebo druhý
 p
 
-
 sum(p)
 
-
-pravd.f(x, p)
-
+graf_pravdepodobnosti(x, p)
 
 # **3. b)**
 # distribuční funkci náhodné veličiny $X$,
 
-
-dist.f(x, p)
-
+graf_distribucni_funkce(x, p)
 
 # **3. c)**
 # střední hodnotu a rozptyl náhodné veličiny $X$.
 
-
 # charakteristiky
-EX <- sum(x * p)
-EX
+stredni_hodnota_x <- sum(x * p)
+stredni_hodnota_x
 
-EX2 <- sum(x * x * p)
-DX <- EX2 - EX^2
-DX
+druhy_moment <- sum(x * x * p)
+rozptyl_x <- druhy_moment - stredni_hodnota_x^2
+rozptyl_x
 
-sigma.X <- sqrt(DX)
-sigma.X
+odchylka_x <- sqrt(rozptyl_x)
+odchylka_x

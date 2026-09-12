@@ -1,17 +1,28 @@
 {
-    "editor.fontFamily": "FiraCode Nerd Font Mono",
-    "editor.fontLigatures": true,
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "editor.rulers": [
+        100
+    ],
     "notebook.cellToolbarLocation": {
         "default": "right",
         "jupyter-notebook": "left"
     },
     "notebook.lineNumbers": "on",
-    "editor.inlineSuggest.enabled": true,
-    "workbench.colorTheme": "Default Light Modern",
+    "r.rpath.linux": "/usr/local/bin/R",
+    "r.lsp.diagnostics": true,
+    "r.lsp.max_completions": 100,
+    "r.sessionWatcher": true,
+    "r.bracketedPaste": true,
+    "[r]": {
+        "editor.defaultFormatter": "REditorSupport.r",
+        "editor.formatOnSave": false,
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+    },
     "workbench.editorAssociations": {
         "*.xlsx": "gc-excelviewer-excel-editor",
         "*.csv": "gc-excelviewer-csv-editor"
     },
-    "csv-preview.separator": ";",
-    "jupyter.themeMatplotlibPlots": false
+    "csv-preview.separator": ";"
 }

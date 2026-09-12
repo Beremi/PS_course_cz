@@ -1,21 +1,24 @@
-# ......................................................................................
-# ......................... Cvičení 7. Výběrové charakteristiky.........................
-# .................. Michal Béreš, Martina Litschmannová, Adéla Vrtková.................
-# ......................................................................................
+# Generováno z CV7/vyberove_charakteristiky.ipynb. Upravujte zdrojový notebook.
 
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
 
-#  1. Další vybraná spojitá rozdělení ####
+# # Cvičení 7 — Výběrové charakteristiky
 #
-# * $\chi^2$ - Chí-kvadrát rozdělení (Pearsonovo rozdělení) ####
+# Michal Béreš, Martina Litschmannová, Adéla Vrtková
 #
-# - **Použití**: při odhadu směrodatné odchylky (za použití výběrové)
-# - Má jediný parametr – **počet stupňů volnosti**
-# $$\frac{S^2}{\sigma^2} (n-1) \sim \chi^2_{n-1}$$
-# - $S$ je výběrová směrodatná odchylka
+# Rozlišíme rozdělení jednotlivého pozorování, výběrového průměru a součtu. Předpoklady modelu
+# určují, zda je výpočet přesný, nebo přibližný.
 
+# ## Rozdělení výběrových charakteristik
+#
+# Nechť $X_1,\ldots,X_n$ je nezávislý výběr ze stejného normálního rozdělení $N(\mu,\sigma^2)$, kde
+# $\sigma>0$ a $n\geq2$. Označíme $\bar X$ výběrový průměr a $S^2=\sum_i(X_i-\bar X)^2/(n-1)$
+# výběrový rozptyl.
+#
+# ### Chí-kvadrát rozdělení
+#
+# Pro odhady a testy rozptylu používáme vztah
+# $$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.$$
+# Parametr je počet stupňů volnosti. Vztah je přesný při uvedené normalitě a nezávislosti.
 
 n <- 5 # počet stupňů volnosti
 x <- seq(from = 0, to = 30, by = 0.01) # osa x
@@ -23,21 +26,18 @@ fx <- dchisq(x = x, df = n) # hustota pravděpodobnosti chí-kvad. rozdělení
 
 plot(x, fx, type = "l")
 
-
 Fx <- pchisq(q = x, df = n) # distrib. fce. chí-kvad. rozdělení
 
 plot(x, Fx, type = "l")
 
-
-# * $t$ - Studentovo rozdělení ####
+# ### Studentovo rozdělení
 #
-# - **Použití**: při odhadu střední hodnoty bez přesné znalosti rozptylu (pouze
-# výběrového rozptylu)
-# $$\frac{\bar{X} - \mu}{S} \sqrt{n} \sim t_{n-1}$$
-# - $\bar{X}$ je výběrový průměr
-# - $S$ je výběrová směrodatná odchylka
-# - S rostoucím počtem stupňů volnosti konverguje k normovanému normálnímu rozdělení.
-
+# Při neznámém rozptylu normální populace platí
+# $$\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.$$
+# Tento vztah využíváme při konstrukci intervalu spolehlivosti pro $\mu$ a při testování hypotéz.
+# Neznámou populační směrodatnou odchylku nelze prostě nahradit pozorovanou $S$ a tím určit přesné
+# rozdělení samotného $\bar X$. S rostoucím počtem stupňů volnosti se Studentovo rozdělení blíží
+# $N(0,1)$.
 
 n <- 5 # počet stupňů volnosti
 x <- seq(from = -3, to = 3, by = 0.01) # osa x
@@ -48,144 +48,249 @@ plot(x, fx, type = "l")
 fnorm <- dnorm(x, mean = 0, sd = 1) # hodnoty norm. normálního roz.
 lines(x, fnorm, col = "red") # do posledního grafu
 
-
-Fx <- pt(q = x, df = n) # hustota pravděpodobnosti studentova rozdělení
+Fx <- pt(q = x, df = n) # distribuční funkce studentova rozdělení
 
 plot(x, Fx, type = "l")
 
 Fnorm <- pnorm(x, mean = 0, sd = 1) # hodnoty norm. normálního roz.
 lines(x, Fnorm, col = "red") # do posledního grafu
 
-
-# * $F$ - Fisher-Snedecorovo rozdělení ####
+# ### Fisherovo–Snedecorovo rozdělení
 #
 # - **Použití**: k testování shody rozptylů
 # $$\frac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2} \sim F_{n_1 - 1, n_2 - 1}$$
 # - $S_1^2$ a $S_2^2$ jsou výběrové rozptyly
 # - $\sigma_1^2$ a $\sigma_2^2$ jsou skutečné rozptyly
 # - $n_1$ a $n_2$ jsou počty prvků v obou výběrech
-
+#
+# Oba výběry jsou navzájem nezávislé a každý pochází z normální populace s kladným rozptylem.
 
 n <- 5 # počet stupňů volnosti výběr. 1
 m <- 6 # počet stupňů volnosti výběr. 2
 x <- seq(from = 0, to = 10, by = 0.01) # osa x
-fx <- df(x = x, df1 = n, df2 = m) # hustota pravděpodobnosti chí-kvad. rozdělení
+fx <- df(x = x, df1 = n, df2 = m) # hustota pravděpodobnosti Fisherova–Snedecorova rozdělení
 
 plot(x, fx, type = "l")
 
-
-Fx <- pf(q = x, df1 = n, df2 = m) # hustota pravděpodobnosti chí-kvad. rozdělení
+Fx <- pf(q = x, df1 = n, df2 = m) # hustota pravděpodobnosti Fisherova–Snedecorova rozdělení
 
 plot(x, Fx, type = "l")
 
-
-#  2. Jak se chová průměr hodnot z normálního rozdělení? ####
+# ## Průměr z normálního rozdělení
 #
-# - průměr $$\bar{X} = \frac{1}{n} \sum_{i=1}^{n} X_i$$ je náhodná veličina, tedy každý
-# výběr unikátních $n$ hodnot vede k jiné hodnotě průměru
-# - ukážeme, že průměr hodnot z normálního rozdělení má normální rozdělení
-#
-# Funkce **`rnorm(n, mean, sd)`** generuje **n** hodnot z normálního rozdělení se
-# střední hodnotou **mean** a směrodatnou odchylkou **sd**.
+# Pro nezávislé stejně rozdělené veličiny $X_i\sim N(\mu,\sigma^2)$ platí přesně
+# $$\bar X\sim N(\mu,\sigma^2/n),\qquad \sum_iX_i\sim N(n\mu,n\sigma^2).$$
+# Výběrový průměr je náhodná veličina: při opakování výběru se jeho hodnota mění. Simulace tento
+# vztah ilustruje, není jeho důkazem. Funkce `rnorm(n, mean, sd)` generuje `n` hodnot; argument `sd`
+# je směrodatná odchylka, nikoli rozptyl.
 
-
-vel_nah_vyberu <- 30
+set.seed(123)
+velikost_vyberu <- 30
 mu <- 10
 sigma <- 3
-nah_vyber <- rnorm(n = vel_nah_vyberu, mean = mu, sd = sigma)
-nah_vyber
+nahodny_vyber <- rnorm(n = velikost_vyberu, mean = mu, sd = sigma)
+nahodny_vyber
 
+mean(nahodny_vyber)
+sd(nahodny_vyber)
 
-mean(nah_vyber)
-sd(nah_vyber)
+# #### Náhodná veličina: průměr hodnot
 
-
-# *** Náhodná veličina: průměr hodnot ####
-
-
-poc_vyberu <- 1000
-prumery <- numeric(poc_vyberu) # numeric vyrobi vektor 0
-smer_odchylky <- numeric(poc_vyberu)
-for (i in 1:poc_vyberu) {
-    nah_vyber <- rnorm(n = vel_nah_vyberu, mean = mu, sd = sigma)
-    prumery[i] <- mean(nah_vyber)
-    smer_odchylky[i] <- sd(nah_vyber)
+pocet_vyberu <- 1000
+prumery <- numeric(pocet_vyberu) # numeric vyrobi vektor 0
+smerodatne_odchylky <- numeric(pocet_vyberu)
+for (i in 1:pocet_vyberu) {
+  nahodny_vyber <- rnorm(n = velikost_vyberu, mean = mu, sd = sigma)
+  prumery[i] <- mean(nahodny_vyber)
+  smerodatne_odchylky[i] <- sd(nahodny_vyber)
 }
 
-
 hist(prumery)
-
 
 qqnorm(prumery)
 qqline(prumery)
 
-
 mean(prumery)
 sd(prumery)
-sigma / sqrt(vel_nah_vyberu)
+sigma / sqrt(velikost_vyberu)
 
-
-#  3. Jak se chová průměr hodnot z uniformního rozdělení? ####
+# ## Průměr z rovnoměrného rozdělení
 #
-# - nyní se podíváme jaké rozdělení má průměr (jako náhodná veličina) hodnot z
-# uniformního rozdělení
-#
-# Fukce **runif(n, min, max)** generuje **n** hodnot z uniformního rozdělení
-# U(**min,max**).
+# Funkce `runif(n, min, max)` generuje rovnoměrně rozdělené hodnoty. Pro $X_i\sim U(a,b)$ platí
+# $\mu=(a+b)/2$ a $\sigma^2=(b-a)^2/12$. Jejich průměr nemá pro konečný výběr přesně normální
+# rozdělení. Centrální limitní věta ale pro nezávislé stejně rozdělené veličiny s konečným kladným
+# rozptylem dává při rostoucím $n$ normální aproximaci standardizovaného průměru. Její přesnost
+# závisí na rozdělení a na sledované části ocasu.
 
-
-vel_nah_vyberu <- 30
+velikost_vyberu <- 30
 a <- 1
 b <- 7
-nah_vyber <- runif(n = vel_nah_vyberu, min = a, max = b)
-# nah_vyber
+nahodny_vyber <- runif(n = velikost_vyberu, min = a, max = b)
+# nahodny_vyber
 
-
-hist(nah_vyber)
-qqnorm(nah_vyber)
-qqline(nah_vyber)
-
+hist(nahodny_vyber)
+qqnorm(nahodny_vyber)
+qqline(nahodny_vyber)
 
 mu <- (a + b) / 2
 mu
-mean(nah_vyber)
+mean(nahodny_vyber)
 sigma <- sqrt((b - a)^2 / 12)
 sigma
-sd(nah_vyber)
+sd(nahodny_vyber)
 
+# #### Náhodná veličina: průměr hodnot
 
-# *** Náhodná veličina: průměr hodnot ####
-
-
-poc_vyberu <- 1000
-prumery <- numeric(poc_vyberu)
-smer_odchylky <- numeric(poc_vyberu)
-for (i in 1:poc_vyberu) {
-    nah_vyber <- runif(n = vel_nah_vyberu, min = a, max = b)
-    prumery[i] <- mean(nah_vyber)
-    smer_odchylky[i] <- sd(nah_vyber)
+pocet_vyberu <- 1000
+prumery <- numeric(pocet_vyberu)
+smerodatne_odchylky <- numeric(pocet_vyberu)
+for (i in 1:pocet_vyberu) {
+  nahodny_vyber <- runif(n = velikost_vyberu, min = a, max = b)
+  prumery[i] <- mean(nahodny_vyber)
+  smerodatne_odchylky[i] <- sd(nahodny_vyber)
 }
 
-
 hist(prumery)
-
 
 qqnorm(prumery)
 qqline(prumery)
 
-
 mean(prumery)
 sd(prumery)
-sigma / sqrt(vel_nah_vyberu)
+sigma / sqrt(velikost_vyberu)
 
+# ## Doplňující úlohy
+#
+# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+#
+# Zdroj: `ps_doplnkove_priklady_vyberove_charakteristiky_ML` (PDF a DOCX), příklady 1–6. Neúplné
+# předpoklady zdroje výslovně rozlišujeme od dodatečných modelových předpokladů.
 
-# ---
-#  Příklady ####
-# * Příklad 1. ####
-# Zatížení letadla s 64 místy nemá překročit 6 000 kg. Jaká je pravděpodobnost, že při
-# plném obsazení bude tato hodnota překročena, má-li hmotnost cestujícího střední
-# hodnotu 90 kg a směrodatnou odchylku 10 kg?
+# ### 1. Délka života mouchy
+#
+# Délka života má střední hodnotu 28 dní a směrodatnou odchylku 2 dny.
+#
+# - **a)** Určete pravděpodobnost přežití 30 dní.
+#
+# - **b)** Určete pravděpodobnost, že průměrná délka života 40 nezávisle vybraných much bude mezi 29
+# a 31 dny.
+#
+# - **c)** Nyní předpokládejte normální rozdělení se střední hodnotou 28 dní, neznámou populační
+# směrodatnou odchylkou a očekávanou výběrovou směrodatnou odchylkou přibližně 2 dny. Co lze říci o
+# pravděpodobnosti průměru 20 much mezi 29 a 31 dny?
+#
+# **Postup řešení.**
+#
+# - **a)** Ze dvou momentů nelze pravděpodobnost určit.
+#
+# - **b)** Při nezávislosti použijeme CLT, tedy přibližný výpočet.
+#
+# - **c)** Údaj o výběrové odchylce neurčuje přesnou populační hodnotu. Následující dosazení
+# $\sigma\approx2$ je pouze orientační modelový odhad; Studentovo rozdělení pivotu není rozdělením
+# samotného průměru.
 
+pnorm(31, 28, 2 / sqrt(40)) - pnorm(29, 28, 2 / sqrt(40))
+# Orientačně při dodatečném dosazení sigma = 2:
+pnorm(31, 28, 2 / sqrt(20)) - pnorm(29, 28, 2 / sqrt(20))
+
+# ### 2. Délka života komára
+#
+# Životnost má normální rozdělení se střední hodnotou 7 dní.
+#
+# - **a)** Jaká je pravděpodobnost přežití 9 dní?
+#
+# - **b)** Jaká je pravděpodobnost, že průměr 20 nezávislých životností překročí 9 dní?
+#
+# - **c)** Pro výběr 20 komárů lze očekávat výběrovou směrodatnou odchylku asi 1 den.
+#
+# - **d)** Totéž pro 40 komárů. Jak chybějící rozptyl ovlivní odpověď?
+#
+# **Postup řešení.** a)–b) Bez populační směrodatné odchylky nelze dát číselný výsledek. Vyjádříme
+# jej funkcí $\sigma$. c)–d) Při orientačním dosazení $\sigma=1$ dostaneme níže uvedené odhady;
+# očekávaná výběrová odchylka sama neurčuje přesnou pravděpodobnost.
+
+pravdepodobnost_jednotlivec <- function(sigma) pnorm(9, 7, sigma, lower.tail = FALSE)
+pravdepodobnost_prumer <- function(sigma, n) pnorm(9, 7, sigma / sqrt(n), lower.tail = FALSE)
+# Pouze modelové dosazení sigma = 1:
+pravdepodobnost_jednotlivec(1)
+pravdepodobnost_prumer(1, 20)
+pravdepodobnost_prumer(1, 40)
+
+# ### 3. Opravy stroje
+#
+# Doba do objevení a odstranění poruchy má střední hodnotu 40 minut a směrodatnou odchylku 30 minut.
+#
+# - **a)** Určete pravděpodobnost, že první oprava překročí hodinu.
+#
+# - **b)** Že průměr 100 oprav nepřekročí hodinu.
+#
+# - **c)** Že součet 100 oprav nepřekročí 65 hodin.
+#
+# - **d)** Určete dobu, kterou součet nepřekročí s pravděpodobností 0,95.
+#
+# **Postup řešení.**
+#
+# - **a)** Bez rozdělení jednotlivé doby nelze určit. b)–d) Při nezávislosti a stejném rozdělení
+# oprav použijeme normální aproximaci součtu. Vstupní jednotky jsou minuty.
+
+pnorm(60, 40, 30 / sqrt(100))
+pnorm(65 * 60, 100 * 40, sqrt(100) * 30)
+qnorm(0.95, 100 * 40, sqrt(100) * 30) / 60 # hodiny
+
+# ### 4. Tržby
+#
+# Denní tržba má normální rozdělení se střední hodnotou 15 000 Kč a směrodatnou odchylkou 2 000 Kč.
+# Určete pravděpodobnost, že
+#
+# - **a)** tržba nedosáhne 15 500 Kč,
+#
+# - **b)** průměr za 60 dní přesáhne 14 500 Kč,
+#
+# - **c)** součet za 60 dní přesáhne 880 000 Kč.
+#
+# **Postup řešení.** Předpokládáme nezávislé stejně rozdělené denní tržby. Normální rozdělení součtu
+# a průměru je pak přesné.
+
+pnorm(15500, 15000, 2000)
+pnorm(14500, 15000, 2000 / sqrt(60), lower.tail = FALSE)
+pnorm(880000, 60 * 15000, sqrt(60) * 2000, lower.tail = FALSE)
+
+# ### 5. Spotřeba vody
+#
+# Denní spotřeba domácnosti má střední hodnotu 250 litrů a směrodatnou odchylku 45 litrů.
+#
+# - **a)** Jaká je pravděpodobnost, že součet spotřeb 50 nezávislých domácností nepřesáhne 12 000
+# litrů?
+#
+# - **b)** Pokud má spotřeba navíc normální rozdělení, jaká je pravděpodobnost výběrové směrodatné
+# odchylky větší než 50 litrů?
+#
+# **Postup řešení.** V bodě
+#
+# - **a)** použijeme CLT; v bodě
+#
+# - **b)** přesné chí-kvadrát rozdělení při normalitě.
+
+pnorm(12000, 50 * 250, sqrt(50) * 45)
+pchisq(49 * 50^2 / 45^2, df = 49, lower.tail = FALSE)
+
+# ### 6. Klíčivost
+#
+# Každé z 200 semínek nezávisle vyklíčí s pravděpodobností 0,81. Jaká je pravděpodobnost, že vyklíčí
+# alespoň 75 %? Řešte přesně a normální aproximací.
+#
+# **Postup řešení.** Alespoň 75 % znamená nejméně 150 semínek. Při normální aproximaci použijeme
+# korekci na spojitost: hranici 149,5.
+
+pbinom(149, size = 200, prob = 0.81, lower.tail = FALSE)
+pnorm(149.5, 200 * 0.81, sqrt(200 * 0.81 * 0.19), lower.tail = FALSE)
+
+# ## Původní ze sbírky
+# ### Příklad 1.
+# Zatížení letadla s 64 místy nemá překročit 6 000 kg. Jaká je pravděpodobnost, že při plném
+# obsazení bude tato hodnota překročena, má-li hmotnost cestujícího střední hodnotu 90 kg a
+# směrodatnou odchylku 10 kg?
+# Předpokládáme nezávislé hmotnosti; bez znalosti jejich rozdělení jde o normální aproximaci součtu.
 
 # X...hmotnost 64 cestujících
 # X ~ N(64*90; 64*100)
@@ -193,103 +298,99 @@ sigma / sqrt(vel_nah_vyberu)
 
 1 - pnorm(q = 6000, mean = 64 * 90, sd = sqrt(64 * 100))
 
-
-# * Příklad 2. ####
-# Zásilka obsahuje 300 výrobků určitého typu. Je známo, že pravděpodobnost zhotovení
-# vadného výrobku tohoto typu je 0,04.
+# ### Příklad 2.
+# Zásilka obsahuje 300 výrobků určitého typu. Je známo, že pravděpodobnost zhotovení vadného výrobku
+# tohoto typu je 0,04.
 #
 # **a)**
 # Odhadněte pravděpodobnost, že absolutní odchylka podílu vadných výrobků v zásilce od
 # pravděpodobnosti vyrobení vadného výrobku bude menší než 1 %.
+# Předpokládáme nezávislé vady. „Menší než 1 %“ zde znamená odchylku menší než 0,01, tedy jeden
+# procentní bod. Vedle normální aproximace uvedeme přesný binomický výpočet.
 
-
-# X = (p − π)/sqrt(π*(1 − π))*sqrt(n) ∼ N(0, 1)
-# P(-0.01/sqrt(π*(1 − π))*sqrt(n) < X < 0.01/sqrt(π*(1 − π))*sqrt(n))
-pi <- 0.04
+pravdepodobnost_vady <- 0.04
 n <- 300
-bound <- 0.01 / sqrt(pi * (1 - pi)) * sqrt(n)
-pnorm(q = bound, mean = 0, sd = 1) - pnorm(q = -bound, mean = 0, sd = 1)
-
+mez <- 0.01 / sqrt(pravdepodobnost_vady * (1 - pravdepodobnost_vady) / n)
+pnorm(mez) - pnorm(-mez) # normální aproximace bez korekce
+# Ostré meze: 9 < počet vad < 15, tedy 10 až 14.
+pbinom(14, n, pravdepodobnost_vady) - pbinom(9, n, pravdepodobnost_vady)
 
 # **b)**
 # Jak se změní výsledek, jestliže zásilka bude obsahovat 3 000 výrobků?
 
-
 n <- 3000
-bound <- 0.01 / sqrt(pi * (1 - pi)) * sqrt(n)
-pnorm(q = bound, mean = 0, sd = 1) - pnorm(q = -bound, mean = 0, sd = 1)
+mez <- 0.01 / sqrt(pravdepodobnost_vady * (1 - pravdepodobnost_vady) / n)
+pnorm(mez) - pnorm(-mez)
+# Ostré meze: 90 < počet vad < 150, tedy 91 až 149.
+pbinom(149, n, pravdepodobnost_vady) - pbinom(90, n, pravdepodobnost_vady)
 
-
-# * Příklad 3. ####
-# Cestující pravidelně jezdí do zaměstnání a zpět MHD. Je známo, že doba čekání na
-# příjezd MHD se pohybuje v mezích od 0 do 3 minut. Jaká je pravděpodobnost, že celková
-# doba čekání zaměstnance na příjezd MHD během 23 pracovních dnů bude kratší než 80
-# minut?
-
+# ### Příklad 3.
+# Cestující pravidelně jezdí do zaměstnání a zpět MHD. Je známo, že doba čekání na příjezd MHD se
+# pohybuje v mezích od 0 do 3 minut. Jaká je pravděpodobnost, že celková doba čekání zaměstnance na
+# příjezd MHD během 23 pracovních dnů bude kratší než 80 minut?
+# Předpokládáme 46 nezávislých čekání s rovnoměrným rozdělením na intervalu 0 až 3 minuty. Výsledek
+# je normální aproximace.
 
 # Y...doba i-tého čekání na MHD
 # y ~ R(0; 3)
 # X...celková doba čekání během 23 dnů (cesta tam a zpět ⇒ 46 čekání)
-# X ~ N(46*EY; 46*DY)
+# X ~ N(46*stredni_hodnota; 46*rozptyl)
 # P(X < 80)
 
 a <- 0
 b <- 3
 n <- 46
-EY <- (a + b) / 2
-DY <- (b - a)^2 / 12
+stredni_hodnota <- (a + b) / 2
+rozptyl <- (b - a)^2 / 12
 
-pnorm(q = 80, mean = n * EY, sd = sqrt(n * DY))
+pnorm(q = 80, mean = n * stredni_hodnota, sd = sqrt(n * rozptyl))
 
-
-# * Příklad 4. ####
-# Předpokládejme, že průměrná spotřeba elektrické energie domácností v určitém městě v
-# lednu je 120 kWh a směrodatná odchylka spotřeby je 100 kWh. Určete pravděpodobnost, že
-# průměrná spotřeba 100 náhodně vybraných domácností bude větší než 140 kWh.
-
+# ### Příklad 4.
+# Předpokládejme, že průměrná spotřeba elektrické energie domácností v určitém městě v lednu je 120
+# kWh a směrodatná odchylka spotřeby je 100 kWh. Určete pravděpodobnost, že průměrná spotřeba 100
+# náhodně vybraných domácností bude větší než 140 kWh.
+# Pro nezávislé domácnosti použijeme normální aproximaci průměru. Samotná střední hodnota a rozptyl
+# neurčují přesnou pravděpodobnost.
 
 # Xi...spotřeba i-té domácnosti
 # X...průměrná spotřeba 100 domácností
-# X ~ N(EXi;Dxi/n)
+# X ~ N(stredni_hodnota;Dxi/n)
 # P(X > 140)
 
-EXi <- 120
-DXi <- 100^2
+stredni_hodnota <- 120
+rozptyl <- 100^2
 n <- 100
-1 - pnorm(q = 140, mean = EXi, sd = sqrt(DXi / n))
+1 - pnorm(q = 140, mean = stredni_hodnota, sd = sqrt(rozptyl / n))
 
-
-# * Příklad 5. ####
-# Společnost Acme Battery Company vyvinula nový typ baterie mobilních telefonů. V
-# průměru vydrží baterie 60 minut na jedno nabití. Směrodatná odchylka této doby je 4
-# minuty. Předpokládejme, že výrobní oddělení po 6 měsících spustí test kontroly
-# kvality. Provedli dva náhodné výběry o rozsahu 10 baterií a v obou zjistili
-# směrodatnou odchylku výdrže baterií větší než 6 minut. S jakou pravděpodobností takový
-# výsledek mohli očekávat?
-
+# ### Příklad 5.
+# Společnost Acme Battery Company vyvinula nový typ baterie mobilních telefonů. V průměru vydrží
+# baterie 60 minut na jedno nabití. Směrodatná odchylka této doby je 4 minuty. Předpokládejme, že
+# výrobní oddělení po 6 měsících spustí test kontroly kvality. Provedli dva náhodné výběry o rozsahu
+# 10 baterií a v obou zjistili směrodatnou odchylku výdrže baterií větší než 6 minut. S jakou
+# pravděpodobností takový výsledek mohli očekávat?
+# Předpokládáme normální rozdělení výdrže a nezávislost obou výběrů i baterií uvnitř výběru.
 
 # X = (n − 1)S^2/σ^2
 # X ∼ χ_n-1
 # P(S > 6) = P(X > ...)
 
 n <- 10
-S_obs <- 6
+pozorovana_odchylka <- 6
 sigma <- 4
-X_obs <- (n - 1) * S_obs^2 / sigma^2
+testova_statistika <- (n - 1) * pozorovana_odchylka^2 / sigma^2
 
-P_jedno_mereni <- 1 - pchisq(q = X_obs, df = n - 1)
-P_jedno_mereni
-P_jedno_mereni^2
+pravdepodobnost_jednoho <- 1 - pchisq(q = testova_statistika, df = n - 1)
+pravdepodobnost_jednoho
+pravdepodobnost_jednoho^2
 
-
-# * Příklad 6. ####
-# Z úmrtnostních tabulek vyplývá pravděpodobnost 0,99, že se 35 - letý muž dožije
-# dalšího roku. Roční pojistné této věkové skupiny činí 2 000 Kč, v případě úmrtí
-# pojišťovna vyplatí 100 000 Kč. Jaká je pravděpodobnost, že zisk z 500 pojištěných mužů
-# ve věku 35 let bude alespoň 500 000 Kč?
+# ### Příklad 6.
+# Z úmrtnostních tabulek vyplývá pravděpodobnost 0,99, že se 35letý muž dožije dalšího roku. Roční
+# pojistné této věkové skupiny činí 2 000 Kč, v případě úmrtí pojišťovna vyplatí 100 000 Kč. Jaká je
+# pravděpodobnost, že zisk z 500 pojištěných mužů ve věku 35 let bude alespoň 500 000 Kč?
 #
 # **a)** Řešte pomocí binomického rozdělení.
-
+# Pravděpodobnost dožití bereme jako zadanou modelovou hodnotu a výsledky jednotlivých pojištění
+# považujeme za nezávislé.
 
 # X...počet mužů z 500, kteří se nedožijí dalšího roku
 # X ~ Bi(500; 0.01)
@@ -298,24 +399,20 @@ P_jedno_mereni^2
 
 pbinom(5, size = 500, prob = 0.01)
 
-
-# **b)** Řešte pomoci aproximace binomického rozdělení rozdělením normálním.
-
+# **b)** Řešte pomocí aproximace binomického rozdělení rozdělením normálním.
 
 # X ~ Bi(500; 0.01) ~ N(500*0.01; 500*0.01*(1-0.01))
 # P(X ≤ 5) ~ P(X < 5.5) (oprava na spojitost)
 
 pnorm(5.5, mean = 500 * 0.01, sd = sqrt(500 * 0.01 * (1 - 0.01)))
 
-
-# * Příklad 7. ####
-# Předpokládejme, že v populaci má přibližně 60 % mladých mužů vyšší než doporučenou
-# hladinu cholesterolu v séru. S jakou pravděpodobností bude mít v náhodném výběru 200
-# mladých mužů více než 120 z nich vyšší než doporučenou hladinu cholesterolu v séru?
-
+# ### Příklad 7.
+# Předpokládejme, že v populaci má přibližně 60 % mladých mužů vyšší než doporučenou hladinu
+# cholesterolu v séru. S jakou pravděpodobností bude mít v náhodném výběru 200 mladých mužů více než
+# 120 z nich vyšší než doporučenou hladinu cholesterolu v séru?
+# Předpokládáme nezávislý výběr osob se stejnou zadanou pravděpodobností 0,6.
 
 # **a)** Řešte pomocí binomického rozdělení.
-
 
 # X...počet mladých mužů z 200 s vyšší než doporučenou hladinou cholesterolu v séru
 # X ∼ Bi(200; 0.6)
@@ -323,9 +420,7 @@ pnorm(5.5, mean = 500 * 0.01, sd = sqrt(500 * 0.01 * (1 - 0.01)))
 
 1 - pbinom(120, size = 200, prob = 0.6)
 
-
 # **b)** Řešte pomocí aproximace binomického rozdělení normálním rozdělením.
-
 
 # X ~ N(200*0.6; 200*0.6(1-0.6)), tj. X ≈ N(120; 48)
 # 1 - P(X ≤ 120) ~ 1 - P(X < 120.5) (oprava na spojitost)

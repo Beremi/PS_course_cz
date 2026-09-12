@@ -1,74 +1,50 @@
-# Pre-built Dev Container Image for R. More info: https://github.com/rocker-org/devcontainer-images/pkgs/container/devcontainer%2Ftidyverse
-# Available R version: 4, 4.1, 4.0
-ARG VARIANT="4"
-FROM ghcr.io/rocker-org/devcontainer/tidyverse:${VARIANT}
+# syntax=docker/dockerfile:1
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    python3-pip \
-    libcurl4-openssl-dev \
-    libssl-dev \
-    libzmq5 \
-    git \
-    libudunits2-0 \
-    libudunits2-dev \
-    libproj-dev \
-    libgdal-dev \
-    libzmq5-dev
+# Exact R release and multi-architecture image digest. Versioned rocker/r-ver
+# images use a dated Posit Package Manager snapshot for reproducible R packages.
+ARG R_VERSION=4.5.3
+FROM rocker/r-ver:${R_VERSION}@sha256:c3f39b365d1077fe24f8e9ab2742e352b6d3950897f51af1624a5bb5550c21c0
 
-# Create a new user named rstudio_user
-# RUN adduser --disabled-password --gecos "" rstudio_user
+ARG DEBIAN_FRONTEND=noninteractive
+ARG USERNAME=vscode
+ARG USER_UID=1000
+ARG USER_GID=${USER_UID}
 
-# Install R packages
-RUN install2.r --error --skipinstalled -n -1 \
-    statip \
-    patchwork \
-    paletteer \
-    here \
-    doParallel \
-    janitor \
-    vip \
-    ranger \
-    palmerpenguins \
-    skimr \
-    nnet \
-    kernlab \
-    plotly \
-    factoextra \
-    cluster \
-    tidymodels \
-    markdown \
-    ottr \
-    binom \
-    BSDA \
-    car \
-    dplyr \
-    dunn.test \
-    EnvStats \
-    epiR \
-    FSA \
-    lawstat \
-    lsr \
-    moments \
-    nortest \
-    openxlsx \
-    rcompanion \
-    readxl \
-    robustbase \
-    stringi \
-    rstatix \
-    ggplot2 \
-    ggmosaic \
-    tidyr \
-    && rm -rf /tmp/downloaded_packages
+ENV LANG=cs_CZ.UTF-8 \
+    LC_ALL=cs_CZ.UTF-8 \
+    PATH=/opt/jupyter/bin:${PATH} \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1
 
-# Adjust RStudio Server configuration
-#RUN echo "auth-none=1" >> /etc/rstudio/rserver.conf \
-#    && echo "auth-minimum-user-id=1000" >> /etc/rstudio/rserver.conf
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        ca-certificates curl git less locales python3 python3-venv sudo \
+        libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev \
+        libfreetype6-dev libjpeg-dev libpng-dev libtiff-dev libcairo2-dev \
+        libicu-dev libzmq3-dev \
+    && locale-gen cs_CZ.UTF-8 \
+    && groupadd --gid "${USER_GID}" "${USERNAME}" \
+    && useradd --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash "${USERNAME}" \
+    && echo "${USERNAME} ALL=(root) NOPASSWD:ALL" > "/etc/sudoers.d/${USERNAME}" \
+    && chmod 0440 "/etc/sudoers.d/${USERNAME}" \
+    && python3 -m venv /opt/jupyter \
+    && /opt/jupyter/bin/pip install --no-cache-dir jupyterlab==4.4.7 nbclient==0.10.2 \
+    && install2.r --error --skipinstalled --ncpus 2 \
+        dplyr tidyr ggplot2 readxl openxlsx writexl moments rstatix \
+        binom BSDA EnvStats lawstat nortest \
+        IRkernel languageserver lintr styler \
+    && Rscript -e 'IRkernel::installspec(user = FALSE, name = "ir", displayname = "R 4.5")' \
+    && rm -rf /tmp/downloaded_packages /tmp/* /var/lib/apt/lists/* \
+    && chown -R "${USERNAME}:${USERNAME}" "/home/${USERNAME}"
 
-# Set the USER environment variable for RStudio Server to recognize
-#ENV USER=rstudio_user
-# Set default working directory for rstudio_user in RStudio Server
-#RUN echo "initial-working-directory=/workspaces/PS_course_cz" >> /home/rstudio_user/.rstudio/rsession.conf
-#    && chown rstudio_user:rstudio_user /home/rstudio_user/.rstudio/rsession.conf
+# `fs`, loaded by languageserver for document synchronization, links to libuv.
+RUN mkdir -p /var/lib/apt/lists/partial \
+    && apt-get update \
+    && apt-get install --yes --no-install-recommends libuv1t64 \
+    && rm -rf /var/lib/apt/lists/*
 
+USER ${USERNAME}
+WORKDIR /workspaces/PS_course_cz
+
+CMD ["sleep", "infinity"]

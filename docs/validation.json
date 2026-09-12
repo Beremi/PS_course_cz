@@ -1,0 +1,202 @@
+{
+  "date": "2026-09-12",
+  "image": "sha256:11be0ff0976152bb2a7ab4d6a9bb490d56cf1187ef9e9e225759b5be14422578",
+  "image_bytes": 1589864244,
+  "execution": "isolated IRkernel/Python kernel per notebook; source working directory; outputs not saved",
+  "notebook_count": 21,
+  "code_cells": 723,
+  "structure": {
+    "notebooks": 21,
+    "errors": 0,
+    "warnings": 0,
+    "packages": [
+      "BSDA",
+      "EnvStats",
+      "binom",
+      "dplyr",
+      "ggplot2",
+      "moments",
+      "nortest",
+      "openxlsx",
+      "readxl",
+      "rstatix",
+      "writexl"
+    ]
+  },
+  "references": "CV2/CV5 independently worked numerical values passed at 1e-12",
+  "language_server": "initialize, mean completion, syntax diagnostics passed",
+  "shared_libraries": "58 R shared libraries checked; no missing dependencies",
+  "rendering": "21 HTML exports: no broken images or MathJax errors; representative tables/formulas inspected visually",
+  "codespaces": "local build and runtime tested; hosted Codespaces not launched",
+  "excluded": "15a/15b exercises requiring unavailable data_zkouska_vzor.xlsx omitted at explicit user request",
+  "notebooks": [
+    {
+      "path": "CV1/cv_ulohy_ze_sbirky/cv1_sbirka.ipynb",
+      "sha256": "c2e04f04ea5e94c91d5e285af74ffb97e3bfd04015c7da2c8b843c6d65524199",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 21,
+      "seconds": 2.45
+    },
+    {
+      "path": "CV1/kombinatorika.ipynb",
+      "sha256": "380c4c28bb6041915097fa4aacd4529a84ee13895e2a1f50c834b3396b674a23",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 32,
+      "seconds": 1.91
+    },
+    {
+      "path": "CV1/pravdepodobnost.ipynb",
+      "sha256": "e784b4cc955ddd1504375a7e9a22f521a1006a8a0ca980591c4bad62a8a90810",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 28,
+      "seconds": 1.87
+    },
+    {
+      "path": "CV1/uvod_R.ipynb",
+      "sha256": "7a96bd6e18954ac42278cf3760c0438f6a9c49ea81fc49c8a42a696a18e9afef",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 28,
+      "seconds": 1.81
+    },
+    {
+      "path": "CV10/dvou_vyberove_testy.ipynb",
+      "sha256": "496f3f54338582fa53ed6d80d1605a3db389bf357bf0889267488e40bc7c2289",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 51,
+      "seconds": 2.81
+    },
+    {
+      "path": "CV11/extra.ipynb",
+      "sha256": "2819fb2c339d69a364091b2c9ca0a0fff9201636ab2b823803f989cc5213b34b",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 5,
+      "seconds": 1.7
+    },
+    {
+      "path": "CV11/vicevyberove_testy.ipynb",
+      "sha256": "da9d9280d5e1e3ab0aee67120f3107f2681b3d4f9ad910b9b2c139594f0154b2",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 68,
+      "seconds": 4.36
+    },
+    {
+      "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
+      "sha256": "748e4a43603d26dbc9aa0f126a8fb6ca5a3459597d6eb117b49660a0e8d05fc4",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 73,
+      "seconds": 4.16
+    },
+    {
+      "path": "CV2/DNV.ipynb",
+      "sha256": "712aacc829e4db1647dafb92a1b2670726d75cf78832a36aae85651e4e3da012",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 39,
+      "seconds": 2.35
+    },
+    {
+      "path": "CV3/vybrana_rozd_DNV.ipynb",
+      "sha256": "f9de677f445e13893758d2e62d3ec6c3d90d56b81e88442eedd7fc3d30a2a256",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 37,
+      "seconds": 2.83
+    },
+    {
+      "path": "CV4/SNV.ipynb",
+      "sha256": "579ed37b9f52417d100834f70c852fffd99fdbfd99e3a850376084df40b70851",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 32,
+      "seconds": 2.71
+    },
+    {
+      "path": "CV5/nahodny_vektor.ipynb",
+      "sha256": "59449ad43f1aecea6328c542df16b2f436a416563f4fc056a37f89759c9210fe",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 7,
+      "seconds": 1.33
+    },
+    {
+      "path": "CV5/vybrana_rozd_SNV.ipynb",
+      "sha256": "49009e3aea2bc3bb673dae5c5039ecd0d6db7330465f80703ed576ccd2945554",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 43,
+      "seconds": 3.17
+    },
+    {
+      "path": "CV6/exploracni_analyza.ipynb",
+      "sha256": "532d440925a8a41e07f1e0e758505488e252865b500478794dc6c0cc95dc9c50",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 90,
+      "seconds": 8.62
+    },
+    {
+      "path": "CV7/vyberove_charakteristiky.ipynb",
+      "sha256": "0e232b842db2a0424e0a53fe24086f7dc8ed4ae2c959c3a9777162f6906b7cbc",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 35,
+      "seconds": 2.87
+    },
+    {
+      "path": "CV8/uvod_do_teorie_odhadu.ipynb",
+      "sha256": "d007c7959b07c7fd03d762f44bf4de2f6612b7b5652b20f6237684c7360dcdc7",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 66,
+      "seconds": 3.95
+    },
+    {
+      "path": "CV9/testovani_hypotez.ipynb",
+      "sha256": "11cd8a88deee4f6545648c973a2836dc5b75f1849fc4f20c2b14c4575fe48806",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 50,
+      "seconds": 2.67
+    },
+    {
+      "path": "support_files/gen_dat_souboru.ipynb",
+      "sha256": "8169ccf93e540e7c689be52afae749b3b84ed3da23e7c82368ce4b9354a6eb73",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 2,
+      "seconds": 1.49
+    },
+    {
+      "path": "support_files/ipynb2R.ipynb",
+      "sha256": "4f8e19e8702c0ede110bcb7f33592ac641ca2d7fb87188d675a93dbc475fb695",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 1,
+      "seconds": 1.03
+    },
+    {
+      "path": "tutorials/jupyter.ipynb",
+      "sha256": "7718da05ba0e1cc235351926710de87ea1495b16b71ec81138d6c1def85b78d7",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 4,
+      "seconds": 2.41
+    },
+    {
+      "path": "zkouska_ukazka/raw_reseni.ipynb",
+      "sha256": "d0b22771f21538e6368304860c6d2f707ea211d4991eb68cf7443f9157d51f9d",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 11,
+      "seconds": 2.18
+    }
+  ]
+}

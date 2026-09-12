@@ -1,14 +1,17 @@
-# ......................................................................................
-# ............................ Cvičení 11. Vícevýběrové testy...........................
-# .................. Michal Béreš, Martina Litschmannová, Adéla Vrtková.................
-# ......................................................................................
+# Generováno z CV11/vicevyberove_testy.ipynb. Upravujte zdrojový notebook.
 
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
 
-# * Testovací data pro ukázku volání funkcí ####
+# # Cvičení 11 — Porovnání více výběrů
+#
+# Michal Béreš, Martina Litschmannová, Adéla Vrtková
+#
+# ---
 
+set.seed(123)
+suppressPackageStartupMessages(library(dplyr))
+alpha <- 0.05
+
+# ## Testovací data pro ukázku volání funkcí
 
 # vyrobím data framy o jednom sloupci z náh. dat
 a <- as.data.frame(rnorm(n = 35, mean = 107, sd = 10))
@@ -35,53 +38,35 @@ data$typ <- as.factor(data$typ)
 
 head(data)
 
-
 boxplot(data$hodnota ~ data$typ)
 # pokud jsou k dispozici nějaká OP, budu je ignorovat
 # (vím, že data jsou z normálního rozdělení!)
 # (vím i že mají stejný rozptyl)
 
-
-#  Přehled funkcí  ####
-# * Míry variability ####
-# ** Bartlettův test ####
-# - ověřuje shodu rozptylů
-#     - $H_0: \sigma^2_1 = \sigma^2_2 = \sigma^2_3 = \ldots$
-#     - $H_A: \neg H_0$
-# - předpokladem je normalita dat (a samozřejmě nezávislost a spojitost)
-
+# ## Přehled metod
+#
+# ### Bartlettův test
+#
+# Testuje shodu rozptylů více nezávislých skupin. Je velmi citlivý k nenormalitě, proto jej
+# používáme jen při věrohodném předpokladu normality v každé skupině. Nezamítnutí shodu rozptylů
+# nedokazuje.
 
 bartlett.test(data$hodnota ~ data$typ)
 
+# ### Leveneův test
+#
+# Testuje shodu skupinových rozptylů. Vyžaduje nezávislá pozorování a smysluplné skupiny; mediánová
+# varianta je odolnější k nenormalitě. Ani tento test neověří nezávislost a nemá sloužit jako
+# automatický přepínač mezi metodami.
 
-# ** Leveneův test ####
-# - ověřuje shodu rozptylů
-#     - $H_0: \sigma^2_1 = \sigma^2_2 = \sigma^2_3 = \ldots$
-#     - $H_A: \neg H_0$
-# - předpokladem je pouze nezávislost a spojitost
+rstatix::levene_test(data, hodnota ~ typ)
 
-
-car::leveneTest(data$hodnota ~ data$typ)
-
-
-# ** Cochranův a Hartleyův test ####
-# - také ověřují shodu rozptylů
-# - požadují normalitu dat a tzv. vyvážené třízení
-#     - vyvážené třízení znamená, že máme přibližně stejné množství dat v každé skupině
-# - nebudeme je používat
-# 
-# * Míry polohy ####
-# ** ANOVA (analýza rozptylu) ####
-# - ověřuje shodu polohy (středních hodnot)
-#     - $H_0: \mu_1 = \mu_2 = \mu_3 = \ldots$
-#     - $H_A: \neg H_0$
-# - předpoklady:
-#     - normalita dat
-#     - homoskedasticita (shodné rozptyly)
-#     - (a samozřejmě nezávislost a spojitost)
-# - pokud zamítáme $H_0$ je vyžadována Post-Hoc analýza
-#     - pomocí TukeyHSD testu
-
+# ### Jednofaktorová ANOVA
+#
+# ANOVA testuje $H_0:\mu_1=\cdots=\mu_k$ proti alternativě, že alespoň jeden průměr je jiný.
+# Předpokládá nezávislá pozorování, přibližně normální rezidua v každé skupině a shodné rozptyly.
+# Welchova ANOVA shodu rozptylů nevyžaduje. Po zamítnutí globálního testu používáme předem zvolená
+# nebo korigovaná post-hoc srovnání; zde Tukeyho či Gamesův–Howellův postup.
 
 # Základní ANOVA
 # H0: mu1 = mu2 = mu3 = mu4
@@ -90,11 +75,9 @@ car::leveneTest(data$hodnota ~ data$typ)
 res <- aov(data$hodnota ~ data$typ)
 summary(res)
 
-
 # Post-Hoc analýza
 
 TukeyHSD(res)
-
 
 # počítání efektů
 library(dplyr)
@@ -105,8 +88,8 @@ prumer_vsech
 
 # průměry ve skupinách
 efekty <- data %>%
-    group_by(typ) %>%
-    summarize(mean_skup = mean(hodnota))
+  group_by(typ) %>%
+  summarize(mean_skup = mean(hodnota))
 
 # efekty
 efekty$efekt <- efekty$mean_skup - prumer_vsech
@@ -114,17 +97,12 @@ efekty$efekt <- efekty$mean_skup - prumer_vsech
 # vypsat setřízené
 efekty %>% arrange(desc(efekt))
 
-
-# ** Kruskalův - Wallisův test ####
-# - ověřuje shodu polohy (mediánů)
-#     - $H_0: X_{0.5,1} = X_{0.5,2} = X_{0.5,3} = \ldots$
-#     - $H_A: \neg H_0$
-# - předpoklady:
-#     - symetrie dat
-#     - (a samozřejmě nezávislost a spojitost)
-# - pokud zamítáme $H_0$ je vyžadována Post-Hoc analýza
-#     - pomocí Dunnové testu/metody
-
+# ### Kruskalův–Wallisův test
+#
+# Test založený na pořadích porovnává rozdělení $k$ nezávislých skupin. Nevyžaduje normalitu ani
+# symetrii. Jako test rozdílu polohy či mediánů jej lze interpretovat jen při obdobném tvaru
+# rozdělení; jinak zamítnutí znamená obecnější rozdíl rozdělení. Po zamítnutí globálního testu
+# používáme Dunnova párová srovnání s korekcí násobného testování.
 
 # Základní KW test
 # H0: X0.5,1 = X0.5,2 = X0.5,3 = X0.5,4
@@ -132,20 +110,7 @@ efekty %>% arrange(desc(efekt))
 
 kruskal.test(data$hodnota ~ data$typ)
 
-
-# Post-Hoc analýza
-
-# altP = T nastavuje p-hodnotu tak,aby se při rozhodování
-# o statistické významnosti srovnávala s alfa
-# (defaultně: altp = FALSE, pak srovnáváme s alfa/2)
-
-# install.packages("dunn.test")
-
-dunn.test::dunn.test(
-    x = data$hodnota, g = data$typ,
-    method = "bonferroni", altp = TRUE
-)
-
+data %>% rstatix::dunn_test(hodnota ~ typ, p.adjust.method = "bonferroni")
 
 # počítání efektů
 
@@ -155,8 +120,8 @@ median_vsech
 
 # mediany ve skupinách
 efekty <- data %>%
-    group_by(typ) %>%
-    summarize(median_skup = median(hodnota))
+  group_by(typ) %>%
+  summarize(median_skup = median(hodnota))
 
 # efekty
 efekty$efekt <- efekty$median_skup - median_vsech
@@ -164,71 +129,116 @@ efekty$efekt <- efekty$median_skup - median_vsech
 # vypsat setřízené
 efekty %>% arrange(desc(efekt))
 
+# ## Doplňující úlohy
+#
+# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+#
+# ### Úloha 1 — Doba hraní podle operačního systému
+#
+# Pro roky 2018 a 2019 a pro meziroční nárůst:
+#
+# - **a)** na hladině 0,01 testujte shodu polohy mezi systémy;
+#
+# - **b)** zkontrolujte nezávislost, odlehlé hodnoty, normalitu a homogenitu rozptylů;
+#
+# - **c)** zvolte ANOVU, Welchovu ANOVU nebo Kruskalův–Wallisův test;
+#
+# - **d)** při zamítnutí $H_0$ proveďte korigovaná párová srovnání;
+#
+# - **e)** doplňte bodové a 99% intervalové odhady. Kruskalův–Wallisův test obecně porovnává
+# rozdělení; jako test mediánů jej vykládáme jen při obdobném tvaru.
+#
+# **Postup.** Pro každou ze tří veličin samostatně posoudíme skupinové grafy a označené odlehlé
+# hodnoty. Vycházíme z nezávislosti různých hráčů; dva roky stejného hráče nezávislé nejsou, proto
+# meziroční změnu nejprve počítáme po řádcích. Pro porovnání průměrů zde volíme Welchovu ANOVU a při
+# zamítnutí Gamesova–Howellova srovnání, která připouštějí rozdílné rozptyly. U výrazně
+# problematického tvaru rozdělení je třeba interpretaci průměrů znovu posoudit; nezamítnutí párového
+# rozdílu není důkazem rovnosti skupin. Uvedená 1% hladina se vztahuje ke každé ze tří samostatných
+# analýz, nikoli k jejich společné rodině.
 
-#  Příklady ####
-# * Příklad 1. ####
-# Testujeme nulovou hypotézu µ1 = µ2 = µ3. Bylo zjištěno, že data, která máme k
-# dispozici jsou výběry z normálního rozdělení splňující předpoklad homoskedasticity
-# (shody rozptylů). Na základě údajů získaných explorační analýzou doplňte tabulku ANOVA
-# a vyplývající závěry.
-# Obrázek viz sbírka úloh.
+hraci <- readxl::read_excel("data/data_vicevyberove.xlsx", sheet = "hraci") %>%
+  mutate(narust = odehrane_hod_2019 - odehrane_hod_2018)
+for (promenna in c("odehrane_hod_2018", "odehrane_hod_2019", "narust")) {
+  print(promenna)
+  porovnani <- data.frame(hodnota = hraci[[promenna]], system = hraci$system)
+  print(porovnani %>% group_by(system) %>%
+          rstatix::get_summary_stats(hodnota, type = "full"))
+  print(porovnani %>% group_by(system) %>% rstatix::identify_outliers(hodnota))
+  boxplot(hodnota ~ system, data = porovnani, ylab = promenna, xlab = "Systém")
+  for (system in unique(porovnani$system)) {
+    hodnoty <- porovnani$hodnota[porovnani$system == system]
+    print(system)
+    qqnorm(hodnoty, main = paste(promenna, system))
+    qqline(hodnoty)
+    print(t.test(hodnoty, conf.level = 0.99))
+  }
+  print(porovnani %>% rstatix::levene_test(hodnota ~ system))
+  # Welchova ANOVA nevyžaduje shodné rozptyly skupin.
+  test_rozdilu <- oneway.test(hodnota ~ system, data = porovnani, var.equal = FALSE)
+  print(test_rozdilu)
+  if (test_rozdilu$p.value <= 0.01) {
+    print(porovnani %>% rstatix::games_howell_test(hodnota ~ system, conf.level = 0.99))
+  }
+}
 
+# ## Původní ze sbírky
+#
+# ### Příklad 1 — Jednofaktorová ANOVA z agregovaných údajů
+#
+# | Skupina | Rozsah | Průměr | Výběrová směrodatná odchylka |
+# |---|---:|---:|---:|
+# | 1 | 40 | 300 | 33 |
+# | 2 | 40 | 290 | 34 |
+# | 3 | 42 | 310 | 31 |
+# | Celkem | 122 | — | — |
+#
+# Testujeme $H_0:\mu_1=\mu_2=\mu_3$ proti alternativě, že alespoň jeden průměr je jiný.
 
 n <- c(40, 40, 42) # rozsahy výběrů
 prum <- c(300, 290, 310) # průměry v jednotlivých skupinách / třídách
 s <- c(33, 34, 31) # směr. odchylky v jednotlivých skup. / třídách
 
-
-n.total <- sum(n) # celkový rozsah výběrů
+n_total <- sum(n) # celkový rozsah výběrů
 k <- 3 # počet tříd
-df.b <- k - 1 # počet stupňů volnosti - meziskupinový
-df.e <- n.total - k # počet stupňů volnosti - reziduální
-
+df_b <- k - 1 # počet stupňů volnosti - meziskupinový
+df_e <- n_total - k # počet stupňů volnosti - reziduální
 
 # celkový průměr (pomocí váženého průměru)
-prum.total <- weighted.mean(x = prum, w = n)
-prum.total
-
+prum_total <- weighted.mean(x = prum, w = n)
+prum_total
 
 # meziskupinový součet čtverců
-ss.b <- sum(n * (prum - prum.total)^2)
-ss.b
-
+ss_b <- sum(n * (prum - prum_total)^2)
+ss_b
 
 # reziduální součet čtverců
-ss.e <- sum((n - 1) * s^2)
-ss.e
-
+ss_e <- sum((n - 1) * s^2)
+ss_e
 
 # celkový součet čtverců
-ss.b + ss.e
-
+ss_b + ss_e
 
 # rozptyl mezi skupinami / třídami
-ms.b <- ss.b / df.b
-ms.b
-
+ms_b <- ss_b / df_b
+ms_b
 
 # rozptyl uvnitř skupin / tříd
-ms.e <- ss.e / df.e
-ms.e
-
+ms_e <- ss_e / df_e
+ms_e
 
 # F-poměr
-F_ratio <- ms.b / ms.e
+F_ratio <- ms_b / ms_e
 F_ratio
 
-
 # p-hodnota
-p <- 1 - pf(F_ratio, df.b, df.e)
+p <- 1 - pf(F_ratio, df_b, df_e)
 p
 
 # Na hladině významnosti 0,05 zamítáme hypotézu o shodě středních hodnot
-# tj. střední hodnoty alespoň jedné dvojice skupin se stat. významně liší.
-
+# tj. střední hodnoty alespoň jedné dvojice skupin se statisticky významně liší.
 
 # odhady skupinových efektů
-efekt <- prum - prum.total
+efekt <- prum - prum_total
 efekt
 
 # Oproti celkovému průměru vykazuje nejvíce podprůměrné výsledky skupina 2
@@ -236,100 +246,87 @@ efekt
 # o cca 10 jednotek vyšší než celkový průměr. Průměrné výsledky skupiny 1
 # odpovídají celkovému průměru.
 
-
-# * Příklad 2. ####
-# 122 pacientů, kteří podstoupili operaci srdce, bylo náhodně rozděleno do tří
-# skupin.
-# **Skupina 1:** Pacienti dostali 50 % oxidu dusného a 50 % kyslíkové směsi nepřetržitě
-# po dobu 24 hodin.
-# **Skupina 2:** Pacienti dostali 50 % oxidu dusného a 50 % kyslíkové směsi pouze během
-# operace.
-# **Skupina 3:** Pacienti nedostali žádný oxid dusný, ale dostali 35-50 % kyslíku po
-# dobu 24 hodin.
-# Data v souboru kyselina listova.xls odpovídají koncentracím soli kyseliny listové v
-# červených krvinkách ve všech třech skupinách po uplynutí 24 hodin ventilace. Ověřte,
-# zda pozorované rozdíly mezi koncentracemi soli kyseliny listové jsou statisticky
-# významné, tj. zda existuje vliv složení směsi na sledovaný parametr.
-
+# ### Příklad 2.
+# 122 pacientů, kteří podstoupili operaci srdce, bylo náhodně rozděleno do tří skupin.<br>
+# **Skupina 1:** Pacienti dostali 50 % oxidu dusného a 50 % kyslíkové směsi nepřetržitě po dobu 24
+# hodin.<br>
+# **Skupina 2:** Pacienti dostali 50 % oxidu dusného a 50 % kyslíkové směsi pouze během operace.<br>
+# **Skupina 3:** Pacienti nedostali žádný oxid dusný, ale dostali 35-50 % kyslíku po dobu 24
+# hodin.<br>
+# Data v souboru kyselina listova.xls odpovídají koncentracím soli kyseliny listové v červených
+# krvinkách ve všech třech skupinách po uplynutí 24 hodin ventilace. Ověřte, zda pozorované rozdíly
+# mezi koncentracemi soli kyseliny listové jsou statisticky významné, tj. zda existuje vliv složení
+# směsi na sledovaný parametr.
 
 kysel <- readxl::read_excel("data/testy_vicevyberove.xlsx", sheet = 1)
 colnames(kysel) <- c("sk1", "sk2", "sk3") # přejmenování sloupců
 kysel
 
-
 # převod do standardního datového formátu
-kysel.s <- stack(kysel)
-colnames(kysel.s) <- c("hodnoty", "skupina")
-kysel.s <- na.omit(kysel.s)
-head(kysel.s)
+kysel_s <- stack(kysel)
+colnames(kysel_s) <- c("hodnoty", "skupina")
+kysel_s <- na.omit(kysel_s)
+head(kysel_s)
 
-
-boxplot(kysel.s$hodnoty ~ kysel.s$skupina)
+boxplot(kysel_s$hodnoty ~ kysel_s$skupina)
 # Data neobsahují odlehlá pozorování.
-
 
 # otestujeme normalitu pomocí S.-W. testu
 library(dplyr)
 
-kysel.s %>%
-    group_by(skupina) %>%
-    summarise(norm.pval = shapiro.test(hodnoty)$p.value)
-
+kysel_s %>%
+  group_by(skupina) %>%
+  summarise(norm_pval = shapiro.test(hodnoty)$p.value)
 
 # Informace potřebné pro nastavení zaokrouhlování
 
-kysel.s %>%
-    group_by(skupina) %>%
-    summarise(len = length(hodnoty), st.dev = sd(hodnoty))
+kysel_s %>%
+  group_by(skupina) %>%
+  summarise(len = length(hodnoty), st_dev = sd(hodnoty))
 
 # sd zaokrouhlujeme na 3 platné cifry
 # sd a míry polohy zaokrouhlujeme na desetiny
 
-
 # Ověření shody rozptylů
-s2 <- kysel.s %>%
-        group_by(skupina) %>%
-        summarise(var = sd(hodnoty)^2)
+s2 <- kysel_s %>%
+  group_by(skupina) %>%
+  summarise(var = sd(hodnoty)^2)
 s2 # výběrové rozptyly
 
 max(s2$var) / min(s2$var)
 # Dle krabicového grafu a informace o poměru největšího a nejmenšího
 # rozptylů (<2) nepředpokládáme, že se rozptyly statisticky významně liší
 
-
 # Předpoklad normality nebyl zamítnut -> Bartlettův test
-bartlett.test(kysel.s$hodnoty ~ kysel.s$skupina)
+bartlett.test(kysel_s$hodnoty ~ kysel_s$skupina)
 
 # Na hladině významnosti 0,05 nelze zamítnout předpoklad o shodě rozptylů
-# (Bartlettův test, x_OBS = 0,878, df = 2, p-hodnota = 0,645).
-
+# (Bartlettův test, x_OBS = 0,878, df = 2, p-hodnota viz výstup).
 
 # Chceme srovnávat stř. hodnoty nezávislých výběrů z normálních rozdělení
 # se stejnými rozptyly -> ANOVA
 # příkaz aov() vyžaduje data ve standardním datovém formátu
 
-vysledky <- aov(kysel.s$hodnoty ~ kysel.s$skupina)
+vysledky <- aov(kysel_s$hodnoty ~ kysel_s$skupina)
 summary(vysledky)
 
 # Na hladině významnosti 0,05 zamítáme hypotézu o shodě středních hodnot
 # (ANOVA, p-hodnota<<0,001) -> mnohonásobné porovnávání
 
-
 # post-hoc analýza
 TukeyHSD(vysledky)
-
 
 # počítání efektů
 library(dplyr)
 
 # celkový průměr
-prumer_vsech <- mean(kysel.s$hodnoty)
+prumer_vsech <- mean(kysel_s$hodnoty)
 prumer_vsech
 
 # průměry ve skupinách
-efekty <- kysel.s %>%
-    group_by(skupina) %>%
-    summarize(mean_skup = mean(hodnoty))
+efekty <- kysel_s %>%
+  group_by(skupina) %>%
+  summarize(mean_skup = mean(hodnoty))
 
 # efekty
 efekty$efekt <- efekty$mean_skup - prumer_vsech
@@ -347,66 +344,57 @@ efekty %>% arrange(desc(efekt))
 # odpovídá celkovému průměru. Všechny tři skupiny pacientů jsou navzájem dle
 # obsahu kys. listové v krvi statisticky významně odlišné.
 
-
-# * Příklad 3. ####
-# Na farmě jsou chována tři plemena králíků. Byl proveden pokus kralici.xls, jehož cílem
-# bylo zjistit, zda i když chováme a vykrmujeme všechny králíky po stejnou dobu a za
-# stejných podmínek, existuje statisticky významný (průkazný) rozdíl mezi plemeny v
-# hmotnostech králíků. Ověřte.
-
+# ### Příklad 3.
+# Na farmě jsou chována tři plemena králíků. Byl proveden pokus kralici.xls, jehož cílem bylo
+# zjistit, zda i když chováme a vykrmujeme všechny králíky po stejnou dobu a za stejných podmínek,
+# existuje statisticky významný (průkazný) rozdíl mezi plemeny v hmotnostech králíků. Ověřte.
 
 kralici <- readxl::read_excel("data/testy_vicevyberove.xlsx", sheet = 2)
 colnames(kralici) <- c("viden", "cesky", "kalif") # přejmenování sloupců
 kralici
 
-
 # převod do standardního datového formátu
-kralici.s <- stack(kralici)
-colnames(kralici.s) <- c("hodnoty", "skupina")
-kralici.s <- na.omit(kralici.s)
-head(kralici.s)
+kralici_s <- stack(kralici)
+colnames(kralici_s) <- c("hodnoty", "skupina")
+kralici_s <- na.omit(kralici_s)
+head(kralici_s)
 
-
-boxplot(kralici.s$hodnoty ~ kralici.s$skupina)
+boxplot(kralici_s$hodnoty ~ kralici_s$skupina)
 # data obsahojí OP
 
-
 # Odstranění odlehlého pozorování
-pom <- boxplot(kralici.s$hodnoty ~ kralici.s$skupina, plot = FALSE)
+pom <- boxplot(kralici_s$hodnoty ~ kralici_s$skupina, plot = FALSE)
 pom$out
 
-kralici.s$hodnoty.bez <- kralici.s$hodnoty
-kralici.s$hodnoty.bez[kralici.s$hodnoty.bez %in% pom$out] <- NA
+kralici_s$hodnoty_bez <- kralici_s$hodnoty
+kralici_s$hodnoty_bez[kralici_s$hodnoty_bez %in% pom$out] <- NA
 
 # Krabicový graf
-boxplot(kralici.s$hodnoty.bez ~ kralici.s$skupina)
-
+boxplot(kralici_s$hodnoty_bez ~ kralici_s$skupina)
 
 library(dplyr)
 
-kralici.s %>%
-    group_by(skupina) %>%
-    summarise(norm.pval = shapiro.test(hodnoty.bez)$p.value)
+kralici_s %>%
+  group_by(skupina) %>%
+  summarise(norm_pval = shapiro.test(hodnoty_bez)$p.value)
 
 # Na hladině významnosti 0,05 nezamítáme předpoklad normality.
 
-
 # Informace potřebné pro nastavení zaokrouhlování
-kralici.s %>%
-    group_by(skupina) %>%
-    summarize(
-        len = sum(!is.nan(hodnoty.bez)),
-        sd = sd(hodnoty.bez, na.rm = TRUE)
-    )
+kralici_s %>%
+  group_by(skupina) %>%
+  summarize(
+    len = sum(!is.nan(hodnoty_bez)),
+    sd = sd(hodnoty_bez, na.rm = TRUE)
+  )
 
 # sd zaokrouhlujeme na 2 platné cifry
 # sd a míry polohy zaok. na setiny (sjednocení napříč druhy králíků)
 
-
 # Ověření shody rozptylů
-s2 <- kralici.s %>%
-        group_by(skupina) %>%
-        summarize(var = sd(hodnoty.bez, na.rm = TRUE)^2)
+s2 <- kralici_s %>%
+  group_by(skupina) %>%
+  summarize(var = sd(hodnoty_bez, na.rm = TRUE)^2)
 s2
 
 max(s2$var) / min(s2$var)
@@ -414,40 +402,36 @@ max(s2$var) / min(s2$var)
 # (blízký 2, avšak rozsah výběrů < 30) je těžší odhadnout, zda lze
 # předpokládat shodu rozptylů. Rozhodnout nám pomůže test.
 
-
 # Předpoklad normality nebyl zamítnut -> Bartlettův test
-bartlett.test(kralici.s$hodnoty.bez ~ kralici.s$skupina)
+bartlett.test(kralici_s$hodnoty_bez ~ kralici_s$skupina)
 
 # Na hladině významnosti 0,05 nelze zamítnout předpoklad o shodě rozptylů
-# (Bartlettův test, x_OBS = 3,1, df = 2, p-hodnota = 0,217).
-
+# (Bartlettův test, x_OBS = 3,1, df = 2, p-hodnota viz výstup).
 
 # Chceme srovnávat stř. hodnoty nezávislých výběrů z normálních
 # rozdělení se stejnými rozptyly -> ANOVA
 # příkaz aov() vyžaduje data ve standardním datovém formátu
 
-vysledky <- aov(kralici.s$hodnoty.bez ~ kralici.s$skupina)
+vysledky <- aov(kralici_s$hodnoty_bez ~ kralici_s$skupina)
 summary(vysledky)
 
 # Na hladině významnosti 0,05 zamítáme hypotézu o shodě středních hodnot
 # (p-hodnota<<0,001, ANOVA) -> mnohonásobné porovnávání
 
-
 # post-hoc analýza
 TukeyHSD(vysledky)
-
 
 # počítání efektů
 library(dplyr)
 
 # celkový průměr
-prumer_vsech <- mean(kralici.s$hodnoty.bez, na.rm = TRUE)
+prumer_vsech <- mean(kralici_s$hodnoty_bez, na.rm = TRUE)
 prumer_vsech
 
 # průměry ve skupinách
-efekty <- kralici.s %>%
-    group_by(skupina) %>%
-    summarize(mean_skup = mean(hodnoty.bez, na.rm = TRUE))
+efekty <- kralici_s %>%
+  group_by(skupina) %>%
+  summarize(mean_skup = mean(hodnoty_bez, na.rm = TRUE))
 
 # efekty
 efekty$efekt <- efekty$mean_skup - prumer_vsech
@@ -455,175 +439,109 @@ efekty$efekt <- efekty$mean_skup - prumer_vsech
 # vypsat setřízené
 efekty %>% arrange(desc(efekt))
 
+# ### Příklad 4.
+# Soutěž o nejlepší jakost výrobků obeslali čtyři výrobci A, B, C, D celkem 66 výrobky. Porota
+# sestavila pořadí (uvedeno pouze pořadí výrobku od nejlepšího k nejhoršímu), jež je uvedené v
+# souboru jakost.xls. Na základě uvedených údajů posuďte, zda původ výrobků má vliv na jeho jakost.
 
-# * Příklad 4. ####
-# Soutěž o nejlepší jakost výrobků obeslali čtyři výrobci A, B, C, D celkem 66 výrobky.
-# Porota sestavila pořadí (uvedeno pouze pořadí výrobku od nejlepšího k nejhoršímu), jež
-# je uvedené v souboru jakost.xls. Na základě uvedených údajů posuďte, zda původ výrobků
-# má vliv na jeho jakost.
-
-
-jakost.s <- readxl::read_excel("data/testy_vicevyberove.xlsx", sheet = 3)
-colnames(jakost.s) <- c("poradi", "skupina") # přejmenování sloupců
-head(jakost.s)
+jakost_s <- readxl::read_excel("data/testy_vicevyberove.xlsx", sheet = 3)
+colnames(jakost_s) <- c("poradi", "skupina") # přejmenování sloupců
+head(jakost_s)
 # data již jsou v standardním formátu
 
-
-boxplot(jakost.s$poradi ~ jakost.s$skupina)
+boxplot(jakost_s$poradi ~ jakost_s$skupina)
 
 # Ověření normality nemá smysl provádět - z povahy jde o diskr. data-pořadí
 
-
 # Informace potřebné pro nastavení zaokrouhlování
-jakost.s %>%
-    group_by(skupina) %>%
-    summarize(
-        len = length(poradi),
-        sd = sd(poradi)
-    )
+jakost_s %>%
+  group_by(skupina) %>%
+  summarize(
+    len = length(poradi),
+    sd = sd(poradi)
+  )
 
 # sd zaokrouhlujeme na 2 platné cifry
 # sd a míry polohy zaokrouhlujeme na celá čísla
 
+# U ordinálních pořadí popíšeme polohu a rozptýlení v každé skupině.
+jakost_s %>%
+  group_by(skupina) %>%
+  summarize(
+    n = n(), median = median(poradi),
+    IQR = IQR(poradi), .groups = "drop"
+  )
 
-# Ověření shody rozptylů
-s2 <- jakost.s %>%
-    group_by(skupina) %>%
-    summarize(var = sd(poradi)^2)
-s2
+# Leveneův test zde není podmínkou Kruskalova–Wallisova testu.
+# Rozdělení pořadí porovnáme graficky a globálním pořadovým testem níže.
+boxplot(poradi ~ skupina, data = jakost_s, ylab = "Pořadí")
 
-max(s2$var) / min(s2$var)
-# Dle krabicového grafu a informace o poměru největšího a nejmenšího
-# rozptylů (<2) lze předpokládat shodu rozptylů.
-# (Kruskalův - Wallisův test má větší sílu testu, jsou-li data homosk.)
+# Pořadí jsou ordinální data; porovnáváme jejich rozdělení mezi výrobci.
+kruskal.test(poradi ~ skupina, data = jakost_s)
 
+# Které dvojice výrobců se liší, posoudíme korigovanými párovými testy.
+jakost_s %>% rstatix::dunn_test(poradi ~ skupina, p.adjust.method = "bonferroni")
 
-# Jde o "pořadová" data, nemá smysl uvažovat o předpokladu norm.
-# -> Leveneův test
-car::leveneTest(jakost.s$poradi ~ jakost.s$skupina)
-# Na hladině významnosti 0,05 nelze zamítnout předpoklad o shodě rozptylů
-# (Leveneho test, x_OBS = 0,4, df_num = 3, df_denom = 62, p-hodnota = 0,750)
+# ### Příklad 5.
+# Byl sledován vliv tří preparátů na srážlivost krve. Kromě jiných ukazatelů byl zjišťován tzv.
+# trombinový čas. Údaje o 42 sledovaných osobách jsou zaznamenány v souboru trombin.xls. Závisí
+# velikost trombinového času na tom, jaký byl použit preparát?
 
-
-# Ověření symetrie
-
-jakost.s %>%
-    group_by(skupina) %>%
-    summarize(
-        sikmost = moments::skewness(poradi),
-        test.pval = lawstat::symmetry.test(poradi, boot = FALSE)$p.value
-    )
-
-
-# Chceme srovnávat mediány nezávislých výběrů -> Kruskalův-Wallisův test
-kruskal.test(jakost.s$poradi ~ jakost.s$skupina)
-
-# Na hladině významnosti 0,05 nelze zamítnout hypotézu o shodě mediánů
-# (Kruskalův-Wallisův test, x_OBS = 3,7, df = 3, p-hodnota=0,295).
-# Tj. statisticky významné rozdíly mezi výrobci (z hlediska pořadí
-# výrobků v soutěži) neexistují.
-
-
-# * Příklad 5. ####
-# Byl sledován vliv tří preparátů na srážlivost krve. Kromě jiných ukazatelů byl
-# zjišťován tzv. trombinový čas. Údaje o 42 sledovaných osobách jsou zaznamenány v
-# souboru trombin.xls. Závisí velikost trombinového času na tom, jaký byl použit
-# preparát?
-
-
-trombin.s <- readxl::read_excel("data/testy_vicevyberove.xlsx",
-    sheet = 4, skip = 1
+trombin_s <- readxl::read_excel("data/testy_vicevyberove.xlsx",
+  sheet = 4, skip = 1
 )
-colnames(trombin.s) <- c("hodnoty", "skupina") # přejmenování sloupců
+colnames(trombin_s) <- c("hodnoty", "skupina") # přejmenování sloupců
 
-head(trombin.s)
+head(trombin_s)
 # data jsou již ve standardním formátu
 
+# Explorační porovnání skupin; označené body automaticky neodstraňujeme.
+boxplot(hodnoty ~ skupina, data = trombin_s, ylab = "Trombinový čas")
 
-# explorační analýza - ověření OP
-boxplot(trombin.s$hodnoty ~ trombin.s$skupina)
-# neobsahuje OP
-
-
-# ověření normality
-library(dplyr)
-
-trombin.s %>%
-    group_by(skupina) %>%
-    summarize(norm.pval = shapiro.test(hodnoty)$p.value)
-
-# Na hladině významnosti 0,05 zamítáme předpoklad normality (u Ačka)
-
+# Popis tvaru rozdělení a velikostí skupin; grafy posuzujeme věcně
+trombin_s %>%
+  group_by(skupina) %>%
+  summarize(
+    n = n(), prumer = mean(hodnoty), median = median(hodnoty), sd = sd(hodnoty),
+    q1 = quantile(hodnoty, .25), q3 = quantile(hodnoty, .75), .groups = "drop"
+  )
 
 # Informace potřebné pro nastavení zaokrouhlování
 
-trombin.s %>%
-    group_by(skupina) %>%
-    summarize(len = length(hodnoty), stdev = sd(hodnoty))
+trombin_s %>%
+  group_by(skupina) %>%
+  summarize(len = length(hodnoty), stdev = sd(hodnoty))
 
 # sd zaokrouhlujeme na 2 platné cifry
 # sd a míry polohy zaokrouhlujeme na setiny (sjednocení napříč skupinami)
 
-
-# Ověření shody rozptylů (není nutné - stejně musíme použít KW)
-s2 <- trombin.s %>%
-        group_by(skupina) %>%
-        summarize(var = sd(hodnoty)^2)
-s2
-
-max(s2$var) / min(s2$var)
-# Dle krabicového grafu a informace o poměru největšího a nejmenšího
-# rozptylů (>>2) nelze předpokládat shodu rozptylů.
-
-
-# Předpoklad normality byl zamítnut -> Leveneho test
-
-# trombin.s$skupina = as.factor(trombin.s$skupina)
-
-car::leveneTest(trombin.s$hodnoty ~ trombin.s$skupina)
-
-# předpoklad homoskedasticity byl zamítnut
-
-
-# Ověření symetrie
-trombin.s %>%
+# Poměr výběrových rozptylů je pouze popisný údaj; neurčuje automaticky volbu testu.
+trombin_s %>%
   group_by(skupina) %>%
-  summarize(
-    sikmost = moments::skewness(hodnoty),
-    test.pval = lawstat::symmetry.test(hodnoty, boot = FALSE)$p.value
-  )
-# nezamítáme přepoklad symetrie dat
+  summarize(rozptyl = var(hodnoty), .groups = "drop")
 
+# Leveneův test je doplňková kontrola homogenity rozptylů.
+rstatix::levene_test(trombin_s, hodnoty ~ skupina)
 
-# Chceme srovnávat mediány nez. výběrů, která nemají norm. rozdělení
-# -> Kruskalův - Wallisův test
+# Pořadí jsou ordinální data; porovnáváme jejich rozdělení mezi výrobci.
+kruskal.test(poradi ~ skupina, data = jakost_s)
 
-kruskal.test(trombin.s$hodnoty, trombin.s$skupina)
-# Na hladině významnosti 0,05 zamítáme hypotézu o shodě mediánů
-# Tj. trombinový čas je statisticky významně
-# ovlivněn preparátem. -> mnohonásobné porovnávání
+# Které dvojice výrobců se liší, posoudíme korigovanými párovými testy.
+jakost_s %>% rstatix::dunn_test(poradi ~ skupina, p.adjust.method = "bonferroni")
 
-
-# altP = T nastavuje p-hodnotu tak, aby se při rozhodování
-# o statistické významnosti srovnávala s alfa
-# (defaultně: altp = FALSE, pak srovnáváme s alfa/2)
-
-dunn.test::dunn.test(trombin.s$hodnoty, trombin.s$skupina,
-    method = "bonferroni", altp = TRUE
-)
-
+trombin_s %>% rstatix::dunn_test(hodnoty ~ skupina, p.adjust.method = "bonferroni")
 
 # počítání efektů
 library(dplyr)
 
 # celkový průměr
-median_vsech <- median(trombin.s$hodnoty)
+median_vsech <- median(trombin_s$hodnoty)
 median_vsech
 
 # průměry ve skupinách
-efekty <- trombin.s %>%
-    group_by(skupina) %>%
-    summarize(median_skup = median(hodnoty))
+efekty <- trombin_s %>%
+  group_by(skupina) %>%
+  summarize(median_skup = median(hodnoty))
 
 # efekty
 efekty$efekt <- efekty$median_skup - median_vsech
@@ -631,40 +549,33 @@ efekty$efekt <- efekty$median_skup - median_vsech
 # vypsat setřízené
 efekty %>% arrange(desc(efekt))
 
-
-# * Příklad 6. (více skupin) ####
-# Co se Sněhurka dostala k sedmi trpaslíkům vycítila příležitost nemalého výdělku.
-# Trpaslíci Sněhurce v podstatě zobou z ruky a veškeré vydolované zlato jí ihned
-# předávají. Sněhurce však ani toto úplně nestačí a má pocit, že by mohla z trpaslíků
-# benefitovat více. Proto si začla zaznamenávat kolik kilogramů zlata denně od každého z
-# trpaslíků obdrží (snehurka.xlsx). Ověřte, zda se trpaslíci liší v množství vytěženého
-# zlata, pokud ano sestave homogenní skupiny z hlediska vytěženého zlata.
-
+# ### Příklad 6. (více skupin)
+# Co se Sněhurka dostala k sedmi trpaslíkům vycítila příležitost nemalého výdělku. Trpaslíci
+# Sněhurce v podstatě zobou z ruky a veškeré vydolované zlato jí ihned předávají. Sněhurce však ani
+# toto úplně nestačí a má pocit, že by mohla z trpaslíků benefitovat více. Proto si začla
+# zaznamenávat kolik kilogramů zlata denně od každého z trpaslíků obdrží (snehurka.xlsx). Ověřte,
+# zda se trpaslíci liší v množství vytěženého zlata, pokud ano sestave homogenní skupiny z hlediska
+# vytěženého zlata.
 
 zlato <- readxl::read_excel("data/snehurka.xlsx")
 head(zlato)
-# data jsou ve standardním dtovém formátu
-
+# data jsou ve standardním datovém formátu
 
 boxplot(zlato$hodnota ~ zlato$typ)
 # data neobsahují OP
 
-
-# ověření normality
-library(dplyr)
-
-zlato %>%
-    group_by(typ) %>%
-    summarize(p.hodnota = shapiro.test(hodnota)$p.value)
-
-# Na hladině významnosti 0,05 ne zamítáme předpoklad normality
-
+# Popis tvaru rozdělení a velikostí skupin; grafy posuzujeme věcně
+trombin_s %>%
+  group_by(skupina) %>%
+  summarize(
+    n = n(), prumer = mean(hodnoty), median = median(hodnoty), sd = sd(hodnoty),
+    q1 = quantile(hodnoty, .25), q3 = quantile(hodnoty, .75), .groups = "drop"
+  )
 
 # Předpoklad normality nebyl zamítnut -> Bartlettův test
 bartlett.test(zlato$hodnota ~ zlato$typ)
 
 # Na hladině významnosti 0,05 nelze zamítnout předpoklad o shodě rozptylů
-
 
 # ANOVA
 vysledky <- aov(zlato$hodnota ~ zlato$typ)
@@ -672,11 +583,9 @@ summary(vysledky)
 # Zamítáme předpoklad o shodě
 # -> existují stat. významné rozdíly ve středních hodnotách
 
-
 # POST-HOC
 res <- TukeyHSD(vysledky)[[1]]
 res
-
 
 # počítání efektů
 library(dplyr)
@@ -687,14 +596,12 @@ prumer_vsech
 
 # průměry ve skupinách
 efekty <- zlato %>%
-    group_by(typ) %>%
-    summarize(mean_skup = mean(hodnota))
+  group_by(typ) %>%
+  summarize(mean_skup = mean(hodnota))
 
 # efekty
 efekty$efekt <- efekty$mean_skup - prumer_vsech
 
 # vypsat setřízené
-efekty.s <- efekty %>% arrange(desc(efekt))
-efekty.s
-
-
+efekty_s <- efekty %>% arrange(desc(efekt))
+efekty_s

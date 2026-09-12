@@ -1,8 +1,11 @@
 linters: linters_with_defaults(
   object_name_linter = NULL,
+  object_usage_linter = NULL,
+  return_linter = NULL,
+  pipe_consistency_linter = pipe_consistency_linter("%>%"),
   commented_code_linter = NULL,
-  line_length_linter = NULL,
-  indentation_linter = NULL,
-  brace_linter = NULL,
-  trailing_blank_lines_linter = NULL
+  line_length_linter = line_length_linter(100L),
+  indentation_linter = indentation_linter(indent = 2L),
+  trailing_blank_lines_linter = trailing_blank_lines_linter()
   )
+encoding: "UTF-8"

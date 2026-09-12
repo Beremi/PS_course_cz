@@ -1,18 +1,27 @@
-# ......................................................................................
-# .............................**Cvičení 1 - Kombinatorika**............................
-# ..................Michal Béreš, Martina Litschmannová, Adéla Vrtková..................
-# ......................................................................................
+# Generováno z CV1/kombinatorika.ipynb. Upravujte zdrojový notebook.
 
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
 
-#  Typy kombinací ####
+# # Cvičení 1 — Kombinatorika
 #
-# Obrázek viz sbírka úloh.
+# Michal Béreš, Martina Litschmannová, Adéla Vrtková
+#
+# Rozlišíme, zda záleží na pořadí a zda se prvky mohou opakovat. Pro počty výběrů použijeme
+# faktoriál, mocniny a kombinační čísla.
 
+# ## Přehled výběrů
+#
+# | Záleží na pořadí? | Opakování | Typ výběru |
+# | --- | --- | --- |
+# | Ano | Ne | Variace bez opakování; při výběru všech prvků permutace |
+# | Ano | Ano | Variace s opakováním |
+# | Ano | Předem dané počty shodných prvků | Permutace s opakováním |
+# | Ne | Ne | Kombinace bez opakování |
+# | Ne | Ano | Kombinace s opakováním |
+#
+# V následujících vzorcích jsou $n$ a $k$ nezáporná celá čísla. Pro výběry bez opakování platí
+# $k\leq n$; kombinace s opakováním předpokládají $n\geq1$.
 
-# * Variace ####
+# ## Variace
 #
 # $V(n,k)$ - variace bez opakování
 # - $n$ je celkový počet entit
@@ -20,24 +29,18 @@
 #
 # $$V(n,k) = \frac{n!}{(n-k)!}$$
 #
-# Příklad: Kolika způsoby může dopadnout závod (zlatá, stříbrná, bronzová medaile),
-# soutěží-li 10 běžců?
+# Příklad: Kolika způsoby může dopadnout závod (zlatá, stříbrná, bronzová medaile), soutěží-li 10
+# běžců?
 
-
-# funkce se vytváří příkazem fucntion, je to objekt jehož jméno je dáno až proměnnou
-# do které tento objekt přiřadím
-variace <- function(n, k) # zde zadávám počet parametrů a jejich jména
-{ # celé tělo funkce je uzavřeno mezi závorkami {...}
-    citatel <- factorial(n) # faktoriál v originálním Rku existuje tak jej použijeme
-    jmenovatel <- factorial(n - k)
-    return(citatel / jmenovatel) # to co funkce vrátí se dává do příkazu return(...)
+# Funkce přijímá počet dostupných prvků n a velikost výběru k.
+variace <- function(n, k) {
+  factorial(n) / factorial(n - k)
 }
-
 
 # řešení příkladu:
 variace(10, 3)
 
-# * Permutace ####
+# ## Permutace
 #
 # Jedná se o speciální případ variace, kdy $n=k$.
 #
@@ -48,16 +51,14 @@ variace(10, 3)
 #
 # Příklad: Kolika způsoby si může 5 lidí sednout do řady mající 5 míst?
 
-
 permutace <- function(n) {
-    return(factorial(n))
+  return(factorial(n))
 }
-
 
 # řešení příkladu:
 permutace(5)
 
-# * Variace s opakováním ####
+# ## Variace s opakováním
 #
 # $V^*(n,k)$ - variace s opakováním
 # - $n$ je celkový počet entit
@@ -67,40 +68,25 @@ permutace(5)
 #
 # Příklad: Kolik různých kódů o délce 4 znaků lze vytvořit z písmen A, B, C?
 
-
 variace_opak <- function(n, k) {
-    return(n^k)
+  return(n^k)
 }
-
 
 # řešení příkladu:
 variace_opak(3, 4)
 
-# * Permutace s opakováním ####
+# ## Permutace s opakováním
 #
 # $P^*(n_1,n_2,n_3,....,n_k)$ - permutace s opakováním
-# - $n_1,..., n_k$ jednotlivé počty unikátních entit
+# - $n_1,..., n_k$ počty jednotlivých druhů prvků; celkem $n = n_1 + \cdots + n_k$
 #
-# $$P^*(n_1,n_2,n_3,....,n_k) = \frac{n!}{n_1! \cdot n_2! \cdot n_3! \cdot ... \cdot
-# n_k!}$$
+# $$P^*(n_1,n_2,n_3,....,n_k) = \frac{n!}{n_1! \cdot n_2! \cdot n_3! \cdot ... \cdot n_k!}$$
 #
 # Příklad: Kolik různých slov lze vytvořit jako anagram z písmen slova "AUTOMAT"?
 
-
-permutace_opak <- function(vec_n) # vec_n je vektor počtů hodnot př.: vec_n = c(2,2,2,4,3)
-{
-    n <- sum(vec_n) # spočteme kolik máme hodnot celkem
-    res_temp <- factorial(n) # jejich faktoriál = hodnota v čitateli
-    # jednoduchý cyklus začíná příkazem for, pak v závorkách následuje název iterátoru a z
-    # jakého seznamu bude brán
-    for (pocet in vec_n) # pocet je iterátor a postupně bude nabývat hodnot z vektoru vec_n
-    {
-        # postupně dělíme faktoriálem každého počtu unikátních entit
-        res_temp <- res_temp / factorial(pocet)
-    }
-    return(res_temp)
+permutace_opak <- function(pocty) {
+  factorial(sum(pocty)) / prod(factorial(pocty))
 }
-
 
 # řešení příkladu:
 
@@ -109,9 +95,9 @@ pocty <- c(2, 1, 2, 1, 1) # vektor počtů unikátních entit
 
 permutace_opak(pocty)
 
-# * Kombinace ####
+# ## Kombinace
 #
-# $C(n,k)$ - kombinace = tedy variace, kde nezálíží na pořadí
+# $C(n,k)$ - kombinace = tedy variace, kde nezáleží na pořadí
 # - $n$ je celkový počet entit
 # - $k$ je velikost výběru
 #
@@ -119,28 +105,25 @@ permutace_opak(pocty)
 #
 # Příklad: Kolika způsoby můžeme vybrat 3 lidi z 10?
 
-
 kombinace <- function(n, k) {
-    return(choose(n, k)) # funkce pro kombinace už existuje v Rku a jmenuje se choose
+  return(choose(n, k)) # funkce pro kombinace už existuje v Rku a jmenuje se choose
 }
-
 
 # řešení příkladu:
 kombinace(10, 3)
 
 #
-# * Kombinace s opakováním ####
+# ## Kombinace s opakováním
 #
 # $C^*(n,k)$ – kombinace s opakováním
 # - $n$ je počet různých skupin
 # - $k$ je velikost výběru
 #
-# Vzorec pro **kombinace s opakováním** lze odvodit pomocí **uspořádání výběru**, a to
-# tak, že místo výběru konkrétních prvků se zaměříme na **rozdělení $k$ objektů** do
-# **$n$ skupin**.
+# Vzorec pro **kombinace s opakováním** lze odvodit pomocí **uspořádání výběru**, a to tak, že místo
+# výběru konkrétních prvků se zaměříme na **rozdělení $k$ objektů** do **$n$ skupin**.
 #
-# Například výběry (s opakováním, kde nezáleží na pořadí) 6 písmen ze {X, Y, Z} lze
-# reprezentovat jako:
+# Například výběry (s opakováním, kde nezáleží na pořadí) 6 písmen ze {X, Y, Z} lze reprezentovat
+# jako:
 #
 # ```
 # XX|Y|ZZZ → (2,1,3)
@@ -150,57 +133,148 @@ kombinace(10, 3)
 # ```
 #
 # - Počet separátorů je počet skupin minus 1, tedy $n-1$.
-# - Dále máme $k$ vybraných objektů, což znamená, že celkově máme $(k + n - 1)$ pozic, z
-# nichž vybíráme $(n-1)$ pro separátory.
-# - Protože při výběru pozic pro separátory nezáleží na pořadí, počet možností je dán
-# kombinačním číslem $C(n+k-1,n-1)$.
-# - A protože kombinační čísla jsou symetrická vzhledem k velikosti výběru, platí
-# $C(n,k) = C(n,n-k)$.
+# - Dále máme $k$ vybraných objektů, což znamená, že celkově máme $(k + n - 1)$ pozic, z nichž
+# vybíráme $(n-1)$ pro separátory.
+# - Protože při výběru pozic pro separátory nezáleží na pořadí, počet možností je dán kombinačním
+# číslem $C(n+k-1,n-1)$.
+# - A protože kombinační čísla jsou symetrická vzhledem k velikosti výběru, platí $C(n,k) =
+# C(n,n-k)$.
 #
 # Tedy:
 #
 # $$C^*(n,k) = C(n+k-1,n-1) = C(n+k-1,k) = \frac{(n+k-1)!}{k!(n-1)!}$$
 #
-# ** Příklad ####
-# Kolik různých nákupů můžeme udělat v obchodě, kde nabízejí 5 různých druhů zboží,
-# pokud chceme koupit 7 kusů zboží? (Předpokládáme neomezené množství zboží.)
-# ```
-
+# ### Příklad
+# Kolik různých nákupů můžeme udělat v obchodě, kde nabízejí 5 různých druhů zboží, pokud chceme
+# koupit 7 kusů zboží? (Předpokládáme neomezené množství zboží.)
 
 kombinace_opak <- function(n, k) {
-    return(choose(n + k - 1, k)) # použijeme známý vzorec
+  return(choose(n + k - 1, k)) # použijeme známý vzorec
 }
-
 
 # řešení příkladu:
 kombinace_opak(5, 7)
 
-# ---
-#  Úlohy k procvičení ####
-# ---
-# * Příklad 1. ####
+# ## Doplňující úlohy
+#
+# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+#
+# Zdroj: `ps_cviceni_1_kombinatorika_doplnujici.docx`. Zadání se stejnými daty jako ve sbírce
+# neopakujeme.
+
+# ### Košile a kravaty
+#
+# Manažer má čtyři košile a sedm kravat. Kolik různých dvojic košile a kravaty může zvolit?
+#
+# **Postup řešení.** Každou košili spojíme s každou kravatou.
+
+4 * 7
+
+# ### Barvy pokojů
+#
+# Kolika způsoby vymalujeme tři různé pokoje čtyřmi barvami? Určete počet, pokud se barvy mohou
+# opakovat, a pokud musí mít každý pokoj jinou barvu.
+#
+# **Postup řešení.** Pokoje rozlišujeme; jde o variace s opakováním a bez opakování.
+
+4^3
+variace(4, 3)
+
+# ### Vedení výboru
+#
+# Osmičlenný výbor vybírá tříčlenné vedení. Kolik možností má bez rozlišení funkcí a kolik při
+# obsazení funkcí předsedy, místopředsedy a tajemníka?
+#
+# **Postup řešení.** Bez funkcí na pořadí nezáleží, s funkcemi záleží.
+
+choose(8, 3)
+variace(8, 3)
+
+# ### Registrační značky
+#
+# Kolik značek tvořených třemi písmeny následovanými čtyřmi číslicemi lze sestavit z 26 písmen a
+# číslic 0–9? Znaky se mohou opakovat.
+#
+# **Postup řešení.** Sedm pozic volíme nezávisle. Jde o zjednodušený model značek.
+
+26^3 * 10^4
+
+# ### Vagóny
+#
+# Kolika způsoby seřadíme devět navzájem různých vagónů za lokomotivu?
+#
+# **Postup řešení.** Seřazujeme všechny prvky bez opakování.
+
+factorial(9)
+
+# ### Třídní výbor
+#
+# Ve třídě je 12 chlapců a osm dívek. Kolika způsoby vybereme čtyřčlenný výbor
+#
+# - **a)** bez omezení,
+#
+# - **b)** se dvěma chlapci a dvěma dívkami,
+#
+# - **c)** s alespoň jedním chlapcem?
+#
+# **Postup řešení.** V bodě
+#
+# - **c)** odečteme výbory tvořené pouze dívkami.
+
+choose(20, 4)
+choose(12, 2) * choose(8, 2)
+choose(20, 4) - choose(8, 4)
+
+# ### Zmrzlinový pohár
+#
+# Ze sedmi druhů zmrzliny vybíráme tři kopečky. Určete počty možností
+#
+# - **a)** bez opakování a bez pořadí,
+#
+# - **b)** s opakováním a bez pořadí,
+#
+# - **c)** bez opakování s pořadím a
+#
+# - **d)** s opakováním s pořadím.
+#
+# **Postup řešení.** Postupně použijeme kombinace, kombinace s opakováním a oba druhy variací.
+
+choose(7, 3)
+choose(7 + 3 - 1, 3)
+variace(7, 3)
+7^3
+
+# ### Anagramy
+#
+# Kolik anagramů mají slova VOLANT a MATEMATIKA? Anagramy slova STATISTIKA jsou v původní sbírce
+# (příklad 13).
+#
+# **Postup řešení.** Ve slově MATEMATIKA jsou tři A, dvě M a dvě T.
+
+factorial(6)
+permutace_opak(c(3, 2, 2, 1, 1, 1))
+
+# ## Původní ze sbírky
+# ### Příklad 1.
 #
 # Které heslo je bezpečnější?
 # * Heslo o délce osm znaků složené pouze z číslic.
 # * Heslo o délce pět znaků složené pouze z písmen anglické abecedy.
+# Předpokládáme náhodnou rovnoměrnou volbu hesla; porovnáváme počet možností pro hrubé hledání.
 
+pocet_ciselnych_hesel <- 10^8
+pocet_pismennych_hesel <- 26^5
+pocet_ciselnych_hesel / pocet_pismennych_hesel
+# Číselné heslo má přibližně 8,42krát více možností.
 
-# heslo 1
-h1 <- variace_opak(n = 10, k = 8)
-# heslo 2
-h2 <- variace_opak(n = 26, k = 5)
-h1 / h2
-
-
-# * Příklad 2. ####
+# ### Příklad 2.
 #
-# Jak dlouho by trvalo vyřešení problému obchodního cestujícího pro n = 10 měst hrubou
-# silou, jestliže vyhodnocení délky každé z možných cest trvá 1 µs?
+# Jak dlouho by trvalo vyřešení problému obchodního cestujícího pro n = 10 měst hrubou silou,
+# jestliže vyhodnocení délky každé z možných cest trvá 1 µs?
 #
 # 1. Kolik je možných setřízení pro n = 10 měst?
-# 2. Pokud jsou cesty symetrické (z A do B je stejná vzdálenost jako z B do A), kolik je
-# unikátních cyklů?
-
+# 2. Pokud jsou cesty symetrické (z A do B je stejná vzdálenost jako z B do A), kolik je unikátních
+# cyklů?
 
 n <- 10
 
@@ -215,95 +289,82 @@ pocet
 cas <- pocet / 1000000
 cas
 
-
-# * Příklad 3. ####
+# ### Příklad 3.
 #
-# Jak rozdělit kořist mezi 2 loupežníky, aby dostali oba věci ve stejné hodnotě
-# (případně co nejbližší hodnotě). Tj. lze rozdělit N zadaných čísel do dvou skupin tak,
-# aby součet čísel v obou skupinách byl stejný (nebo alespoň co nejbližší)?
+# Jak rozdělit kořist mezi 2 loupežníky, aby dostali oba věci ve stejné hodnotě (případně co
+# nejbližší hodnotě). Tj. lze rozdělit N zadaných čísel do dvou skupin tak, aby součet čísel v obou
+# skupinách byl stejný (nebo alespoň co nejbližší)?
 #
 # **Kolik možností by bylo třeba vyzkoušet, pokud bychom úlohu řešili hrubou silou?**
+# Loupežníky rozlišujeme a připouštíme i prázdnou skupinu. Počítáme pouze počet přiřazení, nikoli
+# počet rozdělení se stejnou hodnotou.
 
+pocet_predmetu <- 10
+pocet_loupezniku <- 2
+pocet_loupezniku^pocet_predmetu
 
-N <- 10
-L <- 4
-variace_opak(n = L, k = N)
-
-
-# * Příklad 4. ####
+# ### Příklad 4.
 #
 # Kolik anagramů slova "AUTO" můžeme vytvořit?
 #
-# Kolik anagramů slova "AUTOMOBILKA" můžeme vytvořit? Kolik z nich začína na "K"?
+# Kolik anagramů slova "AUTOMOBILKA" můžeme vytvořit? Kolik z nich začíná na "K"?
 
+factorial(4) # AUTO: čtyři různá písmena
+# AUTOMOBILKA: 11 písmen, A a O se vyskytují dvakrát.
+permutace_opak(c(2, 2, 1, 1, 1, 1, 1, 1, 1))
+# Pokud pevně umístíme K na začátek, zbývá deset písmen.
+permutace_opak(c(2, 2, 1, 1, 1, 1, 1, 1))
 
-permutace(4)
-vec <- c(2, 1, 1, 2, 1, 1, 1, 1, 1)
-sum(vec)
-permutace_opak(vec)
-
-vec <- c(2, 1, 1, 2, 1, 1, 1, 1)
-sum(vec)
-permutace_opak(vec)
-
-
-# * Příklad 5.  ####
+# ### Příklad 5.
 #
 # V obchodě mají 6 druhů barevných hrníčků.
-# - Kolika různými způsoby můžeme koupit 4 různě-barevné hrníčky?
-# - Kolika různými možnostmi můžeme nakoupit 5 hrníčků (pokud nám nevadí více od stejné
-# barvy)?
-# - Jak se situace změní, pokud budou mít od každého pouze 4 kusy (a nám nevadí více
-# stejné barvy)?
-
+# - Kolika různými způsoby můžeme koupit 4 různobarevné hrníčky?
+# - Kolika různými možnostmi můžeme nakoupit 5 hrníčků (pokud nám nevadí více od stejné barvy)?
+# - Jak se situace změní, pokud budou mít od každého pouze 4 kusy (a nám nevadí více stejné barvy)?
 
 kombinace(6, 4)
 kombinace_opak(6, 5)
 kombinace_opak(6, 5) - 6
 
-
-# * Příklad 6. (sbírka kap. 1, př. 7,8) ####
+# ### Příklad 6. (sbírka kap. 1, př. 7,8)
 #
-# Z urny se třemi koulemi, dvěma červenými a jednou bílou, budou současně vybrány dvě
-# koule.
-# Student a učitel uzavřou sázku. Pokud budou obě koule stejné barvy, vyhraje student.
-# Pokud
+# Z urny se třemi koulemi, dvěma červenými a jednou bílou, budou současně vybrány dvě koule.
+# Student a učitel uzavřou sázku. Pokud budou obě koule stejné barvy, vyhraje student. Pokud
 # budou mít koule různou barvu, vyhraje učitel.
 # - Je hra férová? Jaké jsou pravděpodobnosti výhry učitele a studenta?
 # - Jakou kouli je třeba přidat, aby hra byla férová?
 
+pravdepodobnost_student <- choose(2, 2) / choose(3, 2)
+pravdepodobnost_ucitel <- 1 - pravdepodobnost_student
+c(student = pravdepodobnost_student, ucitel = pravdepodobnost_ucitel)
+# Přidáme červenou kouli: ze čtyř koulí jsou tři červené.
+choose(3, 2) / choose(4, 2) # 1/2, hra je férová
 
-kombinace(3, 2)
-kombinace(4, 2)
-
-
-# * Příklad 7. ####
+# ### Příklad 7.
 #
 # V balíčku je 5 různých párů ponožek (levá a pravá ponožka je vždy stejná).
 # - Kolik různých dvojic ponožek lze vybrat?
 # - Kolika různými způsoby se mohu obout? (tj. záleží na tom co je na které noze)
-
+# Počítáme barevné kombinace; dvě ponožky téhož páru nerozlišujeme.
 
 kombinace_opak(n = 5, k = 2)
 variace_opak(n = 5, k = 2)
 kombinace_opak(n = 5, k = 2) * 2 - 5
 
-
-# * Příklad 8. ####
+# ### Příklad 8.
 #
 # Mám 12 závaží o hmotnostech 1,2,...,12 kg.
 # - Kolika způsoby je mohu rozdělit na 2 hromádky?
 # - Kolika způsoby je mohu rozdělit na 3 hromádky?
-# - Kolika způsoby je mohu rozdělit na 3 hromádky, má-li na všech být stejný počet
-# závaží?
-# - Kolika způsoby je mohu rozdělit na 3 hromádky o stejném počtu závaží, pokud hmotnost
-# žádné z nich nesmí překročit 40 kg?
+# - Kolika způsoby je mohu rozdělit na 3 hromádky, má-li na všech být stejný počet závaží?
+# - Kolika způsoby je mohu rozdělit na 3 hromádky o stejném počtu závaží, pokud hmotnost žádné z
+# nich nesmí překročit 40 kg?
+# Hromádky nerozlišujeme a každá musí být neprázdná. V posledních dvou bodech má každá čtyři závaží.
 
-
-# 1.
-variace_opak(2, 12)
-# 2.
-variace_opak(3, 12)
+# Každé přiřazení dvěma označeným hromádkám započítá rozdělení dvakrát.
+(2^12 - 2) / factorial(2)
+# Ze všech přiřazení odečteme ta s prázdnou hromádkou (princip inkluze a exkluze).
+(3^12 - 3 * 2^12 + 3) / factorial(3)
 
 # 3.
 permutace_opak(c(4, 4, 4)) / permutace(3)
@@ -318,18 +379,16 @@ kombinace(12, 4) * kombinace(8, 4) * kombinace(4, 4) / permutace(3)
 permutace_opak(c(4, 4)) / permutace(2)
 permutace_opak(c(4, 4, 4)) / permutace(3) - 2 * (permutace_opak(c(4, 4)) / permutace(2))
 
-# * Příklad 9. ####
+# ### Příklad 9.
 #
-# Mám 20 semínek od každého ze tří druhů zeleniny (mrkev, ředkvička, celer). Bohužel se
-# pomíchala.
-# - Do truhlíku zasadím 5 náhodných semínek. Jaká je pravděpodobnost, že mezi nimi budou
-# alespoň tři ředkvičky?
-# - Do truhlíku zasadím 5 náhodných semínek. Jaká je pravděpodobnost, že mezi nimi bude
-# více mrkví než celerů?
-
+# Mám 20 semínek od každého ze tří druhů zeleniny (mrkev, ředkvička, celer). Bohužel se pomíchala.
+# - Do truhlíku zasadím 5 náhodných semínek. Jaká je pravděpodobnost, že mezi nimi budou alespoň tři
+# ředkvičky?
+# - Do truhlíku zasadím 5 náhodných semínek. Jaká je pravděpodobnost, že mezi nimi bude více mrkví
+# než celerů?
 
 # 1.
-# počet všech možností výběru 5-ti semínek
+# počet všech možností výběru pěti semínek
 kombinace(60, 5)
 # počet možností výběru kde jsou právě 3 ředkvičky
 kombinace(20, 3) * kombinace(40, 2)
@@ -339,8 +398,25 @@ kombinace(20, 4) * kombinace(40, 1)
 kombinace(20, 5)
 
 # pravděpodobnost, že výběr obsahuje alespoň 3 ředkvičky
-(kombinace(20, 3) * kombinace(40, 2) + kombinace(20, 4) * kombinace(40, 1) + kombinace(20, 5)) / kombinace(60, 5)
-
+(kombinace(
+  20,
+  3
+) * kombinace(
+  40,
+  2
+) + kombinace(
+  20,
+  4
+) * kombinace(
+  40,
+  1
+) + kombinace(
+  20,
+  5
+)) / kombinace(
+  60,
+  5
+)
 
 # 2.
 # kolik je možností kdy bude přesně stejně mrkví a celerů (0 a 0) (1 a 1) a (2 a 2)
@@ -350,6 +426,6 @@ kombinace(20, 1) * kombinace(20, 2) * kombinace(20, 2)
 
 # ve zbytku možností je to půl na půl, více mrkví nebo více celerů
 ((kombinace(60, 5) - (
-    kombinace(20, 5) +
-        kombinace(20, 3) * kombinace(20, 1) * kombinace(20, 1) +
-        kombinace(20, 1) * kombinace(20, 2) * kombinace(20, 2))) / 2) / kombinace(60, 5)
+  kombinace(20, 5) +
+    kombinace(20, 3) * kombinace(20, 1) * kombinace(20, 1) +
+    kombinace(20, 1) * kombinace(20, 2) * kombinace(20, 2))) / 2) / kombinace(60, 5)

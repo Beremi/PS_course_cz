@@ -1,60 +1,41 @@
 {
-    "name": "R & Jupyter Environment",
+    "name": "Pravděpodobnost a statistika (R + Jupyter)",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": "..",
+        "args": {
+            "R_VERSION": "4.5.3"
+        }
+    },
+    "remoteUser": "vscode",
+    "updateRemoteUserUID": true,
+    "containerEnv": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+    },
     "customizations": {
         "vscode": {
             "extensions": [
-                "ms-python.python",
+                "REditorSupport.r",
                 "ms-toolsai.jupyter",
-                "reditorsupport.r",
-                "mhutchie.git-graph",
-                "oderwat.indent-rainbow",
-                "visualstudioexptteam.vscodeintellicode",
-                "grapecity.gc-excelviewer",
-                "mathematic.vscode-pdf",
-                "ms-toolsai.jupyter-keymap"
+                "ms-python.python",
+                "GrapeCity.gc-excelviewer"
             ]
         },
         "codespaces": {
-            // "openFiles": [""]
+            "openFiles": [
+                "README.md"
+            ]
         }
     },
-    "build": {
-        "dockerfile": "Dockerfile",
-        // Update VARIANT to pick a specific R version: 4, 4.1, 4.0
-        // More info: https://github.com/rocker-org/devcontainer-images/pkgs/container/devcontainer%2Ftidyverse
-        "args": {
-            "VARIANT": "4"
-        }
-    },
-    // Install Dev Container Features. More info: https://containers.dev/features
-    "features": {
-        "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {},
-        // Install JupyterLab and IRkernel.
-        // More info: https://github.com/rocker-org/devcontainer-templates/tree/main/src/r-ver
-        "ghcr.io/rocker-org/devcontainer-features/r-rig:1": {
-            "version": "none",
-            "installJupyterlab": true
-        }
-    },
-    // Forward Jupyter and RStudio ports
     "forwardPorts": [
-        8787,
         8888
     ],
     "portsAttributes": {
-        "8787": {
-            "label": "Rstudio",
-            "requireLocalPort": true,
-            "onAutoForward": "ignore"
-        },
         "8888": {
-            "label": "Jupyter",
-            "requireLocalPort": true,
-            "onAutoForward": "ignore"
+            "label": "JupyterLab",
+            "onAutoForward": "notify"
         }
-    },
-    // Use 'postAttachCommand' to run commands after the container is started.
-    "postAttachCommand": "sudo rstudio-server start"
-    // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root
-    // "remoteUser": "root"
+    }
 }

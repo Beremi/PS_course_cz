@@ -1,87 +1,265 @@
-# ......................................................................................
-# ..............................Cvičení 1 - Pravděpodobnost.............................
-# ..................Michal Béreš, Adéla Vrtková, Martina Litschmannová .................
-# ......................................................................................
+# Generováno z CV1/pravdepodobnost.ipynb. Upravujte zdrojový notebook.
 
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
 
-# V tomto cvičení projdeme úvod do pravděpodobnosti. Předpokládáme znalosti z přednášky,
-# především pojmy:
+# # Cvičení 1 — Pravděpodobnost
 #
+# Michal Béreš, Adéla Vrtková, Martina Litschmannová
+
+# ## Základní pojmy a pravidla
 #
+# Základní prostor $\Omega$ obsahuje všechny výsledky náhodného pokusu. Jev $A$ je množina výsledků,
+# při kterých nastává sledovaná situace. V konečném prostoru můžeme za jev považovat každou
+# podmnožinu; v obecném prostoru pracujeme s určeným systémem měřitelných podmnožin. Elementární jev
+# obsahuje jediný výsledek.
 #
-# ** Základní prostor ####
-# Základní prostor $\Omega$ je množina všech možných výsledků nějakého náhodného pokusu.
+# Pravděpodobnost je funkce přiřazující jevům čísla. Platí $0\leq P(A)\leq1$, $P(\Omega)=1$ a pro
+# navzájem disjunktní jevy $A_1,A_2,\ldots$ také
+# $$P\!\left(\bigcup_{i=1}^{\infty}A_i\right)=\sum_{i=1}^{\infty}P(A_i).$$
 #
-# ** Jev ####
-# Jev je libovolná podmnožina základního prostoru $\Omega$.
+# Pokud jsou všechny výsledky konečného prostoru stejně pravděpodobné, počítáme pravděpodobnost jako
+# podíl počtu příznivých a všech výsledků. Obecně platí
+# $$P(A^c)=1-P(A),\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B).$$
 #
-# ** Elementární jev ####
-# Elementární jev je jev, který obsahuje pouze jeden prvek základního prostoru $\Omega$.
+# **Podmíněná pravděpodobnost** je
+# $$P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.$$
+# Nezávislost znamená $P(A\cap B)=P(A)P(B)$. Nezaměňujeme ji s disjunktností: dva jevy s kladnou
+# pravděpodobností, které nemohou nastat současně, nejsou nezávislé.
 #
-# ** Úplná množina vzájemně disjunktních jevů ####
-# Množina jevů $A_1, A_2, \ldots, A_n$ je úplná množina vzájemně disjunktních jevů,
-# pokud platí:
-# 1. $A_1 \cup A_2 \cup \ldots \cup A_n = \Omega$
-# 2. $A_i \cap A_j = \emptyset$ pro $i \neq j$
+# **Úplná pravděpodobnost.** Nechť $B_1,\ldots,B_n$ tvoří rozklad $\Omega$ na navzájem disjunktní
+# jevy s kladnými pravděpodobnostmi. Pak
+# $$P(A)=\sum_{i=1}^{n}P(B_i)P(A\mid B_i).$$
 #
+# **Bayesova věta.** Je-li navíc $P(A)>0$, pak
+# $$P(B_k\mid A)=\frac{P(B_k)P(A\mid B_k)}{\sum_{i=1}^{n}P(B_i)P(A\mid B_i)}.$$
 #
-# * Definice pravděpodobnosti ####
-# Pravděpodobnost je číslo, které přiřazuje každému jevu $A$ číslo $P(A)$, splňující
-# následující podmínky:
-# 1. $0 \leq P(A) \leq 1$
-# 2. $P(\Omega)=1$
-# 3. Jestliže $A_1, A_2, \ldots$ jsou navzájem disjunktní jevy, pak $P(A_1 \cup A_2 \cup
-# \ldots)=P(A_1)+P(A_2)+\ldots$
+# Před každým výpočtem určíme model: které výsledky jsou stejně pravděpodobné, co je podmínkou a kde
+# předpokládáme nezávislost.
+
+# ## Doplňující úlohy
 #
+# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
 #
-# * Věta o podmíněné pravděpodobnosti ####
-# $$P(A|B)=\frac{P(A \cap B)}{P(B)}, \quad P(B) \neq 0$$
+# Zdroj: `ps_cviceni_2_pravdepodobnost.pdf` (test z teorie a příklady), jeho DOCX verze a
+# `ps_doplnkove_priklady_pravdepodobnost_ML` (PDF/DOCX). Souběžné verze se stejným zadáním jsou
+# sloučené. Medicínské údaje níže jsou parametry převzatých početních úloh.
+
+# ### Ověření základních pravidel
 #
-# * Úplná pravděpodobnost ####
-# $$P(A)=\sum_{i=1}^{n}P(B_i)P(A|B_i), \quad P(B_i) \neq 0, \forall i = 1,\ldots,n$$
+# Rozhodněte a zdůvodněte:
 #
-# * Bayesova věta ####
-# $$P(B_k|A)=\frac{P(B_k)P(A|B_k)}{\sum_{i=1}^{n}P(B_i)P(A|B_i)}, \quad P(B_i) \neq 0,
-# \forall i = 1,\ldots,n$$
+# - **a)** Vychází klasická definice ze stability relativních četností?
+#
+# - **b)** Určují Kolmogorovovy axiomy pravděpodobnosti jednotlivých výsledků?
+#
+# - **c)** Mohou být jevy s pravděpodobnostmi 0,7 a 0,5 disjunktní?
+#
+# - **d)** Je deset panen při spravedlivých hodech mincí méně pravděpodobných než deset sudých
+# výsledků při spravedlivých hodech kostkou? Dále napište pravidla pro podmíněnou pravděpodobnost,
+# průnik a sjednocení obecných, disjunktních a nezávislých jevů.
+#
+# **Postup řešení.**
+#
+# - **a)** Ne: klasická definice počítá stejně pravděpodobné výsledky.
+#
+# - **b)** Ne: axiomy omezují přípustné přiřazení, ale neurčují model.
+#
+# - **c)** Ne: průnik má pravděpodobnost alespoň 0,2.
+#
+# - **d)** Ne: při nezávislých hodech jsou pravděpodobnosti stejné. Obecně $P(A\cap B)=P(A\mid
+# B)P(B)=P(B\mid A)P(A)$ a $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Pro disjunktní jevy je průnik prázdný.
+# Pro nezávislé jevy dosadíme $P(A\cap B)=P(A)P(B)$. Podmíněné pravděpodobnosti vyžadují kladný
+# jmenovatel.
 
+0.7 + 0.5 - 1
+(1 / 2)^10
+(3 / 6)^10
 
-# ---
-#  Úlohy k procvičení ####
-# ---
-# * Příklad 1. ####
-# Určete pravděpodobnost, že při hodu 20stěnnou spravedlivou (férovou) kostkou padne
-# číslo větší než 14.
+# ### Sériový a paralelní blok
+#
+# Každá z deseti nezávislých součástek selže s pravděpodobností p. Vyjádřete pravděpodobnost poruchy
+# paralelního a sériového bloku.
+#
+# **Postup řešení.** Paralelní blok selže při poruše všech součástek, sériový při poruše alespoň
+# jedné. Funkce umožní dosadit libovolné p od 0 do 1.
 
+porucha_paralelni <- function(p) p^10
+porucha_seriovy <- function(p) 1 - (1 - p)^10
+porucha_paralelni(0.1)
+porucha_seriovy(0.1)
 
-omega <- 1:20
-omega
-A <- c(15, 16, 17, 18, 19, 20)
-A
-# pravděpodobnost jako podíl příznivých ku všem
-length(A) / length(omega)
+# ### Vojenská kolona
+#
+# Kolonu tvoří dva vozy UAZ, tři Pragy V3S a čtyři Tatry 138. S jakou pravděpodobností budou při
+# rovnoměrném náhodném seřazení všechna vozidla stejného typu vedle sebe?
+#
+# **Postup řešení.** Seřadíme tři bloky a uvnitř každého bloku jednotlivá vozidla. Všech devět
+# vozidel zde rozlišujeme.
 
+factorial(3) * factorial(2) * factorial(3) * factorial(4) / factorial(9)
 
-# * Příklad 2. ####
-# Určete pravděpodobnost, že při hodu 20stěnnou kostkou padne číslo větší než 14,
-# víte-li, že sudá čísla padají 2x častěji než lichá.
+# ### Alespoň jedno eso
+#
+# Z balíčku 32 karet se čtyřmi esy vytáhneme bez vracení tři karty. Jaká je pravděpodobnost alespoň
+# jednoho esa?
+#
+# **Postup řešení.** Od jedničky odečteme pravděpodobnost výběru tří karet bez esa.
 
+1 - choose(28, 3) / choose(32, 3)
 
-# 2*P_liche = P_sude
-# sum(P) = 1
-P_liche <- 1 / 30
-P_sude <- 2 * P_liche
+# ### Rozlomená tyč
+#
+# Tyč délky 10 m rozlomíme v rovnoměrně zvoleném bodě. Jaká je pravděpodobnost, že kratší část bude
+# delší než 4 m?
+#
+# **Postup řešení.** Místo lomu musí ležet mezi čtvrtým a šestým metrem.
 
-P_A <- P_liche * 3 + P_sude * 3
-P_A
+(6 - 4) / 10
 
+# ### Body v trojúhelníku
+#
+# Do kruhu o poloměru $R>0$ je vepsán rovnostranný trojúhelník. Čtyři body volíme nezávisle a
+# rovnoměrně z kruhu. Jaká je pravděpodobnost, že všechny budou uvnitř trojúhelníka?
+#
+# **Postup řešení.** Obsah trojúhelníka je $3\sqrt{3}R^2/4$, obsah kruhu $\pi R^2$. Poměr obsahů
+# umocníme na čtvrtou.
 
-# * Příklad 3. ####
-# Určete pravděpodobnost, že ve sportce uhodnete 4 čísla. (Ve sportce se losuje 6 čísel
-# ze 49.)
+(3 * sqrt(3) / (4 * pi))^4
 
+# ### Druhá karta
+#
+# Z balíčku 32 karet se čtyřmi esy vytáhneme bez vracení dvě karty. Určete pravděpodobnost, že druhá
+# karta je eso,
+#
+# - **a)** víme-li, že první byla eso,
+#
+# - **b)** bez informace o první kartě.
+#
+# **Postup řešení.** Po prvním esu zbývají tři esa mezi 31 kartami. Bez podmínky má druhá pozice
+# stejné rozdělení jako první.
+
+3 / 31
+4 / 32
+
+# ### Kamery sondy
+#
+# Sonda má dvě nezávislé kamery. Každá se porouchá s pravděpodobností 0,1 a případná oprava se
+# podaří s pravděpodobností 0,3. Jaká je pravděpodobnost, že nebude možné filmovat ani jednou?
+# Předpokládejte také nezávislost výsledných stavů obou kamer po opravě.
+#
+# **Postup řešení.** Kamera zůstane nefunkční jen při poruše a neúspěšné opravě.
+
+(0.1 * (1 - 0.3))^2
+
+# ### Výrobní vada telefonu
+#
+# Telefon má výrobní vadu s pravděpodobností 0,02. Vada se v záruce projeví s pravděpodobností 0,70.
+# Telefon bez výrobní vady se v záruce porouchá s pravděpodobností 0,01. Určete pravděpodobnost
+# poruchy a podmíněnou pravděpodobnost výrobní vady při poruše.
+#
+# **Postup řešení.** Použijeme úplnou pravděpodobnost a Bayesovu větu.
+
+pravdepodobnost_poruchy <- 0.02 * 0.70 + 0.98 * 0.01
+pravdepodobnost_poruchy
+0.02 * 0.70 / pravdepodobnost_poruchy
+
+# ### Přenos signálu
+#
+# Signál A se vysílá s pravděpodobností 0,84, signál B s pravděpodobností 0,16. Šestina signálů A se
+# detekuje jako B a osmina signálů B jako A. Určete pravděpodobnost detekce A a pravděpodobnost
+# skutečně vyslaného A při detekci A.
+#
+# **Postup řešení.** Rozlišíme vyslaný a přijatý signál.
+
+pravdepodobnost_detekce_a <- 0.84 * (1 - 1 / 6) + 0.16 / 8
+pravdepodobnost_detekce_a
+0.84 * (1 - 1 / 6) / pravdepodobnost_detekce_a
+
+# ### Spamový filtr
+#
+# Z příchozí pošty je 80 % spam. Filtr označí 90 % spamu a omylem i 15 % korektní pošty. Neoznačené
+# zprávy dorazí do schránky. Určete podíl spamu ve schránce a pravděpodobnost, že označená zpráva je
+# korektní.
+#
+# **Postup řešení.** Pro oba výsledky podmiňujeme jinou množinou zpráv.
+
+0.8 * 0.1 / (0.8 * 0.1 + 0.2 * 0.85)
+0.2 * 0.15 / (0.8 * 0.9 + 0.2 * 0.15)
+
+# ### Vlastnosti diagnostického testu
+#
+# U 2 030 osob jsme zaznamenali následující výsledky. Určete senzitivitu, specificitu, pozitivní a
+# negativní prediktivní hodnotu a celkovou přesnost.
+#
+# | Výsledek testu | Nemoc přítomna | Nemoc nepřítomna | Celkem |
+# | --- | ---: | ---: | ---: |
+# | Pozitivní | 20 | 180 | 200 |
+# | Negativní | 10 | 1 820 | 1 830 |
+# | Celkem | 30 | 2 000 | 2 030 |
+#
+# **Postup řešení.** Senzitivitu a specificitu podmiňujeme zdravotním stavem, prediktivní hodnoty
+# výsledkem testu. Přesnost je podíl správně klasifikovaných osob.
+
+c(
+  senzitivita = 20 / 30, specificita = 1820 / 2000,
+  pozitivni_prediktivni_hodnota = 20 / 200,
+  negativni_prediktivni_hodnota = 1820 / 1830,
+  presnost = (20 + 1820) / 2030
+)
+
+# ### Odhad prevalence
+#
+# Test ze zdrojové úlohy (WANTAI) má zadanou senzitivitu 95,6 % a specificitu 95,2 %. Ve vzorku 26
+# 549 osob má 3 070 pozitivní výsledek. Odhadněte prevalenci při platnosti zadaných parametrů v této
+# populaci.
+#
+# **Postup řešení.** Pro podíl pozitivních $q$ a prevalenci $p$ platí
+# $q=\mathrm{Se}\,p+(1-\mathrm{Sp})(1-p)$. Vyřešíme lineární rovnici; jde o bodový odhad.
+
+podil_pozitivnich <- 3070 / 26549
+odhad_prevalence <- (podil_pozitivnich + 0.952 - 1) / (0.956 + 0.952 - 1)
+odhad_prevalence
+
+# ### Kuřáci mezi nemocnými
+#
+# V modelové populaci je 20 % kuřáků. Riziko sledované nemoci je u kuřáků dvacetkrát větší než u
+# nekuřáků. Jaký podíl nemocných tvoří kuřáci?
+#
+# **Postup řešení.** Základní riziko nekuřáka se v Bayesově podílu vykrátí; předpokládáme kladné
+# riziko a přípustné pravděpodobnosti.
+
+20 * 0.2 / (20 * 0.2 + 0.8)
+
+# ### Relativní riziko
+#
+# V modelové populaci je 20 % kuřáků a mezi nemocnými je 90 % kuřáků. Určete poměr rizika nemoci u
+# kuřáků a nekuřáků.
+#
+# **Postup řešení.** Podíl nemocných kuřáků vydělíme zastoupením kuřáků v populaci; analogicky pro
+# nekuřáky. Nejde samo o sobě o důkaz příčinnosti.
+
+(0.9 / 0.2) / (0.1 / 0.8)
+
+# ## Původní ze sbírky
+# ### Příklad 1.
+# Určete pravděpodobnost, že při hodu 20stěnnou spravedlivou (férovou) kostkou padne číslo větší než
+# 14.
+
+vysledky <- 1:20
+priznive_vysledky <- 15:20
+length(priznive_vysledky) / length(vysledky)
+
+# ### Příklad 2.
+# Určete pravděpodobnost, že při hodu 20stěnnou kostkou padne číslo větší než 14, víte-li, že sudá
+# čísla padají 2x častěji než lichá.
+# Každé sudé číslo má dvojnásobnou pravděpodobnost oproti každému lichému číslu.
+
+pravdepodobnost_liche <- 1 / 30
+pravdepodobnost_sude <- 2 / 30
+3 * pravdepodobnost_liche + 3 * pravdepodobnost_sude
+
+# ### Příklad 3.
+# Určete pravděpodobnost, že ve sportce uhodnete právě čtyři čísla. (Ve sportce se losuje 6 čísel ze
+# 49.)
 
 # kombinace jsou choose v R
 
@@ -89,357 +267,140 @@ P_A
 
 (choose(6, 4) * choose(43, 2)) / choose(49, 6)
 
+# ### Příklad 4.
+# Z abecedního seznamu studentů zapsaných na dané cvičení vybere učitel prvních 12 a nabídne jim
+# sázku: „Pokud se každý z Vás narodil v jiném znamení zvěrokruhu, dám každému z Vás 100 Kč. Pokud
+# jsou však mezi Vámi alespoň dva studenti, kteří se narodili ve stejném znamení, dá mi každý z Vás
+# 100 Kč.“ Vyplatí se studentům sázku přijmout? S jakou pravděpodobností studenti vyhrají?
+# Pro tento zjednodušený model předpokládáme nezávislá a stejně pravděpodobná znamení.
 
-# * Příklad 4. ####
-# Z abecedního seznamu studentů zapsaných na dané cvičení vybere učitel prvních 12 a
-# nabídne jim sázku: „Pokud se každý z Vás narodil v jiném znamení zvěrokruhu, dám
-# každému z Vás 100 Kč. Pokud jsou však mezi Vámi alespoň dva studenti, kteří se
-# narodili ve stejném znamení, dá mi každý z Vás 100 Kč.“ Vyplatí se studentům sázku
-# přijmout? S jakou pravděpodobností studenti vyhrají?
+pravdepodobnost_vyhry <- factorial(12) / 12^12
+pravdepodobnost_vyhry
+100 * pravdepodobnost_vyhry - 100 * (1 - pravdepodobnost_vyhry)
+# Očekávaný čistý zisk jednoho studenta je záporný.
 
+# ### Příklad 5.
+# Spočtěte pravděpodobnost toho, že z bodu 1 do bodu 2 bude protékat elektrický proud, je-li část
+# el. obvodu včetně pravděpodobnosti poruch jednotlivých součástek vyznačen na následujícím obrázku.
+# (Poruchy jednotlivých součástek jsou na sobě nezávislé.)
+#
+# ![Sériově zapojené A a B, za nimi paralelní C, D a E; čísla označují pravděpodobnosti
+# poruch.](img/pravdepodobnost_obvod.png)
 
-# kolik možností znamení může mít 12 studentů?
-# kolik z nich vede k tomu, že každý student má jiné znamení?
+# A a B musí fungovat současně; u C, D, E stačí alespoň jedna funkční součástka.
+pravdepodobnost_funkcni_ab <- (1 - 0.1) * (1 - 0.3)
+pravdepodobnost_funkcni_cde <- 1 - 0.2 * 0.3 * 0.2
+pravdepodobnost_funkcni_ab * pravdepodobnost_funkcni_cde
 
-factorial(12) / 12^12
+# ### Příklad 6.
+# Ohrada má obdélníkový tvar, východní a západní stěna mají délku 40 m, jižní a severní pak 100 m. V
+# této ohradě běhá kůň. Jaká je pravděpodobnost, že je k jižní stěně blíž než ke zbývajícím třem?
+# Předpokládáme rovnoměrné rozdělení polohy koně po ploše ohrady. Příznivá oblast je lichoběžník o
+# výšce 20 m a základnách 100 m a 60 m.
 
+plocha_ohrady <- 40 * 100
+prizniva_plocha <- (100 + 60) * 20 / 2
+prizniva_plocha / plocha_ohrady
 
-# * Příklad 5. ####
-# Spočtěte pravděpodobnost toho, že z bodu 1 do bodu 2 bude protékat elektrický proud,
-# je-li část el. obvodu včetně pravděpodobnosti poruch jednotlivých součástek vyznačen
-# na následujícím obrázku. (Poruchy jednotlivých součástek jsou na sobě nezávislé.)
-# Obrázek viz sbírka úloh.
+# ### Příklad 7 — Bayesova věta a pozitivní test
+#
+# Ve **fiktivní populaci pro početní příklad** má sledované onemocnění 0,001 % bezpříznakových osob.
+# Test má senzitivitu 99,9 % a specificitu 99,5 %. Určete pravděpodobnost onemocnění u náhodně
+# vybrané osoby s pozitivním výsledkem. Hodnoty bereme jako zadané parametry modelu.
+#
+# Senzitivita je pravděpodobnost pozitivního testu při onemocnění; specificita je pravděpodobnost
+# negativního testu bez onemocnění. Bayesova věta zohledňuje také prevalenci.
 
+prevalence <- 0.00001
+senzitivita <- 0.999
+specificita <- 0.995
+pravdepodobnost_pozitivni <- senzitivita * prevalence +
+  (1 - specificita) * (1 - prevalence)
+pravdepodobnost_nemoci <- senzitivita * prevalence / pravdepodobnost_pozitivni
+100 * pravdepodobnost_nemoci # výsledek v procentech
 
-# rozdělíme na bloky I=(A,B) a II=(C,D,E)
-PI <- 1 - (1 - 0.1) * (1 - 0.3)
-PI
-PII <- 0.2 * 0.3 * 0.2
-PII
-# výsledek
-(1 - PI) * (1 - PII)
+# ### Příklad 8.
+# Telegrafické znaky se skládají ze signálů „tečka“, „čárka“. Je statisticky zjištěno, že se zkomolí
+# 25 % sdělení „tečka“ a 20 % signálů „čárka“. Dále je známo, že signály se používají v poměru 3:2.
+# Určete pravděpodobnost, že byl přijat správně signál, jestliže byl přijat signál „tečka“.
 
+pravdepodobnost_tecka <- 3 / 5
+pravdepodobnost_carka <- 2 / 5
+pravdepodobnost_prijata_tecka <- 0.75 * pravdepodobnost_tecka +
+  0.2 * pravdepodobnost_carka
+0.75 * pravdepodobnost_tecka / pravdepodobnost_prijata_tecka
 
-# * Příklad 6. ####
-# Ohrada má obdélníkový tvar, východní a západní stěna mají délku 40 m, jižní a severní
-# pak 100 m. V této ohradě běhá kůň. Jaká je pravděpodobnost, že je k jižní stěně blíž
-# než ke zbývajícím třem?
-
-
-# geometrická pravděpodobnost
-ohrada <- 40 * 100
-# blize k jihu
-blize_J <- 20 * 60 + 20 * 20
-# pravdepodobnosti
-blize_J / ohrada
-
-
-# * Příklad 7. ####
-# V nesymptomatické populaci je 0.001 % lidí s rakovinou. Klinické testy
-# kvality diagnostické metody pro detekci rakoviny v nesymptomatické
-# populaci ukázaly 99.9% senzitivitu a 99.5% specificitu této metody.
-# - Jako osoba bez symptomů jste podstoupili test s pozitivním výsledkem.
-# Jsou starosti na místě?
-
-
-# T ... pozitivní výsledek testu
-# R ... pacient má skutečně nemoc
-
-# P(R) ... pravděpodobnost, že pacient má nemoc
-# P(~R) ... pravděpodobnost, že pacient nemá nemoc
-# P(T|R) ... pravděpodobnost, že test bude pozitivní, pokud pacient má nemoc (sensitivita)
-# P(~T|R) ... pravděpodobnost, že test bude negativní, pokud pacient má nemoc
-# P(~T|~R) ... pravděpodobnost, že test bude negativní, pokud pacient nemá nemoc (specificita)
-# P(T|~R) ... pravděpodobnost, že test bude pozitivní, pokud pacient nemá nemoc
-
-
-P_R <- 0.00001
-P_notR <- 1 - P_R
-P_T_R <- 0.999
-P_notT_R <- 1 - P_T_R
-P_notT_notR <- 0.995
-P_T_notR <- 1 - P_notT_notR
-
-# P(R|T) ... pravděpodobnost, že jsme skutečně nemocní, pokud test byl pozitivní
-P_R_T <- (P_T_R * P_R) / (P_T_R * P_R + P_T_notR * P_notR)
-P_R_T * 100
-
-
-# * Příklad 8. ####
-# Telegrafické znaky se skládají ze signálů „tečka“, „čárka“. Je statisticky zjištěno,
-# že se zkomolí 25 % sdělení „tečka“ a 20 % signálů „čárka“. Dále je známo, že signály
-# se používají v poměru 3:2. Určete pravděpodobnost, že byl přijat správně signál,
-# jestliže byl přijat signál „tečka“.
-
-
-# OT ... odeslána tečka
-# OC ... odeslána čárka
-# PT ... přijata tečka
-# PC ... přijata čárka
-
-P_OT <- 3 / 5 # P(OT)
-P_OC <- 2 / 5 # P(OC)
-
-P_PC_OT <- 0.25 # P(PC|OT) ... zkomolení tečky
-P_PT_OT <- 1 - P_PC_OT # P(PT|OT)
-
-P_PT_OC <- 0.2 # P(PT|OC) ... zkomolení čárky
-P_PC_OC <- 1 - P_PT_OC # P(PC|OC)
-
-# P(OT|PT) ... pravděpodobnost, že byla odeslána tečka, pokud byla přijata tečka
-P_OT_PT <- (P_PT_OT * P_OT) / (P_PT_OT * P_OT + P_PT_OC * P_OC)
-P_OT_PT
-
-
-# * Příklad 9. ####
-# V jednom městě jezdí 85 % zelených taxíků a 15 % modrých. Svědek dopravní nehody
-# vypověděl, že nehodu zavinil řidič modrého taxíku, který pak ujel. Testy provedené za
-# obdobných světelných podmínek ukázaly, že svědek dobře identifikuje barvu taxíku v 80
-# % případů a ve 20 % případů se mýlí.
+# ### Příklad 9.
+# V jednom městě jezdí 85 % zelených taxíků a 15 % modrých. Svědek dopravní nehody vypověděl, že
+# nehodu zavinil řidič modrého taxíku, který pak ujel. Testy provedené za obdobných světelných
+# podmínek ukázaly, že svědek dobře identifikuje barvu taxíku v 80 % případů a ve 20 % případů se
+# mýlí.
 #  - Jaká je pravděpodobnost, že viník nehody skutečně řídil modrý taxík?
-#  - Následně byl nalezen další nezávislý svědek, který rovněž tvrdí, že taxík byl
-# modrý. Jaká je nyní pravděpodobnost, že viník nehody skutečně řídil modrý taxík?
-#  - Ovlivní pravděpodobnost, že viník nehody skutečně řídil modrý taxík to, zda dva
-# výše
+#  - Následně byl nalezen další nezávislý svědek, který rovněž tvrdí, že taxík byl modrý. Jaká je
+# nyní pravděpodobnost, že viník nehody skutečně řídil modrý taxík?
+#  - Ovlivní pravděpodobnost, že viník nehody skutečně řídil modrý taxík to, zda dva výše
 # zmínění svědci vypovídali postupně nebo najednou?
+# Předpokládáme, že zastoupení barev mezi viníky odpovídá zastoupení taxíků a že výpovědi svědků
+# jsou **podmíněně nezávislé při dané skutečné barvě**.
 
+podil_modrych <- 0.15
+spolehlivost <- 0.8
+pravdepodobnost_po_jednom <- podil_modrych * spolehlivost /
+  (podil_modrych * spolehlivost + (1 - podil_modrych) * (1 - spolehlivost))
+pravdepodobnost_po_jednom
 
-# 1.
+pravdepodobnost_po_dvou <- podil_modrych * spolehlivost^2 /
+  (podil_modrych * spolehlivost^2 + (1 - podil_modrych) * (1 - spolehlivost)^2)
+pravdepodobnost_po_dvou
 
-# ZZ ... nehodu skutečně způsobil zelený taxík
-# ZM ... nehodu skutečně způsobil modrý taxík
-# OZ ... svědek označil zelený taxík
-# OM ... svědek označil modrý taxík
+# Stejný výsledek získáme postupným použitím Bayesovy věty.
+pravdepodobnost_postupne <- pravdepodobnost_po_jednom * spolehlivost /
+  (pravdepodobnost_po_jednom * spolehlivost +
+    (1 - pravdepodobnost_po_jednom) * (1 - spolehlivost))
+pravdepodobnost_postupne
+# Pořadí nehraje roli, pokud se svědci vzájemně neovlivňují.
 
-P_ZM <- 0.15 # P(ZM) - pravděpodobnost, že nehodu skutečně způsobil modrý taxík
-P_ZZ <- 0.85 # P(ZZ) - pravděpodobnost, že nehodu skutečně způsobil zelený taxík
-
-P_OM_ZM <- 0.8 # P(OM|ZM) - nehodu způsobil modrý a svědek správně označil modrý
-P_OZ_ZM <- 1 - P_OM_ZM # P(OZ|ZM) - nehodu způsobil modrý, ale svědek označil zelený
-
-P_OZ_ZZ <- 0.8 # P(OZ|ZZ) - nehodu způsobil zelený a svědek správně označil zelený
-P_OM_ZZ <- 1 - P_OZ_ZZ # P(OM|ZZ) - nehodu způsobil zelený, ale svědek označil modrý
-
-# P(ZM|OM) ... pravděpodobnost, že nehodu skutečně způsobil modrý, pokud svědek označil modrý taxík
-P_ZM_OM <- (P_OM_ZM * P_ZM) / ((P_OM_ZM * P_ZM) + (P_OM_ZZ * P_ZZ))
-P_ZM_OM
-
-
-# 2. nebo odpověděli najednou
-
-# ZZ ... nehodu skutečně způsobil zelený taxík
-# ZM ... nehodu skutečně způsobil modrý taxík
-# OZ1, OZ2 ... první a druhý svědek označili zelený taxík
-# OM1, OM2 ... první a druhý svědek označili modrý taxík
-
-P_ZM <- 0.15 # P(ZM)
-P_ZZ <- 0.85 # P(ZZ)
-
-P_OM1_ZM <- 0.8 # P(OM1|ZM) - první svědek správně označil modrý
-P_OZ1_ZM <- 1 - P_OM1_ZM # P(OZ1|ZM)
-
-P_OZ1_ZZ <- 0.8 # P(OZ1|ZZ) - první svědek správně označil zelený
-P_OM1_ZZ <- 1 - P_OZ1_ZZ # P(OM1|ZZ)
-
-P_OM2_ZM <- 0.8 # P(OM2|ZM) - druhý svědek správně označil modrý
-P_OZ2_ZM <- 1 - P_OM2_ZM # P(OZ2|ZM)
-
-P_OZ2_ZZ <- 0.8 # P(OZ2|ZZ) - druhý svědek správně označil zelený
-P_OM2_ZZ <- 1 - P_OZ2_ZZ # P(OM2|ZZ)
-
-# P(OM1, OM2 | ZM) = P(OM1 | ZM) * P(OM2 | ZM) (nezávislí svědci)
-P_OM1OM2_ZM <- P_OM1_ZM * P_OM2_ZM
-
-# P(OM1, OM2 | ZZ) = P(OM1 | ZZ) * P(OM2 | ZZ)
-P_OM1OM2_ZZ <- P_OM1_ZZ * P_OM2_ZZ
-
-# P(ZM | OM1, OM2) ... pravděpodobnost, že nehodu skutečně způsobil modrý, pokud oba svědci označili modrý taxík
-P_ZM_OM1OM2 <- (P_OM1OM2_ZM * P_ZM) / ((P_OM1OM2_ZM * P_ZM) + (P_OM1OM2_ZZ * P_ZZ))
-P_ZM_OM1OM2
-
-
-# 2. druhý průchod Bayesem
-
-# ZZ ... nehodu skutečně způsobil zelený taxík
-# ZM ... nehodu skutečně způsobil modrý taxík
-# OZ2 ... druhý svědek označil zelený taxík
-# OM2 ... druhý svědek označil modrý taxík
-
-P_ZM <- P_ZM_OM # Výsledek z první úlohy
-P_ZZ <- 1 - P_ZM
-
-P_OM2_ZM <- 0.8 # P(OM2|ZM) - druhý svědek správně označil modrý
-P_OZ2_ZM <- 1 - P_OM2_ZM # P(OZ2|ZM)
-
-P_OZ2_ZZ <- 0.8 # P(OZ2|ZZ) - druhý svědek správně označil zelený
-P_OM2_ZZ <- 1 - P_OZ2_ZZ # P(OM2|ZZ)
-
-# P(ZM | OM2, OM) ... pravděpodobnost, že nehodu skutečně způsobil modrý, pokud oba svědci označili modrý taxík
-P_ZM_OM2 <- (P_OM2_ZM * P_ZM) / ((P_OM2_ZM * P_ZM) + (P_OM2_ZZ * P_ZZ))
-P_ZM_OM2
-
-
-# * Příklad 10. ####
-# Potřebujeme zjistit odpověď na určitou citlivou otázku. Jak odhadnout, kolik procent
-# dotazovaných na otázku odpoví ANO a přitom všem respondentům zaručit naprostou
-# anonymitu? Jedním z řešení je tzv. dvojitě anonymní anketa:
+# ### Příklad 10.
+# Potřebujeme zjistit odpověď na určitou citlivou otázku. Jak odhadnout, kolik procent dotazovaných
+# na otázku odpoví ANO a přitom všem respondentům chránit soukromí odpovědi? Jedním z řešení je tzv.
+# dvojitě anonymní anketa:
 #
-# Necháme respondenty hodit korunou a dvojkorunou a ti, kterým padl na koruně líc
-# napíšou na lísteček odpověď (ANO/NE) na citlivou otázku. Ostatní respondenti napíší,
-# zda jim padl na dvojkoruně líc (ANO/NE). Jakým způsobem určíme podíl studentů, kteří
-# na citlivou otázku odpověděli ANO?
+# Necháme respondenty hodit korunou a dvojkorunou a ti, kterým padl na koruně líc napíšou na
+# lísteček odpověď (ANO/NE) na citlivou otázku. Ostatní respondenti napíší, zda jim padl na
+# dvojkoruně líc (ANO/NE). Jakým způsobem určíme podíl studentů, kteří na citlivou otázku odpověděli
+# ANO?
 #
-# Předpokládejme, že respondenti byli dotazování, zda podváděli u zkoušky. Z anketních
-# lístků se zjistilo, že „ANO“ odpovědělo 120 respondentů a „NE“ odpovědělo 200
-# respondentů. Kolik procent studentů podvádělo u zkoušky?
+# Předpokládejme, že respondenti byli dotazováni, zda podváděli u zkoušky. Z anketních lístků se
+# zjistilo, že „ANO“ odpovědělo 120 respondentů a „NE“ odpovědělo 200 respondentů. Odhadněte podíl
+# studentů, kteří podváděli u zkoušky. Předpokládejte poctivé dodržení instrukcí a nezávislé
+# spravedlivé mince.
 
+podil_ano <- 120 / (120 + 200)
+odhad_podilu <- (podil_ano - 0.5 * 0.5) / 0.5
+100 * odhad_podilu
+# Bodový odhad činí 25 %; nejde o přesně zjištěný podíl populace.
 
-# PC ... respondent odpovídá na citlivou otázku
-# PP ... respondent odpovídá podle hodu druhou mincí
-# ANO ... odpověď ANO na anketním lístku
-# NE ... odpověď NE na anketním lístku
-
-P_PC <- 0.5 # Pravděpodobnost, že respondent odpovídá na citlivou otázku
-P_PP <- 0.5 # Pravděpodobnost, že respondent odpovídá podle hodu druhou mincí
-
-P_ANO_PP <- 0.5 # Pravděpodobnost, že respondent odpovídající hodem mince napíše ANO
-
-# Získaná data z anketních lístků:
-N_ANO <- 120 # Počet odpovědí ANO
-N_NE <- 200 # Počet odpovědí NE
-N_total <- N_ANO + N_NE # Celkový počet respondentů
-
-# Pozorovaná celková pravděpodobnost odpovědi ANO:
-P_ANO_obs <- N_ANO / N_total # 120 / 320 = 0.375
-
-# Celková pravděpodobnost odpovědi ANO:
-# P(ANO) = P(PC) * P(ANO|PC) + P(PP) * P(ANO|PP)
-# P(ANO) = P_PC * P_ANO_PC + P_PP * P_ANO_PP
-# Řešíme rovnici: P_ANO_obs = 0.5 * P_ANO_PC + 0.5 * 0.5
-# Tedy: P_ANO_PC = (P_ANO_obs - 0.5 * 0.5) / 0.5
-
-P_ANO_PC <- (P_ANO_obs - P_PP * P_ANO_PP) / P_PC
-P_ANO_PC
-
-
-# ---
+# ### Bonus — Monty Hallův problém
 #
-# * Bonus - Monty Hall Problem ####
+# Za jedněmi ze tří dveří je automobil, za zbývajícími kozy. Soutěžící zvolí dveře. Moderátor zná
+# polohu automobilu, vždy otevře jiné dveře s kozou a vždy nabídne změnu volby. Má-li na výběr dvě
+# dveře, volí mezi nimi rovnoměrně.
 #
-# Monty Hall problém je známý statistický "paradox" založený na herní show, kde
-# soutěžící vybírá mezi třemi dveřmi. Za jedněmi dveřmi se skrývá automobil (hlavní
-# cena) a za zbývajícími dvěma dveřmi jsou kozy.
+# Při setrvání vyhrajeme právě tehdy, když první volba zasáhla automobil: pravděpodobnost je $1/3$.
+# Při změně vyhrajeme právě tehdy, když první volba zasáhla kozu: pravděpodobnost je $2/3$.
 #
-# **Popis soutěže (problému):**
-#
-# 1. **Výběr:** Soutěžící si vybere jedny ze tří dveří.
-# 2. **Otevření:** Moderátor, který zná umístění ceny, otevře jedny z nezvolených dveří.
-# Vždy odhalí kozu.
-# 3. **Volba:** Soutěžící dostane možnost buď setrvat u původního výběru, nebo změnit
-# volbu na druhé původně nezvolené dveře.
-# 4. **Otázka:** Jaká strategie (setrvat nebo změnit) maximalizuje šanci na výhru
-# automobilu?
-#
-# ---
-#
-# Je asi zřejmé, že v prvním kole je pravděpodobnost, že dveře zvolené soutěžícím
-# obsahují automobil $ \frac{1}{3} $.
-#
-# Mohlo by se zdát, že po moderátorově otevření dveří s kozou se situace "resetuje" a
-# zbývají dvě dveře mají pravděpodobnost $ \frac{1}{2} $ na automobil za nimi. **To však
-# není správný závěr.** Tím, že moderátor otevřel jedny dveře, nám ve skutečnosti
-# poskytl dodatečnou informaci, kterou je třeba započítat do výpočtu pravděpodobností.
-#
-# ***Výsledek se dá spočítat pomocí podmíněné pravděpodobnosti:***
-# - pro jednoduchost si označíme následující jevy:
-#     - $D_1$ - auto je za prvními dveřmi
-#     - $D_2$ - auto je za druhými dveřmi
-#     - $D_3$ - auto je za třetími dveřmi
-# - pokud bychom neměli žádnou informaci, tak $$P(D_1) = P(D_2) = P(D_3) =
-# \frac{1}{3}$$
-# - bez újmy na obecnosti předpokládejme, že soutěžící si vybral dveře číslo 1 a
-# moderátor otevřel dveře číslo 3
-# - tedy nastal jev $M$ - moderátor otevřel dveře číslo 3 s kozou z výběru dveří číslo 2
-# a 3
-# - nyní už pracujeme s podmíněnými pravděpodobnostmi $P(D_1|M)$, $P(D_2|M)$ a
-# $P(D_3|M)$ (asi je už jasné, že $P(D_3|M) = 0$)
-# - pojďme si vyjádřit $P(D_1|M)$ pomocí Bayesovy věty: $$P(D_1|M) =
-# \frac{P(M|D_1)P(D_1)}{P(M|D_1)P(D_1) + P(M|D_2)P(D_2)+ P(M|D_3)P(D_3)}$$
-#     - co vlastně znamená $P(M|D_1)$, $P(M|D_2)$ a $P(M|D_3)$?
-#     - $P(M|D_1)$ - je pravděpodobnost, že moderátor otevře dveře číslo 3, za
-# předpokladu, že automobil je za dveřmi číslo 1. Tedy moderátor mohl otevřít dveře
-# číslo 2 nebo 3 (oba obsahují kozy). Tedy $$P(M|D_1) = \frac{1}{2}$$
-#     - $P(M|D_2)$ - je pravděpodobnost, že moderátor otevře dveře číslo 3, za
-# předpokladu, že automobil je za dveřmi číslo 2. Tedy moderátor mohl otevřít pouze a
-# jenom dveře číslo 3. Tedy $$P(M|D_2) = 1$$
-#     - $P(M|D_3)$ - je pravděpodobnost, že moderátor otevře dveře číslo 3, za
-# předpokladu, že automobil je za dveřmi číslo 3. Což je nemožné, protože moderátor by
-# otevřel s cenou. Tedy $$P(M|D_3) = 0$$
-# - dosadíme do vzorce číselné hodnoty a dostaneme $$P(D_1|M) = \frac{\frac{1}{2} \cdot
-# \frac{1}{3}}{\frac{1}{2} \cdot \frac{1}{3} + 1 \cdot \frac{1}{3}+ 0 \cdot \frac{1}{3}}
-# = \frac{1}{3}$$
-# - obodobně můžeme spočítat $P(D_2|M) = \frac{2}{3}$
-# - Tedy výherní strategie je vždy provést změnu dveří, což zvyšuje pravděpodobnost
-# výhry na $ \frac{2}{3} $.
+# Ověříme i Bayesův výpočet. Zvolili jsme dveře 1 a moderátor otevřel dveře 3. Označme tento jeho
+# krok $M$ a polohu ceny $D_i$. Platí
+# $$P(M\mid D_1)=\tfrac12,\qquad P(M\mid D_2)=1,\qquad P(M\mid D_3)=0.$$
+# Při $P(D_i)=1/3$ tedy
+# $$P(D_1\mid M)=\frac{(1/2)(1/3)}{(1/2)(1/3)+1(1/3)}=\frac13,$$
+# a $P(D_2\mid M)=2/3$. Změna volby zdvojnásobí šanci na výhru.
 
+# Výsledek ověříme jednoduchou simulací. Moderátorův krok nemusíme simulovat: při změně vyhrajeme
+# právě tehdy, když byla původní volba chybná.
 
-# ---
-# **Kdo nevěří, může si vyzkoušet krátkou simulaci:**
-
-
-n <- 10000 # počet pokusů
-cena <- sample.int(n = 3, size = n, replace = TRUE) # náhodný výběr dveří
-head(cena) # head vykresli prvních 6 prvků/řádků
-
-
-# Totéž pro naši původní volbu - náhodný index dveří.
-
-
-volba_orig <- sample.int(n = 3, size = n, replace = TRUE) # původní volba
-head(volba_orig)
-
-
-# V prvním kole moderátor jedny prázdné dveře otevře, takto se to dá nasimulovat:
-
-
-otevrene_dvere <- rep(0, n) # inicializace vektoru
-dvere_c <- 1:3 # pomocná proměnná - identifikátory dveří
-for (i in 1:n) {
-    dvere_k_otevereni <- c(TRUE, TRUE, TRUE) # inicializace
-    dvere_k_otevereni[cena[i]] <- FALSE # nesmíme otevřít dveře s cenou
-    dvere_k_otevereni[volba_orig[i]] <- FALSE # ani naše vybrané dveře
-    # ve zbytku jsou buď 2 (pokud jsme se trefili) nebo 1 dveře (pokud ne)
-    idx_dvere <- dvere_c[dvere_k_otevereni]
-    if (length(idx_dvere) == 1) {
-        otevrene_dvere[i] <- idx_dvere # pokud jedny otevřeme je
-    } else { # pokud 2 tak jedny náhodně vybereme a otevřeme je
-        otevrene_dvere[i] <- sample(x = idx_dvere, size = 1)
-    }
-}
-head(otevrene_dvere)
-
-
-# Naše nová volba pokud se tak rozhodneme - součet indexů je 1+2+3=6 takže pokud my máme
-# vybraný nějaký index, dále nějaký index se otevře, tak do zbytku 6 jsou ty třetí =
-# naše nová volba.
-
-
-nova_volba <- 6 - (volba_orig + otevrene_dvere)
-head(nova_volba)
-
-
-# Úspěšnost při originální volbě:
-
-
-p_orig <- sum(cena == volba_orig) / n
-p_orig
-
-
-# Úspěšnost při výměně:
-
-
-p_zmena <- sum(cena == nova_volba) / n
-p_zmena
-
-
-p_orig + p_zmena
+set.seed(123)
+pocet_pokusu <- 10000
+cena <- sample.int(3, pocet_pokusu, replace = TRUE)
+puvodni_volba <- sample.int(3, pocet_pokusu, replace = TRUE)
+c(setrvani = mean(cena == puvodni_volba), zmena = mean(cena != puvodni_volba))

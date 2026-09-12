@@ -1,262 +1,316 @@
-# ......................................................................................
-# .........................Cvičení 4 - Spojitá náhodná veličina.........................
-# ..................Michal Béreš, Martina Litschmannová, Adéla Vrtková..................
-# ......................................................................................
-
-# Nezobrazuje-li se vám text korektně, nastavte File \ Reopen with Encoding... na UTF-8
-# Pro zobrazení obsahu skriptu použijte CTRL+SHIFT+O
-# Pro spouštění příkazů v jednotlivých řádcích použijte CTRL+ENTER
-
-# **Obsah tohoto skriptu je pouze jako doplňující ilustrace k cvičení, není nutno znát
-# ke zkoušce. Důležité je to umět spočítat ručně.**
-# * Numerická integrace v Rku ####
-# Rkovská funkce **integrate**
-# integrate(f, a, b) = $\int_{a}^{b}f(x)dx$
-# - **f** je Rková funkce (námi definovaná) která má jeden vstupní argument - vektor
-# hodnot ve kterém má vrátit své hodnoty
-# - **a** dolní integrační mez
-# - **b** horní integrační mez
+# Generováno z CV4/SNV.ipynb. Upravujte zdrojový notebook.
 
 
-f <- function(x) {
-    return(x * x)
-} # x^2
-a <- -1
-b <- 2
-integrate(f, a, b)
+# # Cvičení 4 — Spojitá náhodná veličina
+#
+# Michal Béreš, Martina Litschmannová, Adéla Vrtková
 
+# ## Hustota, distribuční funkce a integrace
+#
+# Pro veličinu s hustotou $f$ platí $f(x)\geq0$, $\int_{-\infty}^{\infty}f(x)\,dx=1$ a
+# $$F(x)=P(X\leq x)=\int_{-\infty}^{x}f(t)\,dt.$$
+# Pravděpodobnost intervalu je integrál hustoty nebo rozdíl distribuční funkce. Pravděpodobnost
+# jediného bodu je nula, proto otevřenost krajů intervalu výsledek nemění.
+#
+# V R použijeme `integrate(f, lower, upper)`. Funkce `f` musí umět přijmout vektor; výsledek
+# integrálu je v položce `$value`. Integrujeme pokud možno přímo přes nosič hustoty. Numerický
+# výpočet doplňuje ruční odvození, které je hlavním cílem cvičení.
 
-# ---
-#  Příklady k procvičení ####
-# ---
-# * Příklad 1. ####
+funkce <- function(x) x^2
+integrate(funkce, lower = -1, upper = 2)$value
+
+# ## Doplňující úlohy
+#
+# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+#
+# Zdroj: `ps_doplnkove_priklady_SNV_ML.pdf` a shodná zadání v DOCX včetně `SNV_ML2`. Dva příklady a
+# všechny jejich podotázky zpracujeme pouze jednou.
+#
+# ### 1. Životnost výrobku
+#
+# Spojitá životnost X v letech má pro $x>0$ distribuční funkci $F(x)=A+B e^{-x}$ a pro $x\leq0$ je
+# nulová.
+#
+# - **a)** Určete A, B a nakreslete F.
+#
+# - **b)** Určete a nakreslete hustotu.
+#
+# - **c)** Určete $P(X\leq2)$ a vyznačte ji v obou grafech.
+#
+# - **d)** Totéž pro $P(1\leq X\leq4)$.
+#
+# - **e)** Určete $P(X>2\mid X>1)$.
+#
+# - **f)** Určete střední hodnotu a směrodatnou odchylku.
+#
+# - **g)** Určete hodnotu překročenou s pravděpodobností 0,75 a vyznačte ji.
+#
+# **Postup.** Z limity v nekonečnu dostáváme A = 1. Spojitost v nule dává A + B = 0, tedy B = −1.
+# Derivováním dostaneme $f(x)=e^{-x}$ pro kladná x. V bodě
+#
+# - **g)** hledáme **25% kvantil**, nikoli 75% kvantil.
+
+distribucni_zivotnost <- function(x) ifelse(x < 0, 0, 1 - exp(-x))
+hustota_zivotnost <- function(x) ifelse(x < 0, 0, exp(-x))
+x <- seq(0, 6, length.out = 300)
+plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
+plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
+distribucni_zivotnost(2)
+distribucni_zivotnost(4) - distribucni_zivotnost(1)
+(1 - distribucni_zivotnost(2)) / (1 - distribucni_zivotnost(1))
+stredni_zivotnost <- integrate(function(x) x * exp(-x), 0, Inf)$value
+druhy_moment <- integrate(function(x) x^2 * exp(-x), 0, Inf)$value
+c(
+  stredni_hodnota = stredni_zivotnost,
+  smerodatna_odchylka = sqrt(druhy_moment - stredni_zivotnost^2)
+)
+kvantil <- -log(0.75)
+kvantil
+
+# Plocha pod hustotou na intervalu 0 až 2 odpovídá rozdílu hodnot distribuční funkce na jeho
+# krajích.
+
+plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
+vybrana_x <- seq(0, 2, length.out = 100)
+polygon(c(0, vybrana_x, 2), c(0, hustota_zivotnost(vybrana_x), 0), col = "grey85")
+plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
+segments(0, distribucni_zivotnost(0), 0, distribucni_zivotnost(2), lwd = 2)
+abline(v = c(0, 2), h = distribucni_zivotnost(c(0, 2)), lty = 2)
+
+# Plocha pod hustotou na intervalu 1 až 4 odpovídá rozdílu hodnot distribuční funkce na jeho
+# krajích.
+
+plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
+vybrana_x <- seq(1, 4, length.out = 100)
+polygon(c(1, vybrana_x, 4), c(0, hustota_zivotnost(vybrana_x), 0), col = "grey85")
+plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
+segments(1, distribucni_zivotnost(1), 1, distribucni_zivotnost(4), lwd = 2)
+abline(v = c(1, 4), h = distribucni_zivotnost(c(1, 4)), lty = 2)
+
+plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
+abline(v = kvantil, lty = 2)
+plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
+abline(v = kvantil, h = 0.25, lty = 2)
+
+# ### 2. Hustota a transformace
+#
+# Hustota X je $f_X(x)=a/x$ pro $1<x\leq e$ a nula jinak.
+#
+# - **a)** Určete a a nakreslete hustotu.
+#
+# - **b)** Odvoďte a nakreslete F.
+#
+# - **c)** Pro $Y=2X-1$ určete obě funkce a nakreslete je.
+#
+# - **d)** Určete $P(0\leq Y<2)$ a vyznačte ji v grafech.
+#
+# **Postup.** Integrál $a\int_1^e dx/x=a$ musí být jedna. Proto a = 1 a $F_X(x)=\log x$ uvnitř
+# nosiče. Monotónní transformace dává $F_Y(y)=F_X((y+1)/2)$ a $f_Y(y)=f_X((y+1)/2)/2$. Nosič Y je od
+# 1 do $2e-1$.
+
+hustota_x <- function(x) ifelse(x > 1 & x <= exp(1), 1 / x, 0)
+distribucni_x <- function(x) {
+  vysledek <- numeric(length(x))
+  uvnitr <- x > 1 & x <= exp(1)
+  vysledek[uvnitr] <- log(x[uvnitr])
+  vysledek[x > exp(1)] <- 1
+  vysledek
+}
+hustota_y <- function(y) hustota_x((y + 1) / 2) / 2
+distribucni_y <- function(y) distribucni_x((y + 1) / 2)
+x <- seq(0.5, 3.5, length.out = 300)
+plot(x, hustota_x(x), type = "l", xlab = "x", ylab = "f_X(x)")
+plot(x, distribucni_x(x), type = "l", xlab = "x", ylab = "F_X(x)")
+y <- seq(0, 5, length.out = 300)
+plot(y, hustota_y(y), type = "l", xlab = "y", ylab = "f_Y(y)")
+vybrana_y <- seq(1, 2, length.out = 100)
+polygon(c(1, vybrana_y, 2), c(0, 1 / (vybrana_y + 1), 0), col = "grey85")
+plot(y, distribucni_y(y), type = "l", xlab = "y", ylab = "F_Y(y)")
+abline(v = 2, h = distribucni_y(2), lty = 2)
+distribucni_y(2) - distribucni_y(0) # log(1.5)
+
+# ## Původní ze sbírky
+# ### Příklad 1.
 # Náhodná veličina X má distribuční funkci
+#
 # $F(x)=\begin{cases}
 # 0    &      x \leq 0 \\
 # cx^2 &  0 < x \leq 1 \\
 # 1    &  1 < x
 # \end{cases}$
+#
 # Jaké hodnoty může nabývat konstanta c?
 
+konstanta <- 1
+# Spojitost v x = 1 vyžaduje c * 1^2 = 1.
+konstanta
 
-# c = 1, ze spojitosti F(x)
-# cx^2 = 1 pro x = 1
-
-# * Příklad 2. ####
+# ### Příklad 2.
 # Rozdělení náhodné veličiny X je dáno hustotou
+#
 # $f(x)=\begin{cases}
 # 2x+2 & x \in <-1;0> \\
 # 0    & x \notin <-1;0>
 # \end{cases}$
+#
 # Určete:
 #
 # **2. a)**
 # $F(x)$,
 
-
-F.dist <- function(x) {
-    res <- x * x + 2 * x + 1 # x^2+2x+1
-    res[x < -1] <- 0 # 0 pro x<=0
-    res[x > 0] <- 1 # 1 pro x>1
-    return(res)
+distribucni_funkce <- function(x) {
+  ifelse(x < -1, 0, ifelse(x <= 0, (x + 1)^2, 1))
 }
 
-
 x <- seq(from = -2, to = 1, by = 0.01) # body na ose x
-FX <- F.dist(x) # hodnoty f(x)
-plot(x, FX, type = "l") # vykreslit tečky (cex je velikost)
-
+distribucni_hodnoty <- distribucni_funkce(x) # hodnoty f(x)
+plot(x, distribucni_hodnoty, type = "l") # vykreslit tečky (cex je velikost)
 
 # **2. b)**
 # $P(−2 ≤ X ≤ −0.5), P(−2 ≤ X ≤ −1), P(X > 0.5), P(X = 0.3)$
 
-
-f.dens <- function(x) {
-    res <- 2 * x + 2
-    # pozor na x<-1 protože '<-' je v Rku přiřazení
-    res[x < -1] <- 0 # 0 pro x<=0
-    res[x > 0] <- 0 # 1 pro x>1
-    return(res)
+hustota <- function(x) {
+  ifelse(x >= -1 & x <= 0, 2 * x + 2, 0)
 }
 
 # P(−2 ≤ X ≤ −0.5)
-integrate(f.dens, -2, -0.5)$value
-integrate(f.dens, -1, -0.5)$value
-
+integrate(hustota, -2, -0.5)$value
+integrate(hustota, -1, -0.5)$value
 
 # P(−2 ≤ X ≤ −1)
-integrate(f.dens, -2, -1)$value
+integrate(hustota, -2, -1)$value
 
-
-# P(X > 0.5)
-integrate(f.dens, 0.5, 100)$value # tohle nebude vždy fungovat
-
+1 - distribucni_funkce(0.5) # mimo nosič, tedy nula
 
 # P(X = 0.3)
-integrate(f.dens, 0.3, 0.3)$value
+integrate(hustota, 0.3, 0.3)$value
 # je jasné že tato pravděpodobnost je 0
 # odpovídá integrálu s a=b tedy s nulovou velikostí na ose x
-
 
 # **2. c)**
 # střední hodnotu, rozptyl a směrodatnou odchylku náhodné veličiny X.
 
-
 # E(X)
 x_fx <- function(x) {
-    fx <- f.dens(x)
-    return(x * fx)
+  fx <- hustota(x)
+  return(x * fx)
 }
 # integrujeme jen tam kde víme, že je f(x) nenulová
-E_X <- integrate(x_fx, -1, 0)$value
-E_X
-
+stredni_hodnota_x <- integrate(x_fx, -1, 0)$value
+stredni_hodnota_x
 
 # E(X^2)
 xx_fx <- function(x) {
-    fx <- f.dens(x)
-    return(x * x * fx)
+  fx <- hustota(x)
+  return(x * x * fx)
 }
 # integrujeme jen tam kde víme, že je f(x) nenulová
-E_XX <- integrate(xx_fx, -1, 0)$value
-E_XX
-
+druhy_moment_x <- integrate(xx_fx, -1, 0)$value
+druhy_moment_x
 
 # D(X)
-D_X <- E_XX - E_X^2
-D_X
-
+rozptyl_x <- druhy_moment_x - stredni_hodnota_x^2
+rozptyl_x
 
 # sigma(x)
-std_X <- sqrt(D_X)
-std_X
-
+odchylka_x <- sqrt(rozptyl_x)
+odchylka_x
 
 # **2. d)**
 # modus $\hat{x}$
 
-
-# modus = 0
-
+modus <- 0 # hustota je na [-1, 0] rostoucí
+modus
 
 # **2. e)**
 # medián $x_{0,5}$
 
+median <- sqrt(0.5) - 1
+median
+x <- seq(-1.5, 0.5, length.out = 200)
+plot(x, distribucni_funkce(x), type = "l", xlab = "x", ylab = "F(x)")
+abline(h = 0.5, v = median, lty = 2)
 
-x <- seq(from = -2, to = 1, by = 0.001) # body na ose x
-FX <- F.dist(x)
-plot(x, FX, type = "l")
-lines(c(-2, 1), c(0.5, 0.5))
-
-
-# * Příklad 3. ####
-# Náhodná veličina $Y$ je definována jako: $Y = 3X+1$, kde $X$ je náhodná veličina z
-# předcházejícího
+# ### Příklad 3.
+# Náhodná veličina $Y$ je definována jako: $Y = 3X+1$, kde $X$ je náhodná veličina z předcházejícího
 # příkladu. Určete:
 #
 #
 # **3. a)**
 # $F_Y(y)$
 
-
-FY.dist <- function(y) {
-    # spočteno ze vztahu FY(y) = P(Y < y) = P(3X + 1 < y) = ...
-    x <- (y - 1) / 3
-    FY <- F.dist(x)
-    return(FY)
-}
-y <- seq(from = -3, to = 2, by = 0.001) # body na ose x
-FY <- FY.dist(y)
-plot(y, FY, type = "l")
-
+distribucni_funkce_y <- function(y) distribucni_funkce((y - 1) / 3)
+y <- seq(-3, 2, length.out = 200)
+plot(y, distribucni_funkce_y(y), type = "l", xlab = "y", ylab = "F_Y(y)")
 
 # **3. b)**
 # $f_Y(y)$
 
-
-# derivace F_Y
-fY.dens <- function(y) {
-    res <- 2 / 9 * (y + 2)
-    res[y < -2] <- 0 # 0 pro x<-2
-    res[y > 1] <- 0 # 1 pro x>1
-    return(res)
-}
-integrate(fY.dens, -2, 1)$value # kontrola celkového integrálu
-y <- seq(from = -3, to = 2, by = 0.001) # body na ose x
-fY <- fY.dens(y)
-plot(y, fY, cex = 0.2)
-
+hustota_y <- function(y) hustota((y - 1) / 3) / 3
+integrate(hustota_y, -2, 1)$value
+plot(y, hustota_y(y), type = "l", xlab = "y", ylab = "f_Y(y)")
 
 # **3. c)**
 # $E(Y), D(Y), \sigma(Y)$
 
-
 # E(Y)
 y_fy <- function(y) {
-    fy <- fY.dens(y)
-    return(y * fy)
+  fy <- hustota_y(y)
+  return(y * fy)
 }
 # integrujeme jen tam kde víme, že je f(y) nenulová
-E_Y <- integrate(y_fy, -2, 1)$value
-E_Y
+stredni_hodnota_y <- integrate(y_fy, -2, 1)$value
+stredni_hodnota_y
 0
 
-
 # alternativně
-E_Y <- 3 * E_X + 1
-E_Y
-
+stredni_hodnota_y <- 3 * stredni_hodnota_x + 1
+stredni_hodnota_y
 
 # E(Y^2)
 yy_fy <- function(y) {
-    fy <- fY.dens(y)
-    return(y * y * fy)
+  fy <- hustota_y(y)
+  return(y * y * fy)
 }
 # integrujeme jen tam kde víme, že je f(y) nenulová
-E_YY <- integrate(yy_fy, -2, 1)$value
-E_YY
+druhy_moment_y <- integrate(yy_fy, -2, 1)$value
+druhy_moment_y
 1 / 2
-
 
 # D(Y)
-D_Y <- E_YY - E_Y^2
-D_Y
+rozptyl_y <- druhy_moment_y - stredni_hodnota_y^2
+rozptyl_y
 1 / 2
 
-
 # alternativně
-D_Y <- 3^2 * D_X
-D_Y
-
+rozptyl_y <- 3^2 * rozptyl_x
+rozptyl_y
 
 # sigma(Y)
-sqrt(D_Y)
+sqrt(rozptyl_y)
 sqrt(2) / 2
 
-
-# * Příklad 4. ####
+# ### Příklad 4.
 # Spočtěte $\omega$ takové, aby náhodná veličina $X$ s hustotou pravděpodobnosti:
+#
 # $f(x)=\begin{cases}
 # 0 & x < 0 \\
 # 3e^{-3x}    & x \geq 0
 # \end{cases}$
+#
 # byla s pravděpodobností 0.3 větší než $\omega$
 
-
-F.dist <- function(x) {
-    res <- 1 - exp(-3 * x)
-    res[x < 0] <- 0 # 0 pro x<=0
-    return(res)
+distribucni_funkce <- function(x) {
+  res <- 1 - exp(-3 * x)
+  res[x < 0] <- 0 # 0 pro x<=0
+  return(res)
 }
 
-
 x <- seq(from = -1, to = 3, by = 0.001) # body na ose x
-FX <- F.dist(x)
-plot(x, FX, type = "l")
+distribucni_hodnoty <- distribucni_funkce(x)
+plot(x, distribucni_hodnoty, type = "l")
 lines(c(-1, 3), c(0.7, 0.7))
 
-
-x[FX >= 0.7][1]
-
+x[distribucni_hodnoty >= 0.7][1]
 
 -1 / 3 * log(0.3)

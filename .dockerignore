@@ -1,0 +1,16 @@
+.git
+.github
+.codex
+.devcontainer
+.vscode
+docs
+img
+**/.ipynb_checkpoints
+**/__pycache__
+**/*.pdf
+**/*.png
+**/*.xlsx
+**/*.csv
+**/*.ipynb
+**/*.r
+**/*.R

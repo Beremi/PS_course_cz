@@ -392,3 +392,9 @@ other/standard_dat_format/ukol_298.xlsx
 other/standard_dat_format/ukol_299.xlsx
 other/standard_dat_format/ukol_300.xlsx
 zkouska_ukazka/test.ipynb
+
+# Regenerovatelné výstupy notebooků a lokální cache
+.tmp/
+**/.ipynb_checkpoints/
+**/vystupy/
+__pycache__/

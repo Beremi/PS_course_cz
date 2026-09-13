@@ -162,10 +162,11 @@ qnorm(p, mean = mu, sd = sigma)
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv5).
 #
-# Zdroj: `ps_doplnkove_priklady_rozdeleni_SNV_ML` (PDF/DOCX), příklady 1–5, a `skript_6`. Zadané
-# parametry představují početní modely. Samostatná podotázka 5d je již v původním příkladu 4 níže.
+# Zadané parametry představují početní modely. Podotázka o chybě měření navazuje na původní příklad
+# 4 níže.
 
 # ### 1. Vláček v zoo
 #

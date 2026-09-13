@@ -144,7 +144,8 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv12).
 #
 # Orientační vodítko pro Pearsonovu aproximaci požaduje žádnou očekávanou četnost pod 1 a nejvýše 20
 # % pod 5. Nejde o univerzální záruku; při pochybnostech slučujeme předem věcně blízké kategorie

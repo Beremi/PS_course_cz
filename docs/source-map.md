@@ -1,29 +1,20 @@
-# Zapracování podkladů
+# Kde hledat materiály ke cvičením
 
-Ověřeno 2026-09-12. Číslování zdrojových skriptů není číslováním cílových týdnů.
-Manifest zdrojového workspace (`codex-guidance/materials-manifest.json`) rozlišuje všech 59 zdrojů včetně verzí zadání a řešení; datový manifest (`codex-guidance/additional-data-manifest.json`) pocházejí z dodatečně dodaného ZIPu.
+Tato mapa propojuje notebooky s materiály dostupnými studentům v kurzu v části **Cvičení**. Ověřeno podle archivu `Cvičení (Společné materiály ke cvičením i materiály jednotlivých cvičících)-20260912.zip` (12. 9. 2026). Výklad a doplňkové úlohy v notebooku vycházejí především ze společné sbírky a z materiálů **Martiny Litschmannové**; jméno autorky zachováváme u jejích podkladů.
 
-| Týden | Podklady a cílový obsah |
-|---|---|
-| CV1 | Doplňková kombinatorika: osm skupin kontextů (výběry, opakování, rozdělování, slova). Pravděpodobnost: jevy, obvody, karty, geometrická pravděpodobnost, podmínění, Bayesův vzorec a diagnostické tabulky. Shodné původní úlohy se neopakují. |
-| CV2 | `DNV_ML`, příklady 1–2: hodinář a šest nezávislých narození; všechny podotázky včetně transformace X². |
-| CV3 | `rozdeleni_DNV_ML` a `skript_4`: osm skupin příkladů, všechny podotázky; správný počet pokusů vs. neúspěchů. |
-| CV4 | `SNV_ML` a varianty DOCX: dvě nové úlohy, hustota/CDF, momenty, pravděpodobnosti, kvantily a transformace. Původní úlohy zůstaly v CV4. |
-| CV5 | `rozdeleni_SNV_ML`, `skript_6`: vlak, těhotenství, remise, vítr, chyba měření; opakovaná otázka chyby měření navazuje na původní příklad. Sdružená tabulka náhodného vektoru přepsaná do Markdownu. |
-| CV6 | Skripty EDA, přípravy dat a analýzy proměnných: studenti, kyberbezpečnost, airquality, kapacita akumulátorů. |
-| CV7 | `vyberove_charakteristiky_ML`: všech šest doplňkových úloh; explicitní předpoklady a oddělení aproximací od přesných rozdělení. |
-| CV8 | `intervalove_odhady_jednovyberove_ML`, `skript_10`: IQ, hraní podle OS, diagnostika; původní úlohy až za dodatky. |
-| CV9 | Jednovýběrové testy, `skript_11`: IQ a Linux. |
-| CV10 | Dvouvýběrové testy, `skript_12`: OS a rehabilitace, včetně párových měření. |
-| CV11 | Vícevýběrové testy, `skript_13`: OS v obou letech a meziroční změna. Doplněk `extra` vysvětluje post-hoc tabulky bez vlastního složitého algoritmu písmen. |
-| CV12 | Podklady nazvané `neparametricke` a `skript_14` tematicky patří sem: kontingenční tabulky, aktivita, BMI, karty, kostky a Poissonův model. `skript_15c`: ADSL/SATELIT a rychlost. |
+| Týden | Notebook | Odpovídající studentské materiály v archivu |
+|---|---|---|
+| <a id="cv1"></a>CV1 | [kombinatorika](../CV1/kombinatorika.ipynb), [pravděpodobnost](../CV1/pravdepodobnost.ipynb) | `Materiály - Společné/Příklady na procvičení (teorie pravděpodobnosti)/1_kombinatorika_procviceni.pdf`; `Materiály - Společné/Příklady na procvičení (teorie pravděpodobnosti)/2_pravdepodobnost_procviceni.pdf`; doplnění Martiny: `Podklady - Litschmannová/Doplňkové příklady/ps_cviceni_2_pravdepodobnost.pdf` |
+| <a id="cv2"></a>CV2 | [DNV](../CV2/DNV.ipynb) | `Materiály - Společné/Příklady na procvičení (teorie pravděpodobnosti)/5_DNV_procviceni.pdf`; `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_DNV_ML.pdf` |
+| <a id="cv3"></a>CV3 | [vybraná rozdělení DNV](../CV3/vybrana_rozd_DNV.ipynb) | `Materiály - Společné/R-skripty/Cv05 - DNV/skript_4_rozdeleni_DNV.R`; doplnění Martiny: `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_rozdeleni_DNV_ML.pdf` |
+| <a id="cv4"></a>CV4 | [SNV](../CV4/SNV.ipynb) | `Materiály - Společné/Příklady na procvičení (teorie pravděpodobnosti)/6_SNV_procviceni.pdf`; doplnění Martiny: `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_SNV_ML.pdf` |
+| <a id="cv5"></a>CV5 | [vybraná rozdělení SNV](../CV5/vybrana_rozd_SNV.ipynb), [náhodný vektor](../CV5/nahodny_vektor.ipynb) | `Materiály - Společné/R-skripty/Cv06 - SNV/skript_5_rozdeleni_SNV.R`; `Materiály - Společné/Příklady na procvičení (teorie pravděpodobnosti)/4_nahodny_vektor_procviceni.pdf`; doplnění Martiny: `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_rozdeleni_SNV_ML.pdf` |
+| <a id="cv6"></a>CV6 | [explorační analýza](../CV6/exploracni_analyza.ipynb) | `Materiály - Společné/R-skripty/Cv07 - EDA/skript_6_EDA.R`; materiály Martiny: `Podklady - Litschmannová/R-skripty/skript_6_EDA_2024.R` |
+| <a id="cv7"></a>CV7 | [výběrové charakteristiky](../CV7/vyberove_charakteristiky.ipynb) | `Materiály - Společné/Příklady na procvičení (teorie pravděpodobnosti)/7_CLV_procviceni.pdf`; doplnění Martiny: `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_vyberove_charakteristiky_ML.pdf` |
+| <a id="cv8"></a>CV8 | [úvod do teorie odhadu](../CV8/uvod_do_teorie_odhadu.ipynb) | `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_intervalove_odhady_jednovyberove_ML.pdf`; společné: `Materiály - Společné/R-skripty/Cv09 - IO/skript_7_IO.R` |
+| <a id="cv9"></a>CV9 | [testování hypotéz](../CV9/testovani_hypotez.ipynb) | `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_testovani_hypotez_jednovyberove_ML.pdf`; společné: `Materiály - Společné/R-skripty/Cv10 - jednovýběrové testy/skript_8_testy_jednovyberove.R` |
+| <a id="cv10"></a>CV10 | [dvouvýběrové testy](../CV10/dvou_vyberove_testy.ipynb) | `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_testovani_hypotez_dvouvyberove_ML.pdf`; společné: `Materiály - Společné/R-skripty/Cv11 - Dvouvýběrové testy/skript_9_testy_dvouvyberove.R` |
+| <a id="cv11"></a>CV11 | [vícevýběrové testy](../CV11/vicevyberove_testy.ipynb), [post-hoc rozšíření](../CV11/extra.ipynb) | `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_testovani_hypotez_vicevyberove_ML.pdf`; společné: `Materiály - Společné/R-skripty/Cv12 - Vícevýběrové testy/skript_10_testy_vicevyberove.R` |
+| <a id="cv12"></a>CV12 | [testy shody a analýza závislosti](../CV12/testy_dobre_shody_analyza_zavislosti.ipynb) | `Podklady - Litschmannová/Doplňkové příklady/ps_doplnkove_priklady_testovani_hypotez_neparametricke_ML.pdf`; společné: `Materiály - Společné/R-skripty/Cv13 - Neparametrické hypotézy/skript_11_hypotezy_neparametricke.R` |
 
-## Zachování a opravy
-
-Shodné PDF/DOCX a jejich řešení nepředstavují další nové úlohy. Samotná shoda statistické metody neznamená duplicitu jiného zadání. Zdrojové R skripty zůstávají v `Materialy/` beze změn pro dohledání původu; opravená řešení jsou v noteboocích. Podmínky používaných metod vycházejí i z dokumentace R: [Wilcoxon](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html), [Kruskal–Wallis](https://www.stat.ethz.ch/R-manual/R-devel/library/stats/html/kruskal.test.html).
-
-Příklady konkrétních oprav: hodinář má hodnoty 5–9 (převod konvence CDF nesmí posunout podporu), rozdělení slova AUTOMOBILKA zohledňuje opakovaná písmena, sdružená tabulka zachovává orientaci veličin a hodnotu 0,18, chybějící parametr není nahrazen vymyšleným přesným výsledkem, odlehlé hodnoty nejsou automaticky chybami.
-
-## Vyřazená rozšíření bez dat
-
-Na výslovný pokyn uživatele nebyly ponechány úlohy ze skriptů 15a/15b závislé na nedodaném `data_zkouska_vzor.xlsx`. Podobný soubor s jiným počtem záznamů nebyl použit jako náhrada. Skript 15c obsahuje úplnou agregovanou tabulku, a jeho samostatná úloha proto zůstává řešitelná bez tohoto souboru. V noteboocích nejsou podmíněně vynechávané bloky ani neověřená řešení kvůli chybějícím datům.
+Společná sbírka a taháky jsou v archivu pod `Materiály - Společné/`. Doplňkové příklady a datové soubory Martiny Litschmannové jsou pod `Podklady - Litschmannová/`. Řešení ve studentském archivu mají odpovídající příponu `_res`; používejte je až po samostatném řešení. Notebooky používají datové soubory z místní složky `data/`; původní datové soubory Martiny Litschmannové jsou v archivu pod `Podklady - Litschmannová/` a v mapě nejsou vydávány za součást společné sbírky.

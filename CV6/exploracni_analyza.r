@@ -680,10 +680,8 @@ round(prumer, digits = 1)
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
-#
-# Zdroj: čtyři skripty `skript_8_*` z dodaných podkladů a jejich původní datové soubory. Současné
-# názvy souborů a sloupců ověřujeme při načtení; samotná vstupní XLSX neměníme.
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv6).
 #
 # ### 1. Studenti: příprava dat
 #
@@ -931,7 +929,8 @@ ggplot2::ggplot(kyber, ggplot2::aes(sample = relace_bez_odlehlych)) +
 
 # ### 5. Akumulátory: od importu k porovnání výrobců
 #
-# Zdroj: `skript_6_EDA_2024.R`, data `aku2.xlsx` a `aku_st2.csv`.
+# Úloha vychází z materiálů Martiny Litschmannové k explorační analýze (viz [mapa
+# zdrojů](../docs/source-map.md#cv6)); používá data `aku2.xlsx` a `aku_st2.csv`.
 #
 # Soubor obsahuje kapacitu 317 akumulátorů po 5 a po 100 cyklech.
 #

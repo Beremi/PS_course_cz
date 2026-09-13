@@ -40,7 +40,7 @@
     },
     {
       "path": "CV1/kombinatorika.ipynb",
-      "sha256": "23695342e16cde70b0056d23dea9e933f72ec00561d415dceca256662a6030eb",
+      "sha256": "fe56314006af606f73ee93c91f7ffc74e15ea0f1a298230d22573bd7d6c24d85",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 32,
@@ -48,7 +48,7 @@
     },
     {
       "path": "CV1/pravdepodobnost.ipynb",
-      "sha256": "937dcba1351e6c85410d5e557a1af664d721c6ebe86cc1147f30523f4e83307a",
+      "sha256": "e4ee0912768becc7695ac0744f287c9eb2c285f2484728052567e36d78cbd7dd",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 28,
@@ -64,7 +64,7 @@
     },
     {
       "path": "CV10/dvou_vyberove_testy.ipynb",
-      "sha256": "289eda7be3c388ecec9194644d5a1fa1ba9f0428ec0e43d41dc119c8572cebd7",
+      "sha256": "bfbd1e8851ef2259b000658ebcbb83807abe6b30753b44943271057900740930",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 51,
@@ -80,7 +80,7 @@
     },
     {
       "path": "CV11/vicevyberove_testy.ipynb",
-      "sha256": "c84264617a0e457f8a9e04e760fc83233138390376baef83817731ac88956d93",
+      "sha256": "25acf15c914f9c2afabe3652f3501e3b24312b69a7960fb55134cac0c98815d4",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 68,
@@ -88,7 +88,7 @@
     },
     {
       "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
-      "sha256": "b88f04c8b7619f908925f2b111ea78fa68be7718f5ed417420aa5520bf1eabdd",
+      "sha256": "630e866da827e8c2f9bb8c0d61d338c7c176871d0e801977cd91d73c9d1718c8",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 73,
@@ -96,7 +96,7 @@
     },
     {
       "path": "CV2/DNV.ipynb",
-      "sha256": "ccd04a25b470f770223b6b54920eba43a10d83a05985e4002b9be674507b3f0e",
+      "sha256": "2de5ed8beb2c1c5b3e344e420e29e178498aa9d1371e123038de5c64041692cb",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 39,
@@ -104,7 +104,7 @@
     },
     {
       "path": "CV3/vybrana_rozd_DNV.ipynb",
-      "sha256": "2e847773ddc4bb9a60efd46bbf1b6ede8addb15366af07f9bbce22cbe5a93a55",
+      "sha256": "e91e697972ad971c2b838e343615e754f029e698d0a461d0e4e492deaf4a7a80",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 37,
@@ -112,7 +112,7 @@
     },
     {
       "path": "CV4/SNV.ipynb",
-      "sha256": "5393ef7c648f634137c123ed1efb79b1ddfb2f172efd1b95866fe5e4e8fa1920",
+      "sha256": "2f8c97f2bce43ac18ed4c8e5f01a3ad0ce776131a7176e0c6bc5510446e7e06a",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 32,
@@ -128,7 +128,7 @@
     },
     {
       "path": "CV5/vybrana_rozd_SNV.ipynb",
-      "sha256": "282c2b032ec9585f351934a473b73e6d026944b4e594dc93a14acc915788ea54",
+      "sha256": "1ad01e95d570f26746eccf87ef18061626c688489fa284b6d1c6f27c9e919f53",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 43,
@@ -136,7 +136,7 @@
     },
     {
       "path": "CV6/exploracni_analyza.ipynb",
-      "sha256": "07548b40e9377c3e23a65b3fa969ceb8702b11aff5cd68cc9169642b4f379480",
+      "sha256": "df59f5b8dfc9f0deb8016d780bed5c4b9709df47e9cad47c4d295fd8c9da42be",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 90,
@@ -144,7 +144,7 @@
     },
     {
       "path": "CV7/vyberove_charakteristiky.ipynb",
-      "sha256": "11ee2c87c9d92196cc72ddc15bd7827e544848775d2e7c2acd69830e4f1e35a2",
+      "sha256": "1796d34f7ec3cf28f9b89ad439d08d845f3b24329397430ec73eb5cb028ff53a",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 35,
@@ -152,7 +152,7 @@
     },
     {
       "path": "CV8/uvod_do_teorie_odhadu.ipynb",
-      "sha256": "0002f9282d0a7c21dc1578daa459cb1f64fe9c393244575bc9fe9d1e3a760347",
+      "sha256": "48cb6beb1dc2f2b92458cdf8afd68e33d53db9c25d0eda6a0a80e386c5105520",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 66,
@@ -160,7 +160,7 @@
     },
     {
       "path": "CV9/testovani_hypotez.ipynb",
-      "sha256": "b10606152c667eca3a1558820f2ba0f79ea02a4d37bb3323210c6e4e62723182",
+      "sha256": "e56a355657f0bc2468964f6bef82e6ff2fc340158b5553473c21139192ca5689",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 50,
@@ -207,5 +207,10 @@
     "tables": "All Markdown tables checked for divider rows, column counts and surrounding blank lines.",
     "editor": "Workspace ruler removed. Native VS Code UI not inspected.",
     "local_outputs": "CV2 local execution outputs preserved in worktree, excluded from commit. Hashes describe clean committed sources."
+  },
+  "student_sources_followup": {
+    "date": "2026-09-13",
+    "scope": "Attribution and source-map links updated in 13 notebooks. Code unchanged except CV1/kombinatorika.",
+    "verification": "All combinatorics code-cell outputs identical before/after in isolated kernels; 13 clean notebook schemas valid; R exports synchronized. Other numerical execution results retained because code is unchanged."
   }
 }

@@ -153,7 +153,7 @@ kombinace(10, 3)
 # koupit 7 kusů zboží? (Předpokládáme neomezené množství zboží.)
 
 kombinace_opak <- function(n, k) {
-  return(choose(n + k - 1, k)) # použijeme známý vzorec
+  kombinace(n + k - 1, k)
 }
 
 # řešení příkladu:
@@ -161,10 +161,9 @@ kombinace_opak(5, 7)
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv1).
 #
-# Zdroj: `ps_cviceni_1_kombinatorika_doplnujici.docx`. Zadání se stejnými daty jako ve sbírce
-# neopakujeme.
 
 # ### Košile a kravaty
 #
@@ -181,7 +180,7 @@ kombinace_opak(5, 7)
 #
 # **Postup řešení.** Pokoje rozlišujeme; jde o variace s opakováním a bez opakování.
 
-4^3
+variace_opak(4, 3)
 variace(4, 3)
 
 # ### Vedení výboru
@@ -191,7 +190,7 @@ variace(4, 3)
 #
 # **Postup řešení.** Bez funkcí na pořadí nezáleží, s funkcemi záleží.
 
-choose(8, 3)
+kombinace(8, 3)
 variace(8, 3)
 
 # ### Registrační značky
@@ -201,7 +200,7 @@ variace(8, 3)
 #
 # **Postup řešení.** Sedm pozic volíme nezávisle. Jde o zjednodušený model značek.
 
-26^3 * 10^4
+variace_opak(26, 3) * variace_opak(10, 4)
 
 # ### Vagóny
 #
@@ -209,7 +208,7 @@ variace(8, 3)
 #
 # **Postup řešení.** Seřazujeme všechny prvky bez opakování.
 
-factorial(9)
+permutace(9)
 
 # ### Třídní výbor
 #
@@ -225,9 +224,9 @@ factorial(9)
 #
 # - **c)** odečteme výbory tvořené pouze dívkami.
 
-choose(20, 4)
-choose(12, 2) * choose(8, 2)
-choose(20, 4) - choose(8, 4)
+kombinace(20, 4)
+kombinace(12, 2) * kombinace(8, 2)
+kombinace(20, 4) - kombinace(8, 4)
 
 # ### Zmrzlinový pohár
 #
@@ -243,10 +242,10 @@ choose(20, 4) - choose(8, 4)
 #
 # **Postup řešení.** Postupně použijeme kombinace, kombinace s opakováním a oba druhy variací.
 
-choose(7, 3)
-choose(7 + 3 - 1, 3)
+kombinace(7, 3)
+kombinace_opak(7, 3)
 variace(7, 3)
-7^3
+variace_opak(7, 3)
 
 # ### Anagramy
 #
@@ -255,7 +254,7 @@ variace(7, 3)
 #
 # **Postup řešení.** Ve slově MATEMATIKA jsou tři A, dvě M a dvě T.
 
-factorial(6)
+permutace(6)
 permutace_opak(c(3, 2, 2, 1, 1, 1))
 
 # ## Původní ze sbírky
@@ -266,8 +265,8 @@ permutace_opak(c(3, 2, 2, 1, 1, 1))
 # * Heslo o délce pět znaků složené pouze z písmen anglické abecedy.
 # Předpokládáme náhodnou rovnoměrnou volbu hesla; porovnáváme počet možností pro hrubé hledání.
 
-pocet_ciselnych_hesel <- 10^8
-pocet_pismennych_hesel <- 26^5
+pocet_ciselnych_hesel <- variace_opak(10, 8)
+pocet_pismennych_hesel <- variace_opak(26, 5)
 pocet_ciselnych_hesel / pocet_pismennych_hesel
 # Číselné heslo má přibližně 8,42krát více možností.
 
@@ -305,7 +304,7 @@ cas
 
 pocet_predmetu <- 10
 pocet_loupezniku <- 2
-pocet_loupezniku^pocet_predmetu
+variace_opak(pocet_loupezniku, pocet_predmetu)
 
 # ### Příklad 4.
 #
@@ -313,7 +312,7 @@ pocet_loupezniku^pocet_predmetu
 #
 # Kolik anagramů slova "AUTOMOBILKA" můžeme vytvořit? Kolik z nich začíná na "K"?
 
-factorial(4) # AUTO: čtyři různá písmena
+permutace(4) # AUTO: čtyři různá písmena
 # AUTOMOBILKA: 11 písmen, A a O se vyskytují dvakrát.
 permutace_opak(c(2, 2, 1, 1, 1, 1, 1, 1, 1))
 # Pokud pevně umístíme K na začátek, zbývá deset písmen.
@@ -338,11 +337,11 @@ kombinace_opak(6, 5) - 6
 # - Je hra férová? Jaké jsou pravděpodobnosti výhry učitele a studenta?
 # - Jakou kouli je třeba přidat, aby hra byla férová?
 
-pravdepodobnost_student <- choose(2, 2) / choose(3, 2)
+pravdepodobnost_student <- kombinace(2, 2) / kombinace(3, 2)
 pravdepodobnost_ucitel <- 1 - pravdepodobnost_student
 c(student = pravdepodobnost_student, ucitel = pravdepodobnost_ucitel)
 # Přidáme červenou kouli: ze čtyř koulí jsou tři červené.
-choose(3, 2) / choose(4, 2) # 1/2, hra je férová
+kombinace(3, 2) / kombinace(4, 2) # 1/2, hra je férová
 
 # ### Příklad 7.
 #
@@ -366,9 +365,9 @@ kombinace_opak(n = 5, k = 2) * 2 - 5
 # Hromádky nerozlišujeme a každá musí být neprázdná. V posledních dvou bodech má každá čtyři závaží.
 
 # Každé přiřazení dvěma označeným hromádkám započítá rozdělení dvakrát.
-(2^12 - 2) / factorial(2)
+(variace_opak(2, 12) - 2) / permutace(2)
 # Ze všech přiřazení odečteme ta s prázdnou hromádkou (princip inkluze a exkluze).
-(3^12 - 3 * 2^12 + 3) / factorial(3)
+(variace_opak(3, 12) - 3 * variace_opak(2, 12) + 3) / permutace(3)
 
 # 3.
 permutace_opak(c(4, 4, 4)) / permutace(3)

@@ -165,10 +165,10 @@ sigma / sqrt(velikost_vyberu)
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv7).
 #
-# Zdroj: `ps_doplnkove_priklady_vyberove_charakteristiky_ML` (PDF a DOCX), příklady 1–6. Neúplné
-# předpoklady zdroje výslovně rozlišujeme od dodatečných modelových předpokladů.
+# U jednotlivých úloh výslovně uvádíme modelové předpoklady.
 
 # ### 1. Délka života mouchy
 #

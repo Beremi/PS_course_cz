@@ -150,10 +150,10 @@ grid()
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv3).
 #
-# Zdroj: `ps_doplnkove_priklady_rozdeleni_DNV_ML` (PDF/DOCX), příklady 1–8, a `skript_4`. V
-# binomických modelech předpokládáme nezávislost a stálou pravděpodobnost; v Poissonových modelech
+# V binomických modelech předpokládáme nezávislost a stálou pravděpodobnost; v Poissonových modelech
 # stálou intenzitu a nezávislé počty v disjunktních intervalech.
 
 # ### 1. Sociologický průzkum

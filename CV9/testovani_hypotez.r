@@ -217,7 +217,8 @@ binom.test(x = x, n = n, p = 0.2, alternative = "less")$p.value
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv9).
 #
 # ### Úloha 1 — Tvrzení o průměrném IQ
 #

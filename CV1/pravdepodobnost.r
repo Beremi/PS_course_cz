@@ -37,11 +37,10 @@
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv1).
 #
-# Zdroj: `ps_cviceni_2_pravdepodobnost.pdf` (test z teorie a příklady), jeho DOCX verze a
-# `ps_doplnkove_priklady_pravdepodobnost_ML` (PDF/DOCX). Souběžné verze se stejným zadáním jsou
-# sloučené. Medicínské údaje níže jsou parametry převzatých početních úloh.
+# Medicínské údaje níže jsou parametry převzatých početních úloh.
 
 # ### Ověření základních pravidel
 #

@@ -25,10 +25,8 @@ integrate(funkce, lower = -1, upper = 2)$value
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
-#
-# Zdroj: `ps_doplnkove_priklady_SNV_ML.pdf` a shodná zadání v DOCX včetně `SNV_ML2`. Dva příklady a
-# všechny jejich podotázky zpracujeme pouze jednou.
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv4).
 #
 # ### 1. Životnost výrobku
 #

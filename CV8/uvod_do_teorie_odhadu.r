@@ -344,7 +344,8 @@ binom::binom.confint(n = celk_pocet, x = pocet_poz)
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv8).
 #
 # ### Úloha 1 — Interval spolehlivosti pro průměr IQ
 #

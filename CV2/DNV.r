@@ -46,9 +46,8 @@ graf_distribucni_funkce <- function(hodnoty, pravdepodobnosti) {
 
 # ## Doplňující úlohy
 #
-# Původ podkladů a jejich zapracování: [mapa zdrojů](../docs/source-map.md).
-#
-# Zdroj: `ps_doplnkove_priklady_DNV_ML` (PDF/DOCX), příklady 1–2 a odpovídající `skript_3`.
+# Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
+# najdete v [mapě zdrojů](../docs/source-map.md#cv2).
 #
 # ### 1. Hodinář
 #
@@ -62,8 +61,6 @@ graf_distribucni_funkce <- function(hodnoty, pravdepodobnosti) {
 # 0{,}9,&8\leq x<9,\\
 # 1,&x\geq9.
 # \end{cases}$$
-#
-#
 #
 # - **a)** Určete pravděpodobnost opravy právě deseti hodinek.
 #

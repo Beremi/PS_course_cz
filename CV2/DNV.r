@@ -72,6 +72,14 @@ graf_distribucni_funkce <- function(hodnoty, pravdepodobnosti) {
 # sečteme alternativy vedoucí ke stejné hodnotě veličiny. Nezávislost musí být součástí modelu; ze
 # samotných okrajových pravděpodobností ji nelze odvodit.
 
+# ### Názvy a grafické pomůcky v původních podkladech
+#
+# Původní pomocné funkce `pravd.f()` a `dist.f()` kreslily pravděpodobnostní a distribuční funkci.
+# Zde mají stejné úlohy srozumitelnější názvy `graf_pravdepodobnosti()` a
+# `graf_distribucni_funkce()`. Původní `axis()` ručně doplňovala osy (`side` vybírá stranu, `at`
+# polohy značek a `labels` jejich popisky). Jednodušší grafy níže ponechávají základní popisky os;
+# pravděpodobnostní model se tím nemění.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

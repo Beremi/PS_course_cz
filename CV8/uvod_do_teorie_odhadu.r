@@ -371,6 +371,19 @@ binom::binom.confint(n = celk_pocet, x = pocet_poz)
 
 # ---
 
+# ### Doplňková diagnostika z původních podkladů
+#
+# Původní podklady pracovaly také s `lawstat::symmetry.test()`, testem symetrie rozdělení kolem
+# neznámého mediánu. Vstupem `x` je číselný výběr; při `boot = TRUE` se p-hodnota odhaduje
+# bootstrapem a `B` určuje počet opakování. Symetrie je podstatná například pro interpretaci
+# Wilcoxonova znaménkového pořadového testu jako testu mediánu. Nezamítnutí symetrii neprokazuje a
+# ani symetrické rozdělení nemusí být normální. V řešeních proto posuzujeme především grafy, tvar a
+# charakter dat; samotný diagnostický test neurčuje další postup.
+#
+# Šikmost a špičatost původní řešení navíc vypisovalo pomocí `moments::skewness()` a
+# `moments::kurtosis()`, zavedených v CV6. Jde o popis tvaru, nikoli samostatné ověření normality;
+# `kurtosis()` vrací špičatost, pro exces odečítáme 3.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

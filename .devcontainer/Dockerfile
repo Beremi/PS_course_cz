@@ -44,6 +44,15 @@ RUN mkdir -p /var/lib/apt/lists/partial \
     && apt-get install --yes --no-install-recommends libuv1t64 \
     && rm -rf /var/lib/apt/lists/*
 
+# epiR also imports spatial and document packages; install their system libraries
+# at build time so the teaching notebook needs no package installation.
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        libudunits2-dev libgdal-dev libgeos-dev libproj-dev libabsl-dev \
+        libharfbuzz-dev libfribidi-dev \
+    && install2.r --error --skipinstalled --ncpus 2 epiR \
+    && rm -rf /tmp/downloaded_packages /tmp/* /var/lib/apt/lists/*
+
 USER ${USERNAME}
 WORKDIR /workspaces/PS_course_cz
 

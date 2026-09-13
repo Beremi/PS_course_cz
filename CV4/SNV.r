@@ -50,6 +50,14 @@ integrate(funkce, lower = -1, upper = 2)$value
 # odvození a integrujeme přes skutečný nosič; funkce předaná integrátoru musí přijímat vektor
 # vstupů.
 
+# ### Označení funkcí v původních podkladech
+#
+# V původních řešeních se objevují lokální názvy `F.dist()` pro distribuční funkci a `f.dens()` pro
+# hustotu; `FY.dist()` a `fY.dens()` se vztahují k transformované veličině Y. Nejde o balíčkové
+# funkce R, ale o funkce definované autorem pro konkrétní příklad. Zde používáme české názvy a vždy
+# uvádíme příslušnou definici; matematický vztah mezi hustotou, distribuční funkcí a transformací je
+# stejný.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

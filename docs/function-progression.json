@@ -105,7 +105,14 @@
         "unique",
         "which.max"
       ],
-      "table_lines": 22
+      "table_lines": 22,
+      "reference_only_functions": [
+        "axis",
+        "dist.f",
+        "graf_distribucni_funkce",
+        "graf_pravdepodobnosti",
+        "pravd.f"
+      ]
     },
     {
       "path": "CV3/vybrana_rozd_DNV.ipynb",
@@ -152,7 +159,13 @@
         "y_fy",
         "yy_fy"
       ],
-      "table_lines": 21
+      "table_lines": 21,
+      "reference_only_functions": [
+        "F.dist",
+        "FY.dist",
+        "f.dens",
+        "fY.dens"
+      ]
     },
     {
       "path": "CV5/nahodny_vektor.ipynb",
@@ -162,7 +175,12 @@
         "list",
         "rowSums"
       ],
-      "table_lines": 11
+      "table_lines": 11,
+      "reference_only_functions": [
+        "colnames",
+        "dimnames",
+        "rownames"
+      ]
     },
     {
       "path": "CV5/vybrana_rozd_SNV.ipynb",
@@ -268,7 +286,14 @@
         "write.csv",
         "writexl::write_xlsx"
       ],
-      "table_lines": 77
+      "table_lines": 77,
+      "reference_only_functions": [
+        "group_by",
+        "rstatix::get_summary_stats",
+        "setwd",
+        "statistika_sloupce",
+        "summarise"
+      ]
     },
     {
       "path": "CV7/vyberove_charakteristiky.ipynb",
@@ -302,7 +327,13 @@
         "t.test",
         "wilcox.test"
       ],
-      "table_lines": 21
+      "table_lines": 21,
+      "reference_only_functions": [
+        "kurtosis",
+        "lawstat::symmetry.test",
+        "moments::kurtosis",
+        "moments::skewness"
+      ]
     },
     {
       "path": "CV9/testovani_hypotez.ipynb",
@@ -319,7 +350,11 @@
         "unname",
         "var.test"
       ],
-      "table_lines": 14
+      "table_lines": 14,
+      "reference_only_functions": [
+        "car::leveneTest",
+        "rstatix::levene_test"
+      ]
     },
     {
       "path": "CV11/extra.ipynb",
@@ -329,7 +364,16 @@
         "kruskal.test",
         "rstatix::dunn_test"
       ],
-      "table_lines": 12
+      "table_lines": 12,
+      "reference_only_functions": [
+        "FSA::dunnTest",
+        "pismenkove.schema",
+        "rcompanion::cldList",
+        "rstatix::dunn_test",
+        "stringi::stri_detect_fixed",
+        "tabulka.phodnot",
+        "which"
+      ]
     },
     {
       "path": "CV11/vicevyberove_testy.ipynb",
@@ -344,7 +388,15 @@
         "summarize",
         "weighted.mean"
       ],
-      "table_lines": 17
+      "table_lines": 17,
+      "reference_only_functions": [
+        "car::leveneTest",
+        "dunn.test::dunn.test",
+        "is.nan",
+        "lawstat::symmetry.test",
+        "moments::skewness",
+        "rstatix::dunn_test"
+      ]
     },
     {
       "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
@@ -353,6 +405,7 @@
         "attributes",
         "chisq.test",
         "cramers_v",
+        "epiR::epi.2by2",
         "fisher.test",
         "gray.colors",
         "mosaicplot",
@@ -362,7 +415,12 @@
         "rr_or_2x2",
         "suppressWarnings"
       ],
-      "table_lines": 20
+      "table_lines": 21,
+      "reference_only_functions": [
+        "chisq.test",
+        "cramers_v",
+        "lsr::cramersV"
+      ]
     },
     {
       "path": "support_files/gen_dat_souboru.ipynb",
@@ -382,7 +440,11 @@
       "new_functions": [
         "residuals"
       ],
-      "table_lines": 9
+      "table_lines": 9,
+      "reference_only_functions": [
+        "readxl::read_excel",
+        "readxl::read_xlsx"
+      ]
     }
   ]
 }

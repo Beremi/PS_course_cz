@@ -59,3 +59,5 @@ python3 scripts/export_notebooks.py --check
 výstupy, absenci vložených příloh a dostupnost lokálních obrázků. Exporty `.r`
 aktualizuje bez přepínače `--check` pouze správce kurzu; autoritativním zdrojem
 zůstávají notebooky.
+
+CV12 používá pro srovnání také `epiR::epi.2by2()`. Balíček epiR je součástí sestavení; jeho povinné závislosti zahrnují i prostorové a dokumentové balíčky, proto image obsahuje knihovny GDAL, GEOS, PROJ, UDUNITS a textového vykreslování. Po aktualizaci existujícího lokálního kontejneru zvolte **Dev Containers: Rebuild Container**; nový Codespaces prebuild musí vycházet z aktuálního Dockerfile.

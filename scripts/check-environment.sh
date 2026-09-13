@@ -58,7 +58,7 @@ Rscript --vanilla - <<'RSCRIPT'
 required <- c(
   "dplyr", "tidyr", "ggplot2", "readxl", "openxlsx", "writexl",
   "moments", "rstatix", "binom", "BSDA", "EnvStats", "car",
-  "lawstat", "nortest", "IRkernel", "languageserver",
+  "lawstat", "nortest", "epiR", "IRkernel", "languageserver",
   "lintr", "styler"
 )
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]

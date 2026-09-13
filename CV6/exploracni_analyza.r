@@ -700,6 +700,17 @@ round(prumer, digits = 1)
 # případného vyloučení dokumentujeme. Export zapisujeme do nové cesty a před zápisem vytvoříme
 # cílový adresář, nikdy nepřepisujeme zdrojový soubor.
 
+# ### Pracovní složka a pomocné souhrny v původních podkladech
+#
+# Funkce `setwd()` mění pracovní složku R podle argumentu `dir`. Původní notebook přecházel do
+# složky s daty a zpět. Zde zachováváme pracovní složku notebooku a používáme relativní cesty
+# `data/...`, aby opakované spuštění buněk nezáviselo na předchozím přepnutí složky.
+#
+# Původní lokální funkce `statistika_sloupce()` sdružovala popisné charakteristiky a diagnostiku
+# zvoleného sloupce po skupinách. Stejné typy souhrnů zde sestavujeme průhledně pomocí `group_by()`,
+# `summarise()` nebo `rstatix::get_summary_stats()`. Označení odlehlých hodnot neznamená automatický
+# pokyn k jejich odstranění.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

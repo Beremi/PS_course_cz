@@ -45,6 +45,13 @@
 # jsou nezávislé právě tehdy, když se všechny sdružené hmotnosti rozloží jako $p_X(x_j)p_Y(y_i)$.
 #
 
+# ### Pojmenování rozměrů matice
+#
+# Původní zápis `dimnames()` čte nebo nastavuje názvy obou rozměrů matice najednou; při nastavení
+# dostává seznam názvů řádků a sloupců. V tomto notebooku je zadáváme při vytvoření matice a podle
+# potřeby používáme `rownames()` a `colnames()`. Názvy pomáhají správně rozlišit hodnoty obou
+# náhodných veličin při výběru buněk.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

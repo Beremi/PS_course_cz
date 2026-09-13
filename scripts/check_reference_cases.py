@@ -23,6 +23,16 @@ stopifnot(abs(pravdepodobnosti['3', '5'] - 0.18) < 1e-12,
           abs(kovariance + 1.048) < 1e-12,
           abs(sum(x * p_x_podminene_y['2', ]) - 5.4) < 1e-12)
 '''),
+    ('CV12/testy_dobre_shody_analyza_zavislosti.ipynb', None, '''
+# Compare two independently implemented estimators on the same cohort counts.
+primo <- rr_or_2x2(kont_tab)
+stopifnot(nrow(wald_epir) == 2,
+          abs(primo$odhad[1] - (171 / 3435) / (117 / 4437)) < 1e-12,
+          abs(primo$odhad[2] - 171 * 4320 / (3264 * 117)) < 1e-12,
+          isTRUE(all.equal(as.matrix(primo[, 2:4]),
+                           as.matrix(wald_epir[, c("est", "lower", "upper")]),
+                           check.attributes = FALSE, tolerance = 1e-12)))
+'''),
 ]
 for name, code_anchor, assertions in cases:
     path = ROOT / name

@@ -160,6 +160,24 @@ efekty$efekt <- efekty$median_skup - median_vsech
 # vypsat setřízené
 efekty %>% arrange(desc(efekt))
 
+# ### Další zápisy z původních podkladů
+#
+# Původní `dunn.test::dunn.test()` provádí Dunnova párová srovnání; argumenty `x` a `g` předávají
+# hodnoty a skupiny, `method` určuje korekci a `altp = TRUE` používá oboustranné p-hodnoty
+# porovnávané s hladinou $\alpha$. Zde voláme `rstatix::dunn_test()` a korekci zadáváme argumentem
+# `p.adjust.method`. Ke srovnání výsledků je nutné shodné nastavení, například Bonferroniho korekce;
+# výchozí hodnoty různých balíčků nemusí být stejné.
+#
+# V původním řešení byla i `lawstat::symmetry.test()`, doplňková diagnostika symetrie vysvětlená v
+# CV8. Kruskalův–Wallisův test obecné shody rozdělení symetrii nevyžaduje. Při interpretaci výsledku
+# jako rozdílu mediánů potřebujeme zejména srovnatelný tvar skupinových rozdělení; série
+# nezamítnutých testů symetrie tento předpoklad nedokazuje.
+#
+# Ve starších buňkách je i `car::leveneTest()` (vztah k rstatix vysvětluje CV10),
+# `moments::skewness()` pro číselný popis šikmosti (CV6) a `is.nan()` pro rozpoznání nedefinovaného
+# číselného výsledku NaN. Původní kód používal NaN při automatickém odstraňování odlehlých
+# pozorování; nyní původní hodnoty zachováváme a jejich vliv posuzujeme věcně.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

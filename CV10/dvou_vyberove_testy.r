@@ -271,6 +271,15 @@ prop.test(
 
 # ---
 
+# ### Jiný zápis Leveneova testu v původních podkladech
+#
+# Původní zápis `car::leveneTest()` používá vzorec hodnoty podle skupiny; například argument `center
+# = median` volí centrování mediánem. V tomto notebooku používáme `rstatix::levene_test()` s
+# výchozím centrováním mediánem. Jde o stejný typ diagnostiky shody rozptylů v jiném rozhraní,
+# nikoli o novou statistickou otázku. Při srovnání výstupů musí být stejné skupiny, zpracování
+# chybějících hodnot a volba centra. Nezamítnutí testu samo o sobě neopravňuje předpokládat shodné
+# rozptyly.
+
 # ## Nové funkce R v tomto cvičení
 #
 # Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném

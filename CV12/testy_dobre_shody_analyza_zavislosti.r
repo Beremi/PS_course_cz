@@ -140,6 +140,49 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 # není „kolikrát vyšší pravděpodobnost“ a při častém jevu se může od RR podstatně lišit.
 # `fisher.test()` poskytuje exaktní test a interval pro poměr šancí v tabulce 2 × 2.
 
+# ### Souhrnný výstup `epiR::epi.2by2()`
+#
+# Vedle přímého výpočtu pomocí `rr_or_2x2()` použijeme také `epiR::epi.2by2()`. Balíček poskytuje
+# více epidemiologických charakteristik a intervalových metod najednou. Aby výsledky odpovídaly naší
+# otázce, předáváme pouze čtyři četnosti **bez řádku a sloupce součtů**, v tomto pořadí:
+#
+# | Skupina | Jev nastal | Jev nenastal |
+# | --- | --- | --- |
+# | Exponovaná | a | b |
+# | Neexponovaná | c | d |
+#
+# Pro kohortová data s počty osob použijeme `method = "cohort.count"`, událost ve sloupcích určuje
+# `outcome = "as.columns"`. Parametr `conf.level = 0.95` nastavuje spolehlivost; `units = 100`
+# převádí absolutní rizika na počty na 100 osob, ale nemění RR ani OR. `digits = 3` řídí
+# zaokrouhlení výpisu. Volba `method` musí vycházet z návrhu studie: například `"case.control"`
+# slouží pro případově-kontrolní data, z nichž nelze přímo odhadnout populační rizika.
+#
+# Výpis v příkladu 7 budeme číst následovně:
+#
+# | Označení ve výstupu | Význam |
+# | --- | --- |
+# | `Inc risk` | Absolutní riziko ve skupině, při `units = 100` na 100 osob. |
+# | `Inc risk ratio` | Relativní riziko RR: poměr rizik exponované a neexponované skupiny. |
+# | `Inc odds ratio` | Poměr šancí OR; není to poměr pravděpodobností. |
+# | `Attrib risk in the exposed` | Rozdíl rizik exponovaných a neexponovaných, zde na 100 osob. |
+# | `Attrib fraction` | Podíl případů spojený s nadbytečným rizikem; příčinný výklad vyžaduje další
+# předpoklady. |
+# | `Attrib risk in the population` | Rozdíl rizika v celé sledované populaci a v neexponované
+# skupině. |
+# | `E-value` | Doplňková citlivost asociace na neměřené zkreslující faktory; není testem
+# nezávislosti ani důkazem kauzality. Zde ji dále nerozebíráme. |
+# | `95% CI` | Interval spolehlivosti dané charakteristiky. |
+#
+# Názvy „attributable“ samy nedokazují příčinný účinek expozice. Pro naši úlohu se soustředíme na
+# rizika, RR a OR. Souhrn získáme z `$massoc.summary`, jednotlivé intervalové metody z
+# `$massoc.detail`. Stejné bodové odhady mohou mít různé intervaly: vždy porovnáváme i metodu jejich
+# výpočtu. Očekávané četnosti pro kontrolu Pearsonova testu dál získáváme pomocí
+# `chisq.test(tab)$expected`.
+#
+# Podrobnosti: [dokumentace
+# epi.2by2](https://search.r-project.org/CRAN/refmans/epiR/html/epi.2by2.html). Konkrétní výpis a
+# srovnání jsou na konci příkladu 7.
+
 # ## Intervaly pro podíly a jejich rozdíl
 #
 # Pro jednu binární proměnnou je bodovým odhadem pravděpodobnosti $\hat p=x/n$. `binom.test(x, n,
@@ -160,6 +203,15 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 # reprodukovatelnost nastavíme před voláním `set.seed()` a uvedeme počet replikací $B$.
 
 # ukázka v příkladu 7
+
+# ### Cramérovo V v původních podkladech
+#
+# Původní `lsr::cramersV()` vrací Cramérovo V a argumenty předává funkci `chisq.test()`. Naše
+# `cramers_v()` počítá stejnou charakteristiku přímo z nekorigované Pearsonovy statistiky. Pro
+# srovnání u tabulky 2 × 2 je proto nutné také v `lsr::cramersV()` zadat `correct = FALSE`; jinak
+# může Yatesova korekce vést k jinému číslu. Výpočet míry asociace je v notebooku zachován, změnil
+# se způsob volání. [Dokumentace původní
+# funkce](https://search.r-project.org/CRAN/refmans/lsr/html/cramersV.html).
 
 # ## Nové funkce R v tomto cvičení
 #
@@ -190,6 +242,9 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 # relativní riziko a poměr šancí s intervaly pro orientovanou tabulku 2×2. |
 # | `suppressWarnings()` | `expr` | Potlačíme očekávané varování; vhodnost metody a jejích
 # předpokladů musíme posoudit zvlášť. |
+# | `epiR::epi.2by2()` | `dat`, `method` (návrh studie), `outcome` (orientace tabulky), `conf.level`
+# (spolehlivost), `units` (měřítko absolutních rizik), `digits` (zaokrouhlení výpisu) | Vypočteme
+# souhrn rizik a asociací pro tabulku 2 × 2 a porovnáme výstup s přímým výpočtem. |
 
 # ## Doplňující úlohy
 #
@@ -811,3 +866,34 @@ test_koureni <- chisq.test(kont_tab, correct = FALSE)
 test_koureni$expected
 test_koureni
 cramers_v(kont_tab)
+
+# #### Srovnání výstupu s balíčkem epiR
+#
+# Pro stejnou kohortovou tabulku zobrazíme kompletní souhrn. V prvním řádku jsou kuřáci, v prvním
+# sloupci mrtvice „ano“; otočením pořadí by se změnil význam poměrových ukazatelů.
+
+# Příklad 7 — srovnání: zobrazíme výstup epi.2by2 pro stejná kohortová data.
+# Předáváme tabulku bez součtů; absolutní rizika vypíšeme na 100 osob.
+epi_koureni <- epiR::epi.2by2(
+  dat = as.table(kont_tab), method = "cohort.count", outcome = "as.columns",
+  conf.level = 0.95, units = 100, digits = 3
+)
+epi_koureni
+
+# Pro přímé porovnání vybereme z podrobných výsledků stejné logaritmické Waldovy intervaly jako v
+# `rr_or_2x2()`. Odhady RR a OR i jejich meze se potom shodují až na numerickou přesnost. Fisherův
+# interval z části f) používá jinou metodu a nemusí se s Waldovým intervalem shodovat.
+
+# Příklad 7 — srovnání metod: porovnáme RR a OR při stejné konstrukci intervalů.
+# Podrobný výstup epiR obsahuje odhad est a meze lower, upper pro jednotlivé metody.
+wald_epir <- bind_rows(
+  epi_koureni$massoc.detail$RR.strata.wald,
+  epi_koureni$massoc.detail$OR.strata.wald
+)
+bind_rows(
+  rr_or_2x2(kont_tab) %>% mutate(postup = "Přímý výpočet"),
+  data.frame(
+    mira = c("RR", "OR"), odhad = wald_epir$est,
+    dolni = wald_epir$lower, horni = wald_epir$upper, postup = "epiR — Wald"
+  )
+)

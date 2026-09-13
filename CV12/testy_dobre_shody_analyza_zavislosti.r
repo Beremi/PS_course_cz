@@ -169,55 +169,30 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 #
 # - **c)** Na hladině 0,05 testujte nezávislost a zkontrolujte očekávané četnosti.
 
-tab_vzdelani <- matrix(
-  c(
-    18,
-    12,
-    6,
-    3,
-    36,
-    36,
-    9,
-    9,
-    21,
-    45,
-    9,
-    9,
-    9,
-    36,
-    3,
-    6,
-    6,
-    21,
-    3,
-    3
-  ),
-  nrow = 5,
-  byrow = TRUE
-)
-dimnames(tab_vzdelani) <- list(
-  vzdelani = c(
-    "bez maturity",
-    "maturita",
-    "Bc.",
-    "Mgr.",
-    "Ph.D."
-  ),
-  stav = c(
-    "svobodný",
-    "ženatý",
-    "rozvedený",
-    "vdovec"
-  )
-)
+# Příprava k úloze 1: zapíšeme asociační tabulku rodinného stavu podle vzdělání.
+# Zachováme pět řádků vzdělání a čtyři sloupce stavu ze zadání.
+tab_vzdelani <- matrix(c(18, 12, 6, 3, 36, 36, 9, 9, 21, 45, 9, 9, 9, 36, 3, 6, 6, 21, 3, 3),
+  nrow = 5, byrow = TRUE, dimnames = list(
+    vzdelani = c("bez maturity", "maturita", "Bc.", "Mgr.", "Ph.D."),
+    stav = c("svobodný", "ženatý", "rozvedený", "vdovec")))
+
+# Úloha 1a: doplníme okrajové součty a řádkové podíly rodinného stavu.
+# Součty kontrolují četnosti a každý řádek podílů sečteme na jedna.
 addmargins(tab_vzdelani)
 prop.table(tab_vzdelani, 1)
+
+# Úloha 1b: vykreslíme skládaný sloupcový graf a určíme Cramérovo V.
+# Řádkové podíly porovnají složení stavů a V shrne sílu asociace.
+par(mfrow = c(1, 1))
 barplot(t(prop.table(tab_vzdelani, 1)), legend.text = TRUE, ylab = "Řádkový podíl")
-test_v <- suppressWarnings(chisq.test(tab_vzdelani, correct = FALSE))
-test_v$expected
-test_v
 cramers_v(tab_vzdelani)
-round(test_v$stdres, 2)
+
+# Úloha 1c: na hladině 0,05 testujeme nezávislost a kontrolujeme očekávané četnosti.
+# Při řídkých buňkách doplníme Pearsonův test reprodukovatelnou simulací p-hodnoty.
+test_vzdelani <- suppressWarnings(chisq.test(tab_vzdelani, correct = FALSE))
+test_vzdelani$expected
+test_vzdelani
+round(test_vzdelani$stdres, 2)
 set.seed(123)
 chisq.test(tab_vzdelani, simulate.p.value = TRUE, B = 10000)
 
@@ -235,18 +210,44 @@ chisq.test(tab_vzdelani, simulate.p.value = TRUE, B = 10000)
 #
 # - **e)** Určete rozdíl těchto podílů včetně 95% intervalu.
 
+# Příprava k úloze 2: načteme data o pohybové aktivitě pro klasickou výuku.
+# Zdrojový list již obsahuje sledovaný typ výuky; dále zachováme všechny jeho řádky.
 pa <- readxl::read_excel("data/data_pa.xlsx", sheet = "pohybova_aktivita")
+
+# Úloha 2a: sestavíme tabulku pohybové aktivity při klasické výuce podle oboru.
+# Řádky tvoří studijní obory a sloupce normalizované kategorie aktivity.
 tab_pa <- table(pa$stud_obor, pa$pa_norm)
 addmargins(tab_pa)
+
+# Úloha 2b: zobrazíme řádkové podíly a určíme Cramérovo V.
+# Skládaný graf porovná složení aktivit mezi obory a V vyjádří sílu asociace.
 prop.table(tab_pa, 1)
+par(mfrow = c(1, 1))
 barplot(t(prop.table(tab_pa, 1)), legend.text = TRUE, ylab = "Řádkový podíl")
+cramers_v(tab_pa)
+
+# Úloha 2c: otestujeme asociaci oboru a aktivity a ověříme očekávané četnosti.
+# Pearsonův chí-kvadrát test použijeme po kontrole jeho očekávaných buněk.
 test_pa <- suppressWarnings(chisq.test(tab_pa, correct = FALSE))
 test_pa$expected
 test_pa
-cramers_v(tab_pa)
-vysoka <- table(pa$stud_obor, pa$pa_norm == "vysoká")[c("sportovní vědy", "humanitní vědy"), ]
-lapply(seq_len(nrow(vysoka)), function(i) binom.test(vysoka[i, "TRUE"], sum(vysoka[i, ]))$conf.int)
-prop.test(vysoka[, "TRUE"], rowSums(vysoka), correct = FALSE)
+
+# Úloha 2d: pro každý obor určíme přesný 95% interval podílu vysoké aktivity.
+# V každém řádku použijeme počet vysokých aktivit a celkový počet studentů oboru.
+vysoka <- table(pa$stud_obor, pa$pa_norm == "vysoká")
+bind_rows(lapply(seq_len(nrow(vysoka)), function(i) {
+  test <- binom.test(vysoka[i, "TRUE"], sum(vysoka[i, ]), conf.level = 0.95)
+  data.frame(obor = rownames(vysoka)[i], podil = vysoka[i, "TRUE"] / sum(vysoka[i, ]),
+    dolni = test$conf.int[1], horni = test$conf.int[2])
+}))
+
+# Úloha 2e: určíme rozdíl podílů vysoké aktivity mezi obory včetně 95% intervalu.
+# Pořadí rozdílu odpovídá pořadí řádků ve výstupu dvouvýběrového testu podílů.
+vybrane_obory <- vysoka[c("sportovní vědy", "humanitní vědy"), ]
+test_rozdilu_pa <- prop.test(vybrane_obory[, "TRUE"], rowSums(vybrane_obory),
+  correct = FALSE, conf.level = 0.95)
+test_rozdilu_pa$estimate
+test_rozdilu_pa$conf.int
 
 # ### Úloha 3 — Studijní obor a BMI
 #
@@ -262,17 +263,40 @@ prop.test(vysoka[, "TRUE"], rowSums(vysoka), correct = FALSE)
 #
 # - **e)** Odhadněte šance a poměr šancí včetně intervalu.
 
-pa <- pa %>% mutate(bmi = hmotnost / (vyska / 100)^2, zvysene_bmi = bmi >= 25)
-tab_bmi <- table(pa$stud_obor, pa$zvysene_bmi)
+# Příprava k úloze 3: vypočteme BMI, vytvoříme hranici 25 a tabulku podle oboru.
+# Kategorie TRUE označuje BMI nejméně 25; používáme data načtená v předchozí úloze.
+pa_bmi <- pa %>% mutate(bmi = hmotnost / (vyska / 100)^2, zvysene_bmi = bmi >= 25)
+tab_bmi <- table(pa_bmi$stud_obor, pa_bmi$zvysene_bmi)
+
+# Úloha 3a: sestavíme asociační tabulku BMI a její řádkové podíly.
+# Okrajové součty zkontrolují počty a podíly vyjádří riziko zvýšeného BMI v oborech.
 addmargins(tab_bmi)
 prop.table(tab_bmi, 1)
-barplot(t(prop.table(tab_bmi, 1)), legend.text = TRUE, ylab = "Řádkový podíl")
-test_bmi <- chisq.test(tab_bmi, correct = FALSE)
-test_bmi
+
+# Úloha 3b: zobrazíme asociaci oboru a BMI a určíme Cramérovo V.
+# Mozaikový graf ukáže složení a V shrne velikost asociace.
+par(mfrow = c(1, 1))
+mosaicplot(tab_bmi, color = TRUE)
 cramers_v(tab_bmi)
-tab_rr <- tab_bmi[c("sportovní vědy", "humanitní vědy"), c("TRUE", "FALSE")]
-rr_or_2x2(tab_rr)
-fisher.test(tab_rr)$conf.int
+
+# Úloha 3c: otestujeme nezávislost studijního oboru a kategorie BMI.
+# Pearsonův test porovná pozorované četnosti s očekávanými při nezávislosti.
+test_bmi <- chisq.test(tab_bmi, correct = FALSE)
+test_bmi$expected
+test_bmi
+
+# Úloha 3d: odhadneme rizika zvýšeného BMI a relativní riziko s 95% intervalem.
+# Uspořádáme první sloupec jako událost TRUE a porovnáme sportovní s humanitními vědami.
+tab_rr_bmi <- tab_bmi[c("sportovní vědy", "humanitní vědy"), c("TRUE", "FALSE")]
+prop.table(tab_rr_bmi, 1)[, "TRUE"]
+rr_or_2x2(tab_rr_bmi)[1, ]
+
+# Úloha 3e: odhadneme absolutní šance a poměr šancí včetně 95% intervalu.
+# Šanci počítáme z rizika; přesný interval poměru šancí doplní Fisherův test.
+rizika_bmi <- prop.table(tab_rr_bmi, 1)[, "TRUE"]
+data.frame(riziko = rizika_bmi, sance = rizika_bmi / (1 - rizika_bmi))
+rr_or_2x2(tab_rr_bmi)[2, ]
+fisher.test(tab_rr_bmi)$conf.int
 
 # ### Úloha 4 — Baseballové karty
 #
@@ -338,18 +362,39 @@ data.frame(lambda, X2 = x2, df, p_hodnota = pchisq(x2, df, lower.tail = FALSE))
 # - **f)** Na hladině 0,05 testujte nezávislost typu připojení a kategorie rychlosti. Výsledek
 # vyjadřuje asociaci, ne příčinný účinek technologie.
 
-tab_pripojeni <- matrix(c(65, 65, 45, 77),
-  nrow = 2, byrow = TRUE,
-  dimnames = list(pripojeni = c("ADSL", "SATELIT"), rychlost = c("pod 18", "nejméně 18"))
-)
+# Příprava k úloze 7: zapíšeme tabulku nízké rychlosti pro ADSL a satelit.
+# Sloupec „pod 18“ považujeme za sledovanou událost ve všech výpočtech.
+tab_pripojeni <- matrix(c(65, 65, 45, 77), nrow = 2, byrow = TRUE,
+  dimnames = list(pripojeni = c("ADSL", "SATELIT"),
+    rychlost = c("pod 18", "nejméně 18")))
+
+# Úloha 7a: doplníme součty a řádkové podíly kategorií rychlosti.
+# Součty ověří rozsahy skupin a podíly udají riziko nízké rychlosti podle připojení.
 addmargins(tab_pripojeni)
 prop.table(tab_pripojeni, 1)
-sum(tab_pripojeni[, 1]) / sum(tab_pripojeni)
-binom.test(65, 130, p = .60, alternative = "two.sided", conf.level = .95)
+
+# Úloha 7b: odhadneme celkový podíl měření s rychlostí pod 18.
+# Sečteme nízké rychlosti přes oba typy připojení a dělíme celkovým počtem měření.
+sum(tab_pripojeni[, "pod 18"]) / sum(tab_pripojeni)
+
+# Úloha 7c: pro ADSL otestujeme H0: p = 0,60 a uvedeme přesný 95% interval.
+# Oboustranný binomický test používá 65 nízkých rychlostí ze 130 měření ADSL.
+binom.test(65, 130, p = 0.60, alternative = "two.sided", conf.level = 0.95)
+
+# Úloha 7d: zobrazíme tabulku mozaikovým grafem a určíme Cramérovo V.
+# Graf ukáže složení kategorií a V vyjádří sílu asociace.
+par(mfrow = c(1, 1))
 mosaicplot(tab_pripojeni, color = TRUE)
 cramers_v(tab_pripojeni)
+
+# Úloha 7e: odhadneme rizika nízké rychlosti, relativní riziko a poměr šancí s intervaly.
+# První sloupec je událost; Fisherův test doplní přesný interval poměru šancí.
+prop.table(tab_pripojeni, 1)[, "pod 18"]
 rr_or_2x2(tab_pripojeni)
 fisher.test(tab_pripojeni)$conf.int
+
+# Úloha 7f: na hladině 0,05 testujeme nezávislost typu připojení a kategorie rychlosti.
+# Pearsonův test doplníme očekávanými četnostmi; závěr popisuje asociaci, ne příčinu.
 test_pripojeni <- chisq.test(tab_pripojeni, correct = FALSE)
 test_pripojeni$expected
 test_pripojeni
@@ -655,121 +700,65 @@ pom
 # #### a)
 # Zapište zjištěné výsledky do asociační tabulky.
 
-kont_tab <- matrix(c(171, 3264, 117, 4320), nrow = 2, byrow = TRUE)
-rownames(kont_tab) <- c("kuřák", "nekuřák")
-colnames(kont_tab) <- c("ano", "ne")
-kont_tab
-
-# doplnění tabulky absolutních četností
-kont_tab_full <- matrix(rep(0, 9), nrow = 3, ncol = 3)
-rownames(kont_tab_full) <- c("kuřák", "nekuřák", "sum")
-colnames(kont_tab_full) <- c("ano", "ne", "sum")
-
-kont_tab_full[1:2, 1:2] <- kont_tab
-kont_tab_full[1:2, 3] <- rowSums(kont_tab)
-kont_tab_full[3, 1:2] <- colSums(kont_tab)
-kont_tab_full[3, 3] <- sum(kont_tab)
-kont_tab_full
-
-# doplnění tabulky relativních četností
-kont_tab_rel <- matrix(rep(0, 9), nrow = 3, ncol = 3)
-rownames(kont_tab_rel) <- c("kuřák", "nekuřák", "sum")
-colnames(kont_tab_rel) <- c("ano", "ne", "sum")
-
-kont_tab_rel[1:2, 1:2] <- prop.table(kont_tab)
-kont_tab_rel[1:2, 3] <- rowSums(kont_tab_rel[1:2, 1:2])
-kont_tab_rel[3, 1:2] <- colSums(kont_tab_rel[1:2, 1:2])
-kont_tab_rel[3, 3] <- sum(kont_tab_rel[1:2, 1:2])
-kont_tab_rel
+# Příklad 7a: zapíšeme výsledky studie do asociační tabulky a doplníme součty i relativní četnosti.
+# Řádky rozlišují kuřáky a nekuřáky, sloupce výskyt mrtvice.
+kont_tab <- matrix(c(171, 3264, 117, 4320), nrow = 2, byrow = TRUE,
+  dimnames = list(koureni = c("kuřák", "nekuřák"), mrtvice = c("ano", "ne")))
+addmargins(kont_tab)
+addmargins(prop.table(kont_tab))
 
 # #### b)
 # Na základě vizuálního posouzení odhadněte souvislost kouření na výskyt kardiovaskulárních
 # onemocnění.
 
-# Vizualizace mozaikovým grafem v základním R
-mosaicplot(kont_tab,
-  color = gray.colors(2)
-)
-
-# Výpočet Cramerova V ####
+# Příklad 7b: vizuálně posoudíme souvislost kouření s výskytem mrtvice a určíme Cramérovo V.
+# Mozaikový graf ukáže odchylky od nezávislosti a V doplní velikost asociace.
+par(mfrow = c(1, 1))
+mosaicplot(kont_tab, color = gray.colors(2))
 cramers_v(kont_tab)
-
-# Dle mozaikového grafu a Cramerova V (0,061) lze souvislost mezi kuřáctvím
-# a výskytem apoplexie hodnotit jako velmi slabou.
 
 # #### c)
 # Určete absolutní riziko vzniku kardiovaskulárních onemocnění u kuřáků a nekuřáků.
 
-# riziko = pravděpodobnost
-kont_tab_full
-
-# Kuřáci
-# Kontrola předpokladů
-p <- 171 / 3435
-p
-
-9 / (p * (1 - p))
-# OK (3 435 > 190,3)
-
-# Přesný Clopperův–Pearsonův interval pro riziko u kuřáků
-binom.test(x = 171, n = 3435, conf.level = .95)
-
-# Nekuřáci
-# Kontrola předpokladů
-p <- 117 / 4437
-p
-
-9 / p / (1 - p)
-# OK (4 437 > 350,6)
-
-# Přesný Clopperův–Pearsonův interval pro riziko u nekuřáků
-binom.test(x = 117, n = 4437, conf.level = .95)
+# Příklad 7c: určíme absolutní riziko mrtvice u kuřáků a nekuřáků včetně 95% intervalů.
+# Riziko je řádkový podíl události „ano“; použijeme přesný binomický interval.
+bind_rows(lapply(seq_len(nrow(kont_tab)), function(i) {
+  test <- binom.test(kont_tab[i, "ano"], sum(kont_tab[i, ]), conf.level = 0.95)
+  data.frame(skupina = rownames(kont_tab)[i],
+    riziko = kont_tab[i, "ano"] / sum(kont_tab[i, ]),
+    dolni = test$conf.int[1], horni = test$conf.int[2])
+}))
 
 # #### d)
 # Určete relativní riziko (včetně 95% intervalového odhadu) vzniku kardiovaskulárních onemocnění u
 # kuřáků a nekuřáků. Vysvětlete praktický význam zjištěných výsledků.
 
-
-
-kont_tab
-
-rr_or_2x2(kont_tab)
-fisher.test(kont_tab)$conf.int
+# Příklad 7d: určíme relativní riziko mrtvice kuřáků vůči nekuřákům a jeho 95% interval.
+# Hodnota nad jedna znamená vyšší pozorované riziko u kuřáků; jde o asociaci v kohortě.
+rr_or_2x2(kont_tab)[1, ]
 
 # #### e)
 # Určete absolutní šance vzniku kardiovaskulárních onemocnění u kuřáků a nekuřáků.
 
-riziko_kuraci <- 171 / 3435
-riziko_nekuraci <- 117 / 4437
-sance_kuraci <- riziko_kuraci / (1 - riziko_kuraci)
-sance_nekuraci <- riziko_nekuraci / (1 - riziko_nekuraci)
-data.frame(
-  skupina = c("kuřáci", "nekuřáci"), riziko = c(riziko_kuraci, riziko_nekuraci),
-  sance = c(sance_kuraci, sance_nekuraci), sance_na_1000 = 1000 * c(sance_kuraci, sance_nekuraci)
-)
+# Příklad 7e: určíme absolutní šance mrtvice u kuřáků a nekuřáků.
+# Šanci vypočteme jako riziko dělené pravděpodobností, že mrtvice nenastala.
+rizika <- prop.table(kont_tab, 1)[, "ano"]
+data.frame(skupina = names(rizika), riziko = rizika, sance = rizika / (1 - rizika))
 
 #  #### f)
 #  Určete relativní šance vzniku kardiovaskulárních onemocnění u kuřáků.
 
-# Poměr šancí kuřáci / nekuřáci a jeho interval
+# Příklad 7f: určíme poměr šancí mrtvice kuřáků vůči nekuřákům a jeho 95% interval.
+# Bodový odhad získáme z tabulky a přesný interval z Fisherova testu.
 rr_or_2x2(kont_tab)[2, ]
 fisher.test(kont_tab)$conf.int
 
 # #### g)
 # Rozhodněte na hladině významnosti 0,05 o závislosti výskytu kardiovaskulárních chorob na kouření.
 
-# Pearsonův chí-kvadrát test nezávislosti
-# H0: kouření a výskyt apoplexie jsou nezávislé.
-# HA: proměnné jsou asociované.
-pom <- chisq.test(kont_tab, correct = FALSE)
-pom$expected
-pom
-
-pom
-
+# Příklad 7g: na hladině 0,05 rozhodneme o nezávislosti výskytu mrtvice a kouření.
+# Pearsonův test doplníme očekávanými četnostmi a Cramérovým V pro sílu asociace.
+test_koureni <- chisq.test(kont_tab, correct = FALSE)
+test_koureni$expected
+test_koureni
 cramers_v(kont_tab)
-
-# Na hladině významnosti 0,05 lze zamítnout HO (p-hodnota << 0,001,
-# Chí-kvadrát test dobré shody,
-# df = 1). Pozorovanou závislost lze hodnotit jako velmi slabou
-# (Cramerovo V = 0,061).

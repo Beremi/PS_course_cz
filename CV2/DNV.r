@@ -74,16 +74,26 @@ graf_distribucni_funkce <- function(hodnoty, pravdepodobnosti) {
 # **Postup.** Hmotnosti získáme rozdílem sousedních hladin distribuční funkce. Deset hodinek je mimo
 # obor možných hodnot.
 
+# a) Zadání: určete pravděpodobnost opravy právě deseti hodinek.
+# Řešení: Rozdíly hladin distribuční funkce dávají hmotnosti; hodnota 10 leží mimo nosič.
 hodnoty <- 5:9
 pravdepodobnosti <- diff(c(0, 0.1, 0.3, 0.7, 0.9, 1))
 data.frame(hodnoty, pravdepodobnosti)
 sum(pravdepodobnosti[hodnoty == 10])
+
+# b) Zadání: určete pravděpodobnost opravy alespoň sedmi hodinek.
+# Řešení: Sečteme pravděpodobnosti hodnot 7, 8 a 9.
 sum(pravdepodobnosti[hodnoty >= 7])
+
+# c) Zadání: určete střední hodnotu, směrodatnou odchylku a modus počtu oprav.
+# Řešení: Použijeme vážené momenty a pro modus vybereme hodnotu s největší hmotností.
 stredni_hodnota <- sum(hodnoty * pravdepodobnosti)
 rozptyl <- sum(hodnoty^2 * pravdepodobnosti) - stredni_hodnota^2
 c(stredni_hodnota = stredni_hodnota, smerodatna_odchylka = sqrt(rozptyl))
 hodnoty[pravdepodobnosti == max(pravdepodobnosti)]
 
+# d) Zadání: pro S = X^2 určete pravděpodobnostní funkci, charakteristiky a modus.
+# Řešení: Transformujeme každou možnou hodnotu X; protože jsou kladné, transformace neslučuje body.
 seminka <- hodnoty^2
 data.frame(seminka, pravdepodobnosti)
 stredni_hodnota_seminek <- sum(seminka * pravdepodobnosti)
@@ -109,6 +119,8 @@ seminka[pravdepodobnosti == max(pravdepodobnosti)]
 # **Postup.** X má alternativní rozdělení, Y binomické. Hodnotu 0,49 zde bereme jako zadaný parametr
 # početního modelu.
 
+# a) Zadání: popište indikátor výskytu žloutenky a jeho charakteristiky.
+# Řešení: Indikátor má alternativní rozdělení s parametrem 0,49.
 pravdepodobnost <- 0.49
 x <- 0:1
 p_x <- c(1 - pravdepodobnost, pravdepodobnost)
@@ -117,6 +129,9 @@ c(
   stredni_hodnota = pravdepodobnost,
   smerodatna_odchylka = sqrt(pravdepodobnost * (1 - pravdepodobnost))
 )
+
+# b) Zadání: pro šest novorozenců určete rozdělení počtu výskytů a jeho charakteristiky.
+# Řešení: Součet šesti nezávislých indikátorů má binomické rozdělení.
 y <- 0:6
 p_y <- choose(6, y) * pravdepodobnost^y * (1 - pravdepodobnost)^(6 - y)
 data.frame(y, p_y)
@@ -125,8 +140,11 @@ c(
   smerodatna_odchylka = sqrt(sum(y^2 * p_y) - sum(y * p_y)^2)
 )
 y[p_y == max(p_y)]
-sum(p_y[y >= 4])
 graf_pravdepodobnosti(y, p_y)
+
+# c) Zadání: určete pravděpodobnost alespoň čtyř výskytů.
+# Řešení: Sečteme binomické hmotnosti pro Y nejméně 4.
+sum(p_y[y >= 4])
 
 # ## Původní ze sbírky
 
@@ -145,43 +163,44 @@ graf_pravdepodobnosti(y, p_y)
 #
 # **1. a)**  Hodnota pravděpodobnostní funkce pro 5 automobilů byla špatně čitelná. Určete ji:
 
+# a) Zadání: dopočítejte chybějící hmotnost a zakreslete pravděpodobnostní funkci.
+# Řešení: Hmotnost doplníme do jedné a pak vykreslíme všechny hodnoty.
 x <- c(0, 1, 2, 3, 4, 5, 6)
 p <- c(0.01, 0.40, 0.25, 0.15, 0.10, 0, 0.03)
 1 - sum(p) # počítačová aritmetika zde může zlobit
 round(1 - sum(p), digits = 2) # zaokrouhlíme na setiny
 p[6] <- round(1 - sum(p), digits = 2) # zápis pro x=5 je 6-tá pozice
 p
-
 graf_pravdepodobnosti(x, p)
 
 # **1. b)**
 # Určete a zakreslete distribuční funkci náhodné veličiny X, která je definována jako počet
 # zapůjčených automobilů.
 
+# b) Zadání: určete a zakreslete distribuční funkci počtu automobilů.
+# Řešení: Kumulujeme pravděpodobnosti v rostoucím pořadí hodnot.
 p
 distribucni_hodnoty <- cumsum(p)
 distribucni_hodnoty
-
 graf_distribucni_funkce(x, p)
 
 # **1. c)**
 # Určete střední hodnotu, rozptyl, směrodatnou odchylku a modus počtu zapůjčených automobilů během
 # jednoho dne.
 
+# c) Zadání: určete charakteristiky a modus počtu automobilů.
+# Řešení: Charakteristiky získáme z prvních dvou momentů a modus z maxima hmotnosti.
 # Střední hodnota
 x * p
 stredni_hodnota_x <- sum(x * p)
 stredni_hodnota_x
-
 # Rozptyl
 druhy_moment <- sum(x * x * p) # druhý obecný moment
 rozptyl_x <- druhy_moment - stredni_hodnota_x^2
 rozptyl_x
-
 # Směrodatná odchylka
 odchylka_x <- sqrt(rozptyl_x)
 odchylka_x
-
 # modus
 x[which.max(p)]
 
@@ -189,11 +208,11 @@ x[which.max(p)]
 # Určete pravděpodobnostní funkci a distribuční funkci náhodné veličiny $Z$, která je definována
 # jako zisk majitele servisu.
 
+# d) Zadání: určete pravděpodobnostní a distribuční funkci zisku Z.
+# Řešení: Lineární transformaci aplikujeme na hodnoty X; jejich pravděpodobnosti se nemění.
 z <- 500 * x - 800
 z
-
 graf_pravdepodobnosti(z, p)
-
 # Distribuční funkce
 graf_distribucni_funkce(z, p)
 
@@ -201,6 +220,8 @@ graf_distribucni_funkce(z, p)
 # Určete střední hodnotu, směrodatnou odchylku a modus zisku majitele servisu ze zapůjčených
 # automobilů během jednoho dne.
 
+# e) Zadání: určete charakteristiky a modus zisku.
+# Řešení: Použijeme transformační vztahy pro střední hodnotu a rozptyl.
 # použijeme vzorec pro střední hodnotu a rozptyl
 # E(aX + b) = aE(X) + b
 # D(aX + b) = a^2D(X)
@@ -220,6 +241,8 @@ z[which.max(p)]
 # **1. f)**
 # Určete pravděpodobnost, že v daný den nebude majitel autoservisu prodělávat (kladný zisk).
 
+# f) Zadání: určete pravděpodobnost kladného zisku.
+# Řešení: Sečteme hmotnosti těch hodnot, pro které je Z kladné.
 # příjem převýší výdaje, když je zisk kladný
 p
 z > 0
@@ -238,19 +261,17 @@ sum(p[z > 0])
 # **2. a)**
 # Určete pravděpodobnostní funkci náhodné veličiny $X$, její střední hodnotu a směrodatnou odchylku.
 
+# a) Zadání: určete pravděpodobnostní funkci X a jeho charakteristiky.
+# Řešení: Hmotnosti jsou skoky distribuční funkce; momenty spočteme z těchto hmotností.
 distribucni_hodnoty <- c(0, 0.3, 0.7, 1)
 distribucni_hodnoty
 x <- c(-1, 0, 1)
 x
-
 p <- diff(distribucni_hodnoty)
 x
 p
-
 graf_pravdepodobnosti(x, p)
-
 graf_distribucni_funkce(x, p)
-
 # střední hodnota
 stredni_hodnota_x <- sum(x * p)
 stredni_hodnota_x
@@ -265,13 +286,13 @@ odchylka_x
 # **2. b)**
 # Náhodná veličina $Y = 1 − 3X$, určete $P(y), F(y), E(Y), D(Y)$.
 
+# b) Zadání: pro Y = 1 - 3X určete rozdělení a charakteristiky.
+# Řešení: Transformované hodnoty seřadíme s odpovídajícími hmotnostmi a využijeme lineární vztahy momentů.
 y <- 1 - 3 * x
 graf_pravdepodobnosti(y, p)
-
 # Před výpočtem distribuční funkce seřadíme hodnoty i jejich pravděpodobnosti.
 y
 p
-
 y
 sort(y)
 poradi <- order(y) # funkce order vrátí indexy setřízeného pořadí
@@ -279,9 +300,7 @@ poradi
 y <- y[poradi]
 p_y <- p[poradi]
 p_y
-
 graf_distribucni_funkce(y, p_y)
-
 # zde stále můžeme použít vzorec pro střední hodnotu a rozptyl
 # E(aX + b) = aE(X) + b
 # D(aX + b) = a^2D(X)
@@ -298,12 +317,12 @@ odchylka_y
 # **2. c)**
 # Náhodná veličina $W = 3X^2$, určete $P(w), F(w), E(W), D(W)$.
 
+# c) Zadání: pro W = 3X^2 určete rozdělení a charakteristiky.
+# Řešení: Stejné transformované hodnoty sloučíme součtem jejich pravděpodobností.
 w <- 3 * x * x
 w
-
 # Transformace X^2 sloučí hodnoty -1 a 1. Nejprve jejich pravděpodobnosti sečteme.
 data.frame(w, p)
-
 # distribuční funkce opět vypadá rozbitě, máme duplicitní hodnoty ve w
 
 w
@@ -311,17 +330,14 @@ ruzna_w <- unique(w)
 ruzna_w
 serazena_w <- sort(ruzna_w)
 serazena_w
-
 # ale jak se změní pravděpodobnosti?
 p_w <- serazena_w * 0 # inicializace pole o stejné velikosti
 for (i in seq_along(serazena_w)) {
   p_w[i] <- sum(p[w == serazena_w[i]])
 }
 p_w
-
 graf_pravdepodobnosti(serazena_w, p_w)
 graf_distribucni_funkce(serazena_w, p_w)
-
 # charakteristiky
 
 stredni_hodnota_w <- sum(serazena_w * p_w)
@@ -341,11 +357,12 @@ odchylka_w
 # **3. a)**
 # pravděpodobnostní funkci náhodné veličiny $X$,
 
+# a) Zadání: určete pravděpodobnostní funkci počtu porouchaných strojů.
+# Řešení: Z nezávislosti sestavíme pravděpodobnosti nuly, jedné a dvou poruch a ověříme jejich součet.
 x <- c(0, 1, 2)
 x
 p1 <- 0.2
 p2 <- 0.3
-
 p <- x * 0
 # spočteme jednotlivé pravděpodobnosti počtu porouchaných strojů
 p[1] <- (1 - p1) * (1 - p2) # 0 porouchaných tedy oba v provozu
@@ -354,19 +371,21 @@ p
 1 - sum(p)
 p[2] <- (1 - p1) * p2 + p1 * (1 - p2) # právě jeden - buď první nebo druhý
 p
-
 sum(p)
-
 graf_pravdepodobnosti(x, p)
 
 # **3. b)**
 # distribuční funkci náhodné veličiny $X$,
 
+# b) Zadání: určete distribuční funkci počtu porouchaných strojů.
+# Řešení: Kumulované hmotnosti vykreslíme jako pravostrannou schodovou funkci.
 graf_distribucni_funkce(x, p)
 
 # **3. c)**
 # střední hodnotu a rozptyl náhodné veličiny $X$.
 
+# c) Zadání: určete střední hodnotu a rozptyl počtu poruch.
+# Řešení: Použijeme první a druhý moment diskrétního rozdělení.
 # charakteristiky
 stredni_hodnota_x <- sum(x * p)
 stredni_hodnota_x

@@ -69,11 +69,27 @@
 # Pro nezávislé jevy dosadíme $P(A\cap B)=P(A)P(B)$. Podmíněné pravděpodobnosti vyžadují kladný
 # jmenovatel.
 
+# Příprava grafického prostředí.
+# Bílé pozadí zajistí čitelnost grafů v tmavém motivu.
 # Bílé pozadí grafů zajišťuje čitelnost i v tmavém motivu editoru.
 pdf.options(bg = "white")
 par(bg = "white")
 
+# a) Vychází klasická definice ze stability relativních četností?
+# Ne. Klasická definice počítá stejně pravděpodobné výsledky; četnosti popisuje jiný přístup.
+
+# b) Určují axiomy pravděpodobnosti jednotlivých výsledků?
+# Ne. Omezují přípustné přiřazení, ale konkrétní pravděpodobnostní model musíme zadat.
+
+# c) Mohou být jevy s pravděpodobnostmi 0,7 a 0,5 disjunktní?
+# Ne. Ze vzorce pro sjednocení má průnik pravděpodobnost nejméně 0,2.
 0.7 + 0.5 - 1
+
+# d) Porovnejte deset panen a deset sudých výsledků; uveďte pravidla pro jevy.
+# Při nezávislých hodech násobíme pravděpodobnosti. Obě jsou (1/2)^10.
+# P(A|B) = P(A průnik B)/P(B), pokud P(B)>0.
+# P(A průnik B) = P(A|B)*P(B); P(A sjednocení B) = P(A)+P(B)-P(A průnik B).
+# Pro disjunktní jevy je průnik prázdný, pro nezávislé má pravděpodobnost P(A)*P(B).
 (1 / 2)^10
 (3 / 6)^10
 
@@ -85,9 +101,14 @@ par(bg = "white")
 # **Postup řešení.** Paralelní blok selže při poruše všech součástek, sériový při poruše alespoň
 # jedné. Funkce umožní dosadit libovolné p od 0 do 1.
 
+# a) Vyjádřete pravděpodobnost poruchy paralelního bloku.
+# Při nezávislosti musí selhat všech deset součástek; ukážeme dosazení p = 0,1.
 porucha_paralelni <- function(p) p^10
-porucha_seriovy <- function(p) 1 - (1 - p)^10
 porucha_paralelni(0.1)
+
+# b) Vyjádřete pravděpodobnost poruchy sériového bloku.
+# Od jedničky odečteme pravděpodobnost, že fungují všechny součástky.
+porucha_seriovy <- function(p) 1 - (1 - p)^10
 porucha_seriovy(0.1)
 
 # ### Vojenská kolona
@@ -140,7 +161,12 @@ factorial(3) * factorial(2) * factorial(3) * factorial(4) / factorial(9)
 # **Postup řešení.** Po prvním esu zbývají tři esa mezi 31 kartami. Bez podmínky má druhá pozice
 # stejné rozdělení jako první.
 
+# a) Určete pravděpodobnost druhého esa po prvním esu.
+# Zbývají tři esa mezi 31 kartami.
 3 / 31
+
+# b) Určete pravděpodobnost druhého esa bez informace o první kartě.
+# Každá pozice má stejné okrajové rozdělení; esa tvoří 4 z 32 karet.
 4 / 32
 
 # ### Kamery sondy
@@ -161,8 +187,13 @@ factorial(3) * factorial(2) * factorial(3) * factorial(4) / factorial(9)
 #
 # **Postup řešení.** Použijeme úplnou pravděpodobnost a Bayesovu větu.
 
+# a) Určete pravděpodobnost poruchy telefonu.
+# Sečteme větve s výrobní vadou a bez ní pomocí úplné pravděpodobnosti.
 pravdepodobnost_poruchy <- 0.02 * 0.70 + 0.98 * 0.01
 pravdepodobnost_poruchy
+
+# b) Určete pravděpodobnost výrobní vady při poruše.
+# Bayesovou větou vydělíme pravděpodobnost vady a poruchy celkovou pravděpodobností poruchy.
 0.02 * 0.70 / pravdepodobnost_poruchy
 
 # ### Přenos signálu
@@ -173,8 +204,13 @@ pravdepodobnost_poruchy
 #
 # **Postup řešení.** Rozlišíme vyslaný a přijatý signál.
 
+# a) Určete pravděpodobnost detekce signálu A.
+# Sečteme příspěvky správné detekce A a záměny B za A.
 pravdepodobnost_detekce_a <- 0.84 * (1 - 1 / 6) + 0.16 / 8
 pravdepodobnost_detekce_a
+
+# b) Určete pravděpodobnost vyslání A při detekci A.
+# Bayesovou větou podmíníme správnou detekci všemi detekcemi A.
 0.84 * (1 - 1 / 6) / pravdepodobnost_detekce_a
 
 # ### Spamový filtr
@@ -185,7 +221,12 @@ pravdepodobnost_detekce_a
 #
 # **Postup řešení.** Pro oba výsledky podmiňujeme jinou množinou zpráv.
 
+# a) Určete podíl spamu mezi neoznačenými zprávami ve schránce.
+# Podmíníme neoznačením a zohledníme spam i korektní poštu.
 0.8 * 0.1 / (0.8 * 0.1 + 0.2 * 0.85)
+
+# b) Určete pravděpodobnost korektní zprávy mezi označenými.
+# Nyní podmiňujeme označením; jmenovatel proto tvoří jiná skupina zpráv.
 0.2 * 0.15 / (0.8 * 0.9 + 0.2 * 0.15)
 
 # ### Vlastnosti diagnostického testu
@@ -202,12 +243,25 @@ pravdepodobnost_detekce_a
 # **Postup řešení.** Senzitivitu a specificitu podmiňujeme zdravotním stavem, prediktivní hodnoty
 # výsledkem testu. Přesnost je podíl správně klasifikovaných osob.
 
-c(
-  senzitivita = 20 / 30, specificita = 1820 / 2000,
-  pozitivni_prediktivni_hodnota = 20 / 200,
-  negativni_prediktivni_hodnota = 1820 / 1830,
-  presnost = (20 + 1820) / 2030
-)
+# a) Určete senzitivitu.
+# Mezi nemocnými spočteme podíl pozitivně testovaných.
+20 / 30
+
+# b) Určete specificitu.
+# Mezi zdravými spočteme podíl negativně testovaných.
+1820 / 2000
+
+# c) Určete pozitivní prediktivní hodnotu.
+# Mezi pozitivními spočteme podíl nemocných.
+20 / 200
+
+# d) Určete negativní prediktivní hodnotu.
+# Mezi negativními spočteme podíl zdravých.
+1820 / 1830
+
+# e) Určete celkovou přesnost.
+# Počet správných pozitivních i negativních klasifikací dělíme celkovým počtem osob.
+(20 + 1820) / 2030
 
 # ### Odhad prevalence
 #
@@ -277,8 +331,13 @@ pravdepodobnost_sude <- 2 / 30
 # 100 Kč.“ Vyplatí se studentům sázku přijmout? S jakou pravděpodobností studenti vyhrají?
 # Pro tento zjednodušený model předpokládáme nezávislá a stejně pravděpodobná znamení.
 
+# a) Určete pravděpodobnost výhry studentů.
+# Ze všech stejně pravděpodobných přiřazení znamení vybereme ta bez opakování.
 pravdepodobnost_vyhry <- factorial(12) / 12^12
 pravdepodobnost_vyhry
+
+# b) Posuďte, zda se sázka studentům vyplatí.
+# Očekávaný čistý zisk je záporný; z hlediska jeho maximalizace sázku nepřijmeme.
 100 * pravdepodobnost_vyhry - 100 * (1 - pravdepodobnost_vyhry)
 # Očekávaný čistý zisk jednoho studenta je záporný.
 
@@ -346,16 +405,22 @@ pravdepodobnost_prijata_tecka <- 0.75 * pravdepodobnost_tecka +
 # Předpokládáme, že zastoupení barev mezi viníky odpovídá zastoupení taxíků a že výpovědi svědků
 # jsou **podmíněně nezávislé při dané skutečné barvě**.
 
+# a) Určete pravděpodobnost modrého taxíku po jedné výpovědi.
+# Bayesova věta kombinuje spolehlivost svědka a zastoupení modrých taxíků.
 podil_modrych <- 0.15
 spolehlivost <- 0.8
 pravdepodobnost_po_jednom <- podil_modrych * spolehlivost /
   (podil_modrych * spolehlivost + (1 - podil_modrych) * (1 - spolehlivost))
 pravdepodobnost_po_jednom
 
+# b) Zohledněte druhého svědka označujícího modrou barvu.
+# Při podmíněné nezávislosti násobíme věrohodnosti obou výpovědí.
 pravdepodobnost_po_dvou <- podil_modrych * spolehlivost^2 /
   (podil_modrych * spolehlivost^2 + (1 - podil_modrych) * (1 - spolehlivost)^2)
 pravdepodobnost_po_dvou
 
+# c) Posuďte vliv pořadí výpovědí.
+# Postupná Bayesova aktualizace dává stejný výsledek jako současné podmínění.
 # Stejný výsledek získáme postupným použitím Bayesovy věty.
 pravdepodobnost_postupne <- pravdepodobnost_po_jednom * spolehlivost /
   (pravdepodobnost_po_jednom * spolehlivost +

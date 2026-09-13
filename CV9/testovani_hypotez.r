@@ -236,28 +236,36 @@ binom.test(x = x, n = n, p = 0.2, alternative = "less")$p.value
 # normalitu ověřit nelze. Pro oboustranný test vychází $p\doteq0{,}382$, pro alternativu $\mu>108$
 # pak $p\doteq0{,}191$; na 5% hladině $H_0$ nezamítáme.
 
-t_agreg <- function(mu0, alternativa) {
-  n <- 20
-  xbar <- 110
-  s <- 10
-  t <- (xbar - mu0) / (s / sqrt(n))
-  p <- switch(alternativa,
-    two.sided = 2 * pt(-abs(t), n - 1),
-    greater = pt(t, n - 1, lower.tail = FALSE),
-    less = pt(t, n - 1)
-  )
-  data.frame(mu0, alternativa, t, df = n - 1, p_hodnota = p)
-}
-bind_rows(t_agreg(108, "two.sided"), t_agreg(108, "greater"))
-# Stejné rozhodnutí z odpovídajících intervalů pro průměr.
+# Příprava k úloze 1: uložíme agregované údaje o IQ a potřebné veličiny pro t-test.
+# Protože nemáme jednotlivá měření, počítáme statistiku přímo z rozsahu, průměru a odchylky.
+n_iq <- 20
 prumer_iq <- 110
-chyba_prumeru <- 10 / sqrt(20)
-interval_iq <- prumer_iq + c(-1, 1) * qt(0.975, 19) * chyba_prumeru
-dolni_mez_iq <- prumer_iq - qt(0.95, 19) * chyba_prumeru
+s_iq <- 10
+mu0_iq <- 108
+chyba_prumeru <- s_iq / sqrt(n_iq)
+t_iq <- (prumer_iq - mu0_iq) / chyba_prumeru
+
+# Úloha 1a: oboustranným 95% intervalem posoudíme rozdíl populačního průměru od 108.
+# Nulovou hodnotu porovnáme s t-intervalem pro průměr při 19 stupních volnosti.
+interval_iq <- prumer_iq + c(-1, 1) * qt(0.975, n_iq - 1) * chyba_prumeru
 interval_iq
-c(dolni_mez_iq, Inf)
-c(rozdil_od_108 = 108 < interval_iq[1] || 108 > interval_iq[2],
-  prumer_nad_108 = dolni_mez_iq > 108)
+c(hodnota_108_v_intervalu = mu0_iq >= interval_iq[1] && mu0_iq <= interval_iq[2])
+
+# Úloha 1b: čistým oboustranným testem ověříme H0: mu = 108 proti HA: mu se nerovná 108.
+# P-hodnotu získáme z obou chvostů Studentova rozdělení a porovnáme ji s 0,05.
+p_oboustranna <- 2 * pt(-abs(t_iq), n_iq - 1)
+data.frame(statistika = t_iq, df = n_iq - 1, p_hodnota = p_oboustranna)
+
+# Úloha 1c: jednostranným 95% intervalem posoudíme, zda populační průměr převyšuje 108.
+# Pro alternativu mu > 108 stačí dolní mez; tvrzení podpoří jen mez větší než 108.
+dolni_mez_iq <- prumer_iq - qt(0.95, n_iq - 1) * chyba_prumeru
+c(dolni = dolni_mez_iq, horni = Inf)
+c(prumer_nad_108 = dolni_mez_iq > mu0_iq)
+
+# Úloha 1d: čistým jednostranným testem ověříme H0: mu = 108 proti HA: mu > 108.
+# Pravostranná p-hodnota je plocha Studentova rozdělení napravo od pozorované statistiky.
+p_jednostranna <- pt(t_iq, n_iq - 1, lower.tail = FALSE)
+data.frame(statistika = t_iq, df = n_iq - 1, p_hodnota = p_jednostranna)
 
 # ### Úloha 2 — Doba hraní uživatelů Linuxu
 #
@@ -272,28 +280,42 @@ c(rozdil_od_108 = 108 < interval_iq[1] || 108 > interval_iq[2],
 # - **d)** intervalem i testem ověřte, zda podíl hráčů nad 280 hodin převyšuje 60 %. Výsledné
 # p-hodnoty jsou přibližně 0,863; 0,266; 0,034. Důkaz na 10% hladině podporuje jen poslední tvrzení.
 
+# Příprava k úloze 2: načteme data a vybereme hráče s Linuxem v roce 2018.
+# Společný vektor a hladinu 0,10 použijeme ve všech čtyřech částech.
 hraci <- readxl::read_excel("data/data_hraci2.xlsx", sheet = "hraci")
-x <- hraci %>%
+x_linux <- hraci %>%
   filter(system == "Linux") %>%
   pull(odehrane_hod_2018)
-alpha <- 0.10
-t.test(x, mu = 300, alternative = "greater", conf.level = .90)
-n <- length(x)
-s2 <- var(x)
-stat <- (n - 1) * s2 / 25^2
+alpha_linux <- 0.10
+
+# Úloha 2a: intervalem ověříme, zda střední doba hraní převyšuje 300 hodin.
+# Pro pravostrannou alternativu použijeme 90% dolní t-interval a porovnáme jeho mez s 300.
+interval_prumer <- t.test(x_linux, alternative = "greater", conf.level = 0.90)$conf.int
+interval_prumer
+c(dolni_mez_nad_300 = interval_prumer[1] > 300)
+
+# Úloha 2b: čistým testem ověříme H0: mu = 300 proti HA: mu > 300.
+# Jednovýběrový t-test vrátí statistiku a p-hodnotu pro předem určený směr alternativy.
+test_prumer <- t.test(x_linux, mu = 300, alternative = "greater", conf.level = 0.90)
+test_prumer[c("statistic", "parameter", "p.value", "estimate")]
+
+# Úloha 2c: intervalem i testem ověříme, zda směrodatná odchylka je nižší než 25 hodin.
+# Za normality invertujeme chí-kvadrát rozdělení; levostranný test používá stejnou statistiku.
+n_linux <- length(x_linux)
+s2_linux <- var(x_linux)
+stat_sd <- (n_linux - 1) * s2_linux / 25^2
 data.frame(
-  sd = sd(x),
-  horni_mez = sqrt((n - 1) * s2 / qchisq(
-    alpha,
-    n - 1
-  )),
-  statistika = stat,
-  p_hodnota = pchisq(
-    stat,
-    n - 1
-  )
+  odhad_sd = sd(x_linux),
+  horni_mez_90 = sqrt((n_linux - 1) * s2_linux / qchisq(alpha_linux, n_linux - 1)),
+  statistika = stat_sd, df = n_linux - 1,
+  p_hodnota = pchisq(stat_sd, n_linux - 1)
 )
-binom.test(sum(x > 280), n, p = .60, alternative = "greater", conf.level = .90)
+
+# Úloha 2d: intervalem i testem ověříme, zda podíl hráčů nad 280 hodin převyšuje 60 %.
+# Použijeme přesný pravostranný binomický test a jeho 90% dolní interval.
+test_podilu <- binom.test(sum(x_linux > 280), length(x_linux), p = 0.60,
+  alternative = "greater", conf.level = 0.90)
+test_podilu
 
 # ## Původní ze sbírky
 # ### Příklad 1.

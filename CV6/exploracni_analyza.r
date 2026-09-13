@@ -693,6 +693,8 @@ round(prumer, digits = 1)
 # **Postup.** Výška je již v metrech; při výpočtu BMI ji nedělíme stem. Kategorie BMI zde slouží k
 # procvičení práce s daty, nejsou kompletní zdravotní klasifikací.
 
+# 1) Načtěte studenty a upravte názvy proměnných.
+# Zkontrolujeme rozměry a typy; názvy bez diakritiky usnadní další výpočty.
 studenti <- readxl::read_excel("data/studenti.xlsx")
 dim(studenti)
 str(studenti)
@@ -700,6 +702,9 @@ names(studenti) <- c(
   "id", "pohlavi", "vek", "vyska", "hmotnost",
   "studijni_prumer", "obor", "forma_studia"
 )
+
+# 2) Vytvořte BMI a požadované kategorie.
+# Výška je v metrech; hranice věku, BMI a průměru zapisujeme přímo do podmínek.
 studenti <- studenti %>%
   mutate(
     bmi = hmotnost / vyska^2,
@@ -722,11 +727,16 @@ studenti <- studenti %>%
 head(studenti)
 summary(studenti$bmi)
 
+# 3) Procvičte výběr sloupců a filtrování studentů.
+# select vybírá proměnné, filter vybírá řádky splňující zadané podmínky.
 studenti %>% select(id, pohlavi, vek)
 studenti %>% select(-bmi)
 studenti %>% filter(vek > 22)
 studenti %>% filter(pohlavi == "žena", vek > 22)
 studenti %>% filter(studijni_prumer <= 1.5)
+
+# 4) Spočtěte souhrny celkem a podle pohlaví.
+# summarise vytváří souhrny; group_by je vyhodnotí zvlášť pro každé pohlaví.
 studenti %>% summarise(
   prumer_vek = mean(vek, na.rm = TRUE),
   min_vek = min(vek, na.rm = TRUE),
@@ -738,11 +748,17 @@ studenti %>%
     pocet = n(), prumer_vek = mean(vek, na.rm = TRUE),
     prumer_bmi = mean(bmi, na.rm = TRUE)
   )
+
+# 5) Připravte výběr studentek s výškou v centimetrech.
+# Po filtrování převedeme jednotky a ponecháme požadované sloupce.
 studentky <- studenti %>%
   filter(pohlavi == "žena") %>%
   mutate(vyska_cm = vyska * 100) %>%
   select(id, vek, vyska_cm, bmi_kategorie)
 studentky
+
+# 6) Exportujte upravená data studentů.
+# Zapíšeme nový soubor do vystupy; zdrojová data nepřepisujeme.
 openxlsx::write.xlsx(studenti, "vystupy/studenti_upraveni.xlsx")
 
 # ### 2. Kyberbezpečnost: kategoriální proměnné
@@ -762,6 +778,8 @@ openxlsx::write.xlsx(studenti, "vystupy/studenti_upraveni.xlsx")
 # stanovíme pořadí kategorií. Četnosti počítáme i pro chybějící hodnoty; procenta zaokrouhlujeme jen
 # pro zobrazení.
 
+# Ukázka: popište protokoly a připravte export četností.
+# Načteme relace, stanovíme pořadí kategorií a počty převedeme na podíly.
 kyber <- readxl::read_excel("data/cybersecurity.xlsx")
 str(kyber)
 kyber <- kyber %>% mutate(
@@ -778,18 +796,24 @@ barplot(tabulka_protokolu$pocet,
 )
 openxlsx::write.xlsx(tabulka_protokolu, "vystupy/protokoly.xlsx")
 
+# a) Popište četnosti šifrování.
+# Spočteme absolutní a relativní četnosti včetně chybějících hodnot a zobrazíme sloupce.
 cetnosti <- kyber %>%
   count(sifrovani, name = "pocet") %>%
   mutate(relativni_cetnost = pocet / sum(pocet))
 cetnosti
 barplot(cetnosti$pocet, names.arg = cetnosti$sifrovani, xlab = "Šifrování", ylab = "Počet relací")
 
+# b) Popište četnosti prohlížečů.
+# Počty kategorií vydělíme počtem relací a zobrazíme sloupcový graf.
 cetnosti <- kyber %>%
   count(prohlizec, name = "pocet") %>%
   mutate(relativni_cetnost = pocet / sum(pocet))
 cetnosti
 barplot(cetnosti$pocet, names.arg = cetnosti$prohlizec, xlab = "Prohlížeč", ylab = "Počet relací")
 
+# c) Popište netypickou dobu přihlášení.
+# Porovnáme počty a podíly kategorií a doplníme sloupcový graf.
 cetnosti <- kyber %>%
   count(doba_netypicka, name = "pocet") %>%
   mutate(relativni_cetnost = pocet / sum(pocet))
@@ -800,6 +824,8 @@ barplot(cetnosti$pocet,
   ylab = "Počet relací"
 )
 
+# d) Popište zaznamenání útoku.
+# Pro obě kategorie určíme počty, relativní četnosti a sloupcový graf.
 cetnosti <- kyber %>%
   count(utok, name = "pocet") %>%
   mutate(relativni_cetnost = pocet / sum(pocet))
@@ -817,6 +843,8 @@ barplot(cetnosti$pocet, names.arg = cetnosti$utok, xlab = "Zaznamenaný útok", 
 # Celý postup zopakujte pro dny s kvalitou ovzduší „dobrá“ (`Good`). Původní data vždy zachovejte.
 # Odlehlé hodnoty zde vynecháváme jen pro srovnání citlivosti výsledků.
 
+# Příprava: načtěte údaje o ovzduší a vyberte kvalitní dny.
+# Sjednotíme názvy, přidáme identifikátor a vytvoříme samostatný výběr Good.
 ovzdusi <- readxl::read_excel("data/airquality.xlsx")
 names(ovzdusi) <- c(
   "teplota", "vlhkost", "pm25", "pm10", "no2", "so2", "co",
@@ -828,6 +856,8 @@ ovzdusi_dobra <- ovzdusi %>% filter(kvalita == "Good")
 
 # #### Všechna měření
 
+# 1) Popište NO2 u všech měření a porovnejte vliv odlehlých hodnot.
+# Označíme odlehlé řádky a vytvoříme pomocný sloupec; porovnáme souhrny bez změny originálu.
 odlehla_no2 <- ovzdusi %>% rstatix::identify_outliers(no2)
 odlehla_no2
 ovzdusi <- ovzdusi %>%
@@ -844,17 +874,28 @@ ovzdusi %>% summarise(
   sikmost_bez = moments::skewness(no2_bez_odlehlych, na.rm = TRUE),
   exces_bez = moments::kurtosis(no2_bez_odlehlych, na.rm = TRUE) - 3
 )
+
+# 2) Nakreslete boxplot NO2 u všech měření.
+# Ve společném grafu porovnáme původní a pomocný soubor.
 boxplot(ovzdusi$no2, ovzdusi$no2_bez_odlehlych,
   names = c("Původní", "Bez označených"), ylab = "NO2 [µg/m³]"
 )
+
+# 3) Nakreslete histogram s hustotou NO2 u všech měření.
+# Pomocný sloupec zbavíme NA a histogram škálujeme jako hustotu.
 hodnoty_no2 <- na.omit(ovzdusi$no2_bez_odlehlych)
 hist(hodnoty_no2, freq = FALSE, main = "Všechna měření", xlab = "NO2 [µg/m³]")
 lines(density(hodnoty_no2))
+
+# 4) Nakreslete Q–Q graf NO2 u všech měření.
+# Výběrové kvantily porovnáme s normálními; přímka je pouze orientační.
 qqnorm(hodnoty_no2)
 qqline(hodnoty_no2)
 
 # #### Dobrá kvalita ovzduší
 
+# 1) Popište NO2 u dobrých dnů a porovnejte vliv odlehlých hodnot.
+# Označíme odlehlé řádky a vytvoříme pomocný sloupec; porovnáme souhrny bez změny originálu.
 odlehla_no2 <- ovzdusi_dobra %>% rstatix::identify_outliers(no2)
 odlehla_no2
 ovzdusi_dobra <- ovzdusi_dobra %>%
@@ -871,12 +912,21 @@ ovzdusi_dobra %>% summarise(
   sikmost_bez = moments::skewness(no2_bez_odlehlych, na.rm = TRUE),
   exces_bez = moments::kurtosis(no2_bez_odlehlych, na.rm = TRUE) - 3
 )
+
+# 2) Nakreslete boxplot NO2 u dobrých dnů.
+# Ve společném grafu porovnáme původní a pomocný soubor.
 boxplot(ovzdusi_dobra$no2, ovzdusi_dobra$no2_bez_odlehlych,
   names = c("Původní", "Bez označených"), ylab = "NO2 [µg/m³]"
 )
+
+# 3) Nakreslete histogram s hustotou NO2 u dobrých dnů.
+# Pomocný sloupec zbavíme NA a histogram škálujeme jako hustotu.
 hodnoty_no2 <- na.omit(ovzdusi_dobra$no2_bez_odlehlych)
 hist(hodnoty_no2, freq = FALSE, main = "Dobrá kvalita ovzduší", xlab = "NO2 [µg/m³]")
 lines(density(hodnoty_no2))
+
+# 4) Nakreslete Q–Q graf NO2 u dobrých dnů.
+# Výběrové kvantily porovnáme s normálními; přímka je pouze orientační.
 qqnorm(hodnoty_no2)
 qqline(hodnoty_no2)
 
@@ -891,6 +941,8 @@ qqline(hodnoty_no2)
 # jedinečný v celém souboru. Grafy netvoří důkaz normality a případné odstranění musí mít ve
 # skutečné analýze samostatné odůvodnění.
 
+# 1) Seřaďte protokoly a označte odlehlé doby relace.
+# Řadíme podle mediánu a odlehlost posuzujeme uvnitř protokolu; původní sloupec zachováme.
 kyber <- kyber %>% mutate(protokol = reorder(protokol, relace_doba, median, na.rm = TRUE))
 odlehle_relace <- kyber %>%
   group_by(protokol) %>%
@@ -900,6 +952,9 @@ kyber <- kyber %>% mutate(
   relace_bez_odlehlych =
     ifelse(id %in% odlehle_relace$id, NA, relace_doba)
 )
+
+# 2) Spočtěte souhrny délek relací podle protokolu.
+# Porovnáme původní a pomocné hodnoty a doplníme charakteristiky variability a tvaru.
 kyber %>%
   group_by(protokol) %>%
   rstatix::get_summary_stats(relace_doba, relace_bez_odlehlych, type = "full")
@@ -913,14 +968,22 @@ kyber %>%
     sikmost = moments::skewness(relace_bez_odlehlych, na.rm = TRUE),
     exces = moments::kurtosis(relace_bez_odlehlych, na.rm = TRUE) - 3
   )
+
+# 3) Nakreslete společné boxploty délek relací.
+# Skupiny porovnáme na společné ose zvlášť pro původní a pomocný soubor.
 boxplot(relace_doba ~ protokol, data = kyber, ylab = "Doba relace [s]")
 boxplot(relace_bez_odlehlych ~ protokol, data = kyber, ylab = "Doba relace [s]")
 
+# 4) Nakreslete histogramy délek relací po protokolech.
+# Facety udrží stejnou vodorovnou osu; chybějící pomocné hodnoty vynecháme.
 # Jednoduché facety udrží stejnou vodorovnou osu mezi skupinami.
 ggplot2::ggplot(kyber, ggplot2::aes(x = relace_bez_odlehlych)) +
   ggplot2::geom_histogram(bins = 10, na.rm = TRUE) +
   ggplot2::facet_wrap(~protokol) +
   ggplot2::labs(x = "Doba relace [s]", y = "Četnost")
+
+# 5) Nakreslete Q–Q grafy délek relací po protokolech.
+# Každou skupinu porovnáme s normálními kvantily a přidáme referenční přímku.
 ggplot2::ggplot(kyber, ggplot2::aes(sample = relace_bez_odlehlych)) +
   ggplot2::stat_qq(na.rm = TRUE) +
   ggplot2::stat_qq_line(na.rm = TRUE) +
@@ -953,6 +1016,8 @@ ggplot2::ggplot(kyber, ggplot2::aes(sample = relace_bez_odlehlych)) +
 # proto použijeme `read.csv`; `read.csv2` očekává jiné oddělovače. XLSX zachovává více desetinných
 # míst. Odlehlé hodnoty automaticky nepovažujeme za chyby a původní měření zachováme.
 
+# a) Porovnejte CSV a list standard v Excelu.
+# Načteme obě verze, sjednotíme názvy a porovnáme strukturu, rozsah a číselnou přesnost.
 aku_csv <- read.csv("data/aku_st2.csv")
 aku_standard <- readxl::read_excel("data/aku2.xlsx", sheet = "standard")
 names(aku_csv) <- names(aku_standard) <- c("id", "kap5", "kap100", "vyrobce")
@@ -963,6 +1028,8 @@ aku_openxlsx <- openxlsx::read.xlsx("data/aku2.xlsx", sheet = "standard")
 c(rozsah_csv = nrow(aku_csv), rozsah_xlsx = nrow(aku_standard))
 max(abs(aku_csv$kap5 - aku_standard$kap5))
 
+# b) Spojte listy A–D a vytvořte výrobce, identifikátor a pokles.
+# Listy připojíme pod sebe; absolutní pokles je kapacita po 5 minus po 100 cyklech.
 aku <- data.frame()
 for (vyrobce in c("A", "B", "C", "D")) {
   cast <- readxl::read_excel("data/aku2.xlsx", sheet = vyrobce)
@@ -974,6 +1041,9 @@ aku <- aku %>% mutate(
   vyrobce = factor(vyrobce, levels = c("A", "B", "C", "D"))
 )
 all.equal(aku$kap5, aku_standard$kap5)
+
+# c) Vyberte výrobce A a B, seřaďte poklesy a spočtěte průměry.
+# Pro výpis omezíme výrobce a seřadíme poklesy sestupně; souhrn vytvoříme po výrobcích.
 aku %>%
   filter(vyrobce %in% c("A", "B")) %>%
   select(id, vyrobce, pokles) %>%
@@ -983,6 +1053,8 @@ aku %>%
   group_by(vyrobce) %>%
   summarise(prumer_poklesu = mean(pokles))
 
+# d) Sestavte četnosti výrobců, graf a export.
+# Počty převedeme na podíly a procenta; výsledky uložíme do složky vystupy.
 cetnosti_aku <- aku %>%
   count(vyrobce) %>%
   mutate(podil = n / sum(n), procenta = 100 * podil)
@@ -995,6 +1067,9 @@ barplot(cetnosti_aku$n,
 dir.create("vystupy", showWarnings = FALSE)
 write.csv(cetnosti_aku, "vystupy/aku_cetnosti.csv", row.names = FALSE)
 writexl::write_xlsx(cetnosti_aku, "vystupy/aku_cetnosti.xlsx")
+
+# e) Popište kapacitu po 5 cyklech celkem a podle výrobce.
+# Vedle základních souhrnů doplníme rozptyl, variační koeficient, šikmost a exces.
 aku %>% rstatix::get_summary_stats(kap5, type = "full")
 aku %>%
   group_by(vyrobce) %>%
@@ -1008,6 +1083,8 @@ aku %>%
     exces = moments::kurtosis(kap5, na.rm = TRUE) - 3
   )
 
+# f) Nakreslete boxploty, histogramy s hustotou a Q–Q grafy.
+# Skupiny porovnáme společně a jejich tvary samostatně; grafy samy normalitu nedokazují.
 boxplot(aku$kap5, ylab = "Kapacita po 5 cyklech")
 boxplot(kap5 ~ vyrobce, data = aku, xlab = "Výrobce", ylab = "Kapacita po 5 cyklech")
 prumery_aku <- aku %>%
@@ -1024,6 +1101,9 @@ for (vyrobce in levels(aku$vyrobce)) {
   qqnorm(kapacita, main = paste("Q–Q graf: výrobce", vyrobce))
   qqline(kapacita)
 }
+
+# g) Označte odlehlé hodnoty a porovnejte pomocnou variantu.
+# Odlehlost určujeme uvnitř výrobců; původní kapacitu zachováme v nezměněném sloupci.
 odlehle_aku <- aku %>%
   group_by(vyrobce) %>%
   rstatix::identify_outliers(kap5)

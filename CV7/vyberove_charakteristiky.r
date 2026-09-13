@@ -193,8 +193,15 @@ sigma / sqrt(velikost_vyberu)
 # $\sigma\approx2$ je pouze orientační modelový odhad; Studentovo rozdělení pivotu není rozdělením
 # samotného průměru.
 
+# a) Určete pravděpodobnost, že moucha přežije 30 dní.
+# Střední hodnota a odchylka neurčují celé rozdělení; přesnou pravděpodobnost nelze určit.
+
+# b) Určete pravděpodobnost průměru 40 much mezi 29 a 31 dny.
+# Pro nezávislé životnosti použijeme normální aproximaci průměru s odchylkou 2/sqrt(40).
 pnorm(31, 28, 2 / sqrt(40)) - pnorm(29, 28, 2 / sqrt(40))
-# Orientačně při dodatečném dosazení sigma = 2:
+
+# c) Posuďte průměr 20 much při neznámé populační odchylce.
+# Přesný výsledek neznáme. Dosazení sigma = 2 je pouze orientační modelový odhad.
 pnorm(31, 28, 2 / sqrt(20)) - pnorm(29, 28, 2 / sqrt(20))
 
 # ### 2. Délka života komára
@@ -213,11 +220,20 @@ pnorm(31, 28, 2 / sqrt(20)) - pnorm(29, 28, 2 / sqrt(20))
 # jej funkcí $\sigma$. c)–d) Při orientačním dosazení $\sigma=1$ dostaneme níže uvedené odhady;
 # očekávaná výběrová odchylka sama neurčuje přesnou pravděpodobnost.
 
+# a) Určete pravděpodobnost přežití komára déle než 9 dní.
+# Bez populační odchylky nelze dát číslo; pravý chvost vyjádříme jako funkci sigma.
 pravdepodobnost_jednotlivec <- function(sigma) pnorm(9, 7, sigma, lower.tail = FALSE)
+
+# b) Určete pravděpodobnost průměru 20 životností nad 9 dní.
+# Odchylka průměru je sigma/sqrt(n); pro bod b dosazujeme n = 20.
 pravdepodobnost_prumer <- function(sigma, n) pnorm(9, 7, sigma / sqrt(n), lower.tail = FALSE)
-# Pouze modelové dosazení sigma = 1:
-pravdepodobnost_jednotlivec(1)
+
+# c) Posuďte průměr 20 komárů s očekávanou výběrovou odchylkou asi 1 den.
+# Dosazení sigma = 1 je dodatečný předpoklad, nikoli přesně známá populační odchylka.
 pravdepodobnost_prumer(1, 20)
+
+# d) Proveďte stejný orientační výpočet pro 40 komárů.
+# Větší rozsah snižuje odchylku průměru; stále podmiňujeme výsledek dosazením sigma = 1.
 pravdepodobnost_prumer(1, 40)
 
 # ### 3. Opravy stroje
@@ -237,9 +253,20 @@ pravdepodobnost_prumer(1, 40)
 # - **a)** Bez rozdělení jednotlivé doby nelze určit. b)–d) Při nezávislosti a stejném rozdělení
 # oprav použijeme normální aproximaci součtu. Vstupní jednotky jsou minuty.
 
+# a) Určete pravděpodobnost, že první oprava překročí hodinu.
+# Ze střední hodnoty a odchylky bez znalosti rozdělení pravděpodobnost neurčíme.
+
+# b) Určete pravděpodobnost průměru 100 oprav nejvýše hodinu.
+# Použijeme CLT pro nezávislé stejně rozdělené doby; hodina je 60 minut.
 pnorm(60, 40, 30 / sqrt(100))
+
+# c) Určete pravděpodobnost součtu 100 oprav nejvýše 65 hodin.
+# Součet má střední hodnotu 100*40 a odchylku sqrt(100)*30 minut; aproximujeme normálně.
 pnorm(65 * 60, 100 * 40, sqrt(100) * 30)
-qnorm(0.95, 100 * 40, sqrt(100) * 30) / 60 # hodiny
+
+# d) Určete 95% kvantil celkové doby 100 oprav.
+# Použijeme kvantil normální aproximace a minuty převedeme na hodiny.
+qnorm(0.95, 100 * 40, sqrt(100) * 30) / 60
 
 # ### 4. Tržby
 #
@@ -255,8 +282,16 @@ qnorm(0.95, 100 * 40, sqrt(100) * 30) / 60 # hodiny
 # **Postup řešení.** Předpokládáme nezávislé stejně rozdělené denní tržby. Normální rozdělení součtu
 # a průměru je pak přesné.
 
+# a) Určete pravděpodobnost denní tržby pod 15 500 Kč.
+# Dosadíme do distribuční funkce zadaného normálního rozdělení.
 pnorm(15500, 15000, 2000)
+
+# b) Určete pravděpodobnost průměru za 60 dní nad 14 500 Kč.
+# Při nezávislosti je průměr normální s odchylkou 2000/sqrt(60); počítáme pravý chvost.
 pnorm(14500, 15000, 2000 / sqrt(60), lower.tail = FALSE)
+
+# c) Určete pravděpodobnost součtu tržeb nad 880 000 Kč.
+# Součet nezávislých normálních tržeb má odchylku sqrt(60)*2000.
 pnorm(880000, 60 * 15000, sqrt(60) * 2000, lower.tail = FALSE)
 
 # ### 5. Spotřeba vody
@@ -275,7 +310,12 @@ pnorm(880000, 60 * 15000, sqrt(60) * 2000, lower.tail = FALSE)
 #
 # - **b)** přesné chí-kvadrát rozdělení při normalitě.
 
+# a) Určete pravděpodobnost součtu spotřeb 50 domácností do 12 000 litrů.
+# Při nezávislosti použijeme CLT pro součet, jehož odchylka je sqrt(50)*45.
 pnorm(12000, 50 * 250, sqrt(50) * 45)
+
+# b) Určete pravděpodobnost výběrové odchylky nad 50 litrů.
+# Za dodatečné normality má (n-1)*S^2/sigma^2 chí-kvadrát rozdělení se 49 stupni volnosti.
 pchisq(49 * 50^2 / 45^2, df = 49, lower.tail = FALSE)
 
 # ### 6. Klíčivost
@@ -286,7 +326,12 @@ pchisq(49 * 50^2 / 45^2, df = 49, lower.tail = FALSE)
 # **Postup řešení.** Alespoň 75 % znamená nejméně 150 semínek. Při normální aproximaci použijeme
 # korekci na spojitost: hranici 149,5.
 
+# a) Určete přesně pravděpodobnost vyklíčení alespoň 75 % semínek.
+# Počet má binomické rozdělení; alespoň 150 je doplněk hodnot do 149.
 pbinom(149, size = 200, prob = 0.81, lower.tail = FALSE)
+
+# b) Určete tutéž pravděpodobnost normální aproximací.
+# Použijeme střední hodnotu np, rozptyl np(1-p) a korekci na spojitost 149,5.
 pnorm(149.5, 200 * 0.81, sqrt(200 * 0.81 * 0.19), lower.tail = FALSE)
 
 # ## Původní ze sbírky
@@ -312,6 +357,8 @@ pnorm(149.5, 200 * 0.81, sqrt(200 * 0.81 * 0.19), lower.tail = FALSE)
 # Předpokládáme nezávislé vady. „Menší než 1 %“ zde znamená odchylku menší než 0,01, tedy jeden
 # procentní bod. Vedle normální aproximace uvedeme přesný binomický výpočet.
 
+# a) Odhadněte odchylku podílu vad menší než 0,01 u 300 výrobků.
+# Porovnáme normální aproximaci a přesný binomický výpočet pro ostré meze.
 pravdepodobnost_vady <- 0.04
 n <- 300
 mez <- 0.01 / sqrt(pravdepodobnost_vady * (1 - pravdepodobnost_vady) / n)
@@ -322,6 +369,8 @@ pbinom(14, n, pravdepodobnost_vady) - pbinom(9, n, pravdepodobnost_vady)
 # **b)**
 # Jak se změní výsledek, jestliže zásilka bude obsahovat 3 000 výrobků?
 
+# b) Zopakujte výpočet pro 3 000 výrobků.
+# Změníme rozsah; přesný binomický výpočet zahrnuje počty 91 až 149.
 n <- 3000
 mez <- 0.01 / sqrt(pravdepodobnost_vady * (1 - pravdepodobnost_vady) / n)
 pnorm(mez) - pnorm(-mez)
@@ -396,6 +445,8 @@ pravdepodobnost_jednoho^2
 # Pravděpodobnost dožití bereme jako zadanou modelovou hodnotu a výsledky jednotlivých pojištění
 # považujeme za nezávislé.
 
+# a) Určete pravděpodobnost zisku alespoň 500 000 Kč přesně.
+# Počet úmrtí je binomický; podmínka na zisk dovoluje nejvýše pět úmrtí.
 # X...počet mužů z 500, kteří se nedožijí dalšího roku
 # X ~ Bi(500; 0.01)
 # Z = 500 · 2 000 − X · 100 000
@@ -405,6 +456,8 @@ pbinom(5, size = 500, prob = 0.01)
 
 # **b)** Řešte pomocí aproximace binomického rozdělení rozdělením normálním.
 
+# b) Aproximujte pravděpodobnost zisku normálním rozdělením.
+# K hranici pěti úmrtí přidáme korekci na spojitost 0,5.
 # X ~ Bi(500; 0.01) ~ N(500*0.01; 500*0.01*(1-0.01))
 # P(X ≤ 5) ~ P(X < 5.5) (oprava na spojitost)
 
@@ -418,6 +471,8 @@ pnorm(5.5, mean = 500 * 0.01, sd = sqrt(500 * 0.01 * (1 - 0.01)))
 
 # **a)** Řešte pomocí binomického rozdělení.
 
+# a) Určete přesně pravděpodobnost více než 120 zvýšených hladin.
+# Počet je binomický; použijeme doplněk distribuční funkce v bodě 120.
 # X...počet mladých mužů z 200 s vyšší než doporučenou hladinou cholesterolu v séru
 # X ∼ Bi(200; 0.6)
 # P(X > 120) = 1 - P(X ≤ 120)
@@ -426,6 +481,8 @@ pnorm(5.5, mean = 500 * 0.01, sd = sqrt(500 * 0.01 * (1 - 0.01)))
 
 # **b)** Řešte pomocí aproximace binomického rozdělení normálním rozdělením.
 
+# b) Použijte normální aproximaci pro stejnou událost.
+# Hranici pravého chvostu upravíme korekcí na spojitost na 120,5.
 # X ~ N(200*0.6; 200*0.6(1-0.6)), tj. X ≈ N(120; 48)
 # 1 - P(X ≤ 120) ~ 1 - P(X < 120.5) (oprava na spojitost)
 

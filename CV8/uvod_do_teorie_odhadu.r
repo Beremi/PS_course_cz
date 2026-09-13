@@ -385,29 +385,50 @@ data.frame(odhad = prumer, dolni_mez = io[1], horni_mez = io[2])
 # průměru je přibližně $(291{,}5;301{,}8)$. Podíl nad 280 hodin je 0,724 s přesným 90% intervalem
 # přibližně $(0{,}612;0{,}819)$.
 
+# Příprava k úloze 2: načteme data a vybereme dobu hraní uživatelů Linuxu v roce 2018.
+# Společný výběr vytvoříme jednou, aby všechny části pracovaly se stejnými 58 hráči.
 hraci <- readxl::read_excel("data/data_hraci2.xlsx", sheet = "hraci")
 linux <- hraci %>%
   filter(system == "Linux") %>%
   pull(odehrane_hod_2018)
 data.frame(n = length(linux), prumer = mean(linux), median = median(linux), sd = sd(linux))
-t.test(linux, conf.level = .90)$conf.int
-t.test(linux, alternative = "greater", conf.level = .90)$conf.int
-t.test(linux, alternative = "less", conf.level = .90)$conf.int
-n <- length(linux)
-s <- sd(linux)
-sqrt(c((n - 1) * s^2 / qchisq(.95, n - 1), (n - 1) * s^2 / qchisq(.05, n - 1)))
-binom.test(sum(linux > 280), n, conf.level = .90)$conf.int
-# Explorace předpokladů podle operačního systému.
+
+# Úloha 2a: určíme 90% oboustranný interval pro střední dobu hraní uživatelů Linuxu.
+# Při přibližné normalitě použijeme t-interval pro populační průměr.
+t.test(linux, alternative = "two.sided", conf.level = 0.90)$conf.int
+
+# Úloha 2b: určíme 90% dolní interval pro střední dobu hraní uživatelů Linuxu.
+# Alternativa „greater“ vrací dolní mez a nekonečnou horní mez.
+t.test(linux, alternative = "greater", conf.level = 0.90)$conf.int
+
+# Úloha 2c: určíme 90% horní interval pro střední dobu hraní uživatelů Linuxu.
+# Alternativa „less“ vrací záporně nekonečnou dolní mez a konečnou horní mez.
+t.test(linux, alternative = "less", conf.level = 0.90)$conf.int
+
+# Úloha 2d: určíme 90% oboustranný interval směrodatné odchylky.
+# Za předpokladu normality invertujeme chí-kvadrát rozdělení výběrového rozptylu.
+n_linux <- length(linux)
+s_linux <- sd(linux)
+sqrt(c(
+  dolni = (n_linux - 1) * s_linux^2 / qchisq(0.95, n_linux - 1),
+  horni = (n_linux - 1) * s_linux^2 / qchisq(0.05, n_linux - 1)
+))
+
+# Úloha 2e: určíme přesný 90% interval podílu nad 280 hodin a intervaly polohy podle systému.
+# Pro podíl použijeme Clopperův–Pearsonův interval; pro průměry zobrazíme diagnostiku a t-intervaly.
+binom.test(sum(linux > 280), length(linux), conf.level = 0.90)$conf.int
+par(mfrow = c(1, 1))
 boxplot(odehrane_hod_2018 ~ system, data = hraci,
-        xlab = "Operační systém", ylab = "Odehraná doba (h)")
+  xlab = "Operační systém", ylab = "Odehraná doba (h)"
+)
 hraci %>% group_by(system) %>% rstatix::identify_outliers(odehrane_hod_2018)
-for (system in unique(hraci$system)) {
+intervaly_systemu <- lapply(unique(hraci$system), function(system) {
   doba <- hraci$odehrane_hod_2018[hraci$system == system]
-  print(system)
-  qqnorm(doba, main = paste("Rok 2018:", system))
-  qqline(doba)
-  print(t.test(doba, conf.level = 0.90))
-}
+  test <- t.test(doba, conf.level = 0.90)
+  data.frame(system = system, prumer = mean(doba),
+    dolni = test$conf.int[1], horni = test$conf.int[2])
+})
+bind_rows(intervaly_systemu)
 
 # ### Úloha 3 — Přesnost antigenního testu
 #
@@ -448,21 +469,46 @@ for (system in unique(hraci$system)) {
 # přenosnost každé osoby. Bodové odhady souhlasí s letákem; rozdíly mezí intervalů je nutné
 # posuzovat s ohledem na použitou konstrukci.
 
+# Příprava k úloze 3: zapíšeme tabulku antigenního a PCR testu a funkci pro přesný interval.
+# Společná funkce vždy používá počet sledovaných jevů a správný podmíněný jmenovatel.
 alpha <- 0.05
 tabulka_antigen <- matrix(c(231, 1, 12, 264), nrow = 2, byrow = TRUE,
   dimnames = list(antigen = c("pozitivní", "negativní"),
-                  PCR = c("pozitivní", "negativní")))
-addmargins(tabulka_antigen)
+    PCR = c("pozitivní", "negativní")))
 cp <- function(x, n, nazev) {
   bt <- binom.test(x, n, conf.level = 1 - alpha)
-  data.frame(ukazatel = nazev, odhad = x / n, dolni = bt$conf.int[1], horni = bt$conf.int[2])
+  data.frame(ukazatel = nazev, odhad = x / n,
+    dolni = bt$conf.int[1], horni = bt$conf.int[2])
 }
-bind_rows(
-  cp(231, 243, "senzitivita antigenu"), cp(264, 265, "specificita antigenu"),
-  cp(1, 265, "falešně pozitivní výsledek"), cp(12, 243, "falešně negativní výsledek"),
-  cp(202, 205, "senzitivita antigenu, Ct ≤ 25"), cp(227, 235, "senzitivita antigenu, Ct ≤ 32"),
-  cp(3, 205, "falešná negativita u superpřenašečů")
-)
+
+# Úloha 3a: doplníme součty tabulky a popíšeme 508 vyšetřených vzorků.
+# Okrajové součty ukážou počty podle antigenu i referenční PCR klasifikace.
+addmargins(tabulka_antigen)
+cat("Z 508 vzorků bylo PCR pozitivních 243 a PCR negativních 265; antigen označil 232 vzorků pozitivně.\n")
+
+# Úloha 3b: odhadneme senzitivitu a specificitu včetně přesných 95% intervalů.
+# Jmenovatelem jsou postupně všechny PCR pozitivní a všechny PCR negativní vzorky.
+bind_rows(cp(231, 243, "senzitivita antigenu"), cp(264, 265, "specificita antigenu"))
+
+# Úloha 3c: odhadneme falešnou pozitivitu a falešnou negativitu včetně 95% intervalů.
+# Falešnou pozitivitu podmiňujeme negativní PCR a falešnou negativitu pozitivní PCR.
+bind_rows(cp(1, 265, "falešně pozitivní výsledek"), cp(12, 243, "falešně negativní výsledek"))
+
+# Úloha 3d: určíme senzitivitu antigenu v podskupinách Ct nejvýše 32 a Ct nejvýše 25.
+# V každé podskupině dělíme počtem všech PCR pozitivních osob daného Ct rozsahu.
+bind_rows(cp(227, 235, "senzitivita antigenu, Ct ≤ 32"), cp(202, 205, "senzitivita antigenu, Ct ≤ 25"))
+
+# Úloha 3e: posoudíme přenos výsledků na bezpříznakový screening.
+# Studie nepopisuje cílovou populaci, proto přenos bez údajů o výběru a prevalenci nedoložíme.
+cat("Přenos na bezpříznakový screening nelze z této tabulky doložit; potřebujeme reprezentativní výběr cílové populace.\n")
+
+# Úloha 3f: určíme pracovní vymezení skupiny označené ve zdroji jako „superpřenašeči“.
+# Zdrojový příklad tímto názvem označuje PCR pozitivní podskupinu s Ct nejvýše 25.
+cat("Pracovní vymezení ve zdroji: PCR pozitivní osoby s Ct ≤ 25.\n")
+
+# Úloha 3g: odhadneme falešnou negativitu antigenu ve skupině s Ct nejvýše 25.
+# Ze 205 osob byly falešně negativní 3; použijeme přesný 95% binomický interval.
+cp(3, 205, "falešná negativita při Ct ≤ 25")
 
 # ## Původní ze sbírky
 # ### Příklad 1.

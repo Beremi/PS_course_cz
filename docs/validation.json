@@ -1,10 +1,10 @@
 {
-  "date": "2026-09-12",
+  "date": "2026-09-13",
   "image": "sha256:11be0ff0976152bb2a7ab4d6a9bb490d56cf1187ef9e9e225759b5be14422578",
   "image_bytes": 1589864244,
   "execution": "isolated IRkernel/Python kernel per notebook; source working directory; outputs not saved",
   "notebook_count": 21,
-  "code_cells": 723,
+  "code_cells": 831,
   "structure": {
     "notebooks": 21,
     "errors": 0,
@@ -32,27 +32,27 @@
   "notebooks": [
     {
       "path": "CV1/cv_ulohy_ze_sbirky/cv1_sbirka.ipynb",
-      "sha256": "4c5bde385315e3ee15894cfa9cae5029443f74431dccf14471a3a51bbabc28b4",
+      "sha256": "3bc172d31256c1ff6d0db844f0bca461ad3f842ed87e75e2a750d5ecb89e9afb",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 21,
-      "seconds": 1.6
+      "code_cells": 30,
+      "seconds": 1.29
     },
     {
       "path": "CV1/kombinatorika.ipynb",
-      "sha256": "fe56314006af606f73ee93c91f7ffc74e15ea0f1a298230d22573bd7d6c24d85",
+      "sha256": "40abdd7adc4613499cab63fe8ac7272d636ef4097414f1c924577bc91bbe42ad",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 32,
-      "seconds": 1.93
+      "code_cells": 49,
+      "seconds": 1.89
     },
     {
       "path": "CV1/pravdepodobnost.ipynb",
-      "sha256": "e4ee0912768becc7695ac0744f287c9eb2c285f2484728052567e36d78cbd7dd",
+      "sha256": "ccd5e4aa8056ae36e4f177ecd6130c413353eed557edd8c30f26674b4a512b1e",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 28,
-      "seconds": 1.82
+      "code_cells": 42,
+      "seconds": 1.37
     },
     {
       "path": "CV1/uvod_R.ipynb",
@@ -64,11 +64,11 @@
     },
     {
       "path": "CV10/dvou_vyberove_testy.ipynb",
-      "sha256": "bfbd1e8851ef2259b000658ebcbb83807abe6b30753b44943271057900740930",
+      "sha256": "d618f950eea444c9a0e09cff3958662c913a35ef2e2b60689c364f20f5a38d67",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 51,
-      "seconds": 3.3
+      "code_cells": 58,
+      "seconds": 1.97
     },
     {
       "path": "CV11/extra.ipynb",
@@ -80,91 +80,91 @@
     },
     {
       "path": "CV11/vicevyberove_testy.ipynb",
-      "sha256": "25acf15c914f9c2afabe3652f3501e3b24312b69a7960fb55134cac0c98815d4",
-      "unverified_data_cells": [],
-      "status": "pass",
-      "code_cells": 68,
-      "seconds": 4.56
-    },
-    {
-      "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
-      "sha256": "630e866da827e8c2f9bb8c0d61d338c7c176871d0e801977cd91d73c9d1718c8",
+      "sha256": "de576ddef966f00f4f7bb2654c78253d626b29dc8e44babfecb80caf2a9b0b89",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 73,
-      "seconds": 3.7
+      "seconds": 2.76
+    },
+    {
+      "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
+      "sha256": "d589ca8b420aa8cf1b90a8614cfcfa9938d8e12d1da50d4876b696021867476a",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 79,
+      "seconds": 2.41
     },
     {
       "path": "CV2/DNV.ipynb",
-      "sha256": "2de5ed8beb2c1c5b3e344e420e29e178498aa9d1371e123038de5c64041692cb",
+      "sha256": "e0915b7bfbb26bc14d2dd55d124c357e167f1d75a5cb1602f2867129d1839e26",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 39,
-      "seconds": 2.31
+      "code_cells": 20,
+      "seconds": 1.56
     },
     {
       "path": "CV3/vybrana_rozd_DNV.ipynb",
-      "sha256": "e91e697972ad971c2b838e343615e754f029e698d0a461d0e4e492deaf4a7a80",
-      "unverified_data_cells": [],
-      "status": "pass",
-      "code_cells": 37,
-      "seconds": 2.4
-    },
-    {
-      "path": "CV4/SNV.ipynb",
-      "sha256": "2f8c97f2bce43ac18ed4c8e5f01a3ad0ce776131a7176e0c6bc5510446e7e06a",
-      "unverified_data_cells": [],
-      "status": "pass",
-      "code_cells": 32,
-      "seconds": 2.44
-    },
-    {
-      "path": "CV5/nahodny_vektor.ipynb",
-      "sha256": "2b03b8a272be19e7525de5eef6765a19ca217f28047d23dc51a0de4c3b5b8b26",
-      "unverified_data_cells": [],
-      "status": "pass",
-      "code_cells": 7,
-      "seconds": 1.47
-    },
-    {
-      "path": "CV5/vybrana_rozd_SNV.ipynb",
-      "sha256": "1ad01e95d570f26746eccf87ef18061626c688489fa284b6d1c6f27c9e919f53",
+      "sha256": "9d9f1f785b640490579abf49827872c6a0c6f8897699147d45a8d88d06d54f68",
       "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 43,
-      "seconds": 2.98
+      "seconds": 1.67
+    },
+    {
+      "path": "CV4/SNV.ipynb",
+      "sha256": "f4154e2ba52d34f7c26c9f8cc789ce1793961726f410a35ff3b905b2f17b442a",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 25,
+      "seconds": 1.84
+    },
+    {
+      "path": "CV5/nahodny_vektor.ipynb",
+      "sha256": "9bf3d8af845cc6677b701c797fc0ca73297bd5442e3fa6b16948b23a58c7d46b",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 8,
+      "seconds": 1.09
+    },
+    {
+      "path": "CV5/vybrana_rozd_SNV.ipynb",
+      "sha256": "5e59a87ac7d42586c8383e7a428c118e3dfb64087d01e9c249eb2361dd35b657",
+      "unverified_data_cells": [],
+      "status": "pass",
+      "code_cells": 56,
+      "seconds": 2.1
     },
     {
       "path": "CV6/exploracni_analyza.ipynb",
-      "sha256": "df59f5b8dfc9f0deb8016d780bed5c4b9709df47e9cad47c4d295fd8c9da42be",
+      "sha256": "aaa888ce8d6072411dd7e515bac6d1c18da0747f28a162bb702a5b7523c5549c",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 90,
-      "seconds": 8.17
+      "code_cells": 107,
+      "seconds": 6.11
     },
     {
       "path": "CV7/vyberove_charakteristiky.ipynb",
-      "sha256": "1796d34f7ec3cf28f9b89ad439d08d845f3b24329397430ec73eb5cb028ff53a",
+      "sha256": "baf2b5e08c1d940d8ed13c5d29ae085bb0d3b416ca41261178b7fa9a7e0655da",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 35,
-      "seconds": 2.39
+      "code_cells": 47,
+      "seconds": 1.7
     },
     {
       "path": "CV8/uvod_do_teorie_odhadu.ipynb",
-      "sha256": "48cb6beb1dc2f2b92458cdf8afd68e33d53db9c25d0eda6a0a80e386c5105520",
+      "sha256": "f937de1e09760739548b24e5cce84e243a608222330d58c3cfd871ed03b631cc",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 66,
-      "seconds": 4.25
+      "code_cells": 78,
+      "seconds": 2.65
     },
     {
       "path": "CV9/testovani_hypotez.ipynb",
-      "sha256": "e56a355657f0bc2468964f6bef82e6ff2fc340158b5553473c21139192ca5689",
+      "sha256": "4c972de760939314bae50f02a2b70db02f02d5af7791413e8992433196a08142",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 50,
-      "seconds": 2.51
+      "code_cells": 58,
+      "seconds": 1.84
     },
     {
       "path": "support_files/gen_dat_souboru.ipynb",
@@ -192,11 +192,11 @@
     },
     {
       "path": "zkouska_ukazka/raw_reseni.ipynb",
-      "sha256": "7777c35a663462da284b549b18143f6cb17f866c3c4e34c9fbdb132e341d0539",
+      "sha256": "f76da654ded0f88157230f07cd4030c0bd3ded94472b8122f073a944202a59af",
       "unverified_data_cells": [],
       "status": "pass",
-      "code_cells": 11,
-      "seconds": 1.83
+      "code_cells": 18,
+      "seconds": 1.45
     }
   ],
   "display_followup": {
@@ -212,5 +212,33 @@
     "date": "2026-09-13",
     "scope": "Attribution and source-map links updated in 13 notebooks. Code unchanged except CV1/kombinatorika.",
     "verification": "All combinatorics code-cell outputs identical before/after in isolated kernels; 13 clean notebook schemas valid; R exports synchronized. Other numerical execution results retained because code is unchanged."
+  },
+  "subquestions_followup": {
+    "date": "2026-09-13",
+    "reviewed_notebooks": 21,
+    "changed_notebooks": 16,
+    "executed_notebooks": 17,
+    "structure": {
+      "notebooks": 21,
+      "errors": 0,
+      "warnings": 0,
+      "packages": [
+        "BSDA",
+        "EnvStats",
+        "binom",
+        "dplyr",
+        "ggplot2",
+        "moments",
+        "nortest",
+        "openxlsx",
+        "readxl",
+        "rstatix",
+        "writexl"
+      ]
+    },
+    "r_exports": "17 parsed; all synchronized",
+    "numerical_checks": "CV2/CV5 independent reference cases passed. Probability comparisons tolerance 1e-12; 11 statistics checks passed at 1e-10 for exact references and 5e-4 for rounded published values.",
+    "review": "docs/subquestion-review.md",
+    "saved_outputs": "Untouched user outputs preserved in worktree; committed source copies are clean."
   }
 }

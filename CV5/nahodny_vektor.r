@@ -52,6 +52,9 @@ pravdepodobnosti <- matrix(c(
   0.03, 0,    0.06,
   0.25, 0.05, 0.01
 ), nrow = 4, byrow = TRUE, dimnames = list(y, x))
+
+# a) Zadání: dopočítejte chybějící sdruženou pravděpodobnost.
+# Řešení: Chybějící hmotnost je doplněk součtu všech známých buněk tabulky do jedné.
 # Buňka je opakovatelná: chybějící pozici před dopočtem vyloučíme.
 pravdepodobnosti["3", "5"] <- 1 - sum(pravdepodobnosti[-3, ]) -
   sum(pravdepodobnosti[3, -2])
@@ -63,6 +66,8 @@ sum(pravdepodobnosti)
 # Pro libovolné meze sečteme pravděpodobnosti v odpovídajících řádcích a sloupcích. V prvním
 # argumentu je mez pro Y.
 
+# b) Zadání: určete sdruženou distribuční funkci.
+# Řešení: Pro každou dvojici mezí sečteme hmotnosti v odpovídajícím levém dolním obdélníku.
 distribucni_funkce <- function(mez_y, mez_x) {
   sum(pravdepodobnosti[y <= mez_y, x <= mez_x, drop = FALSE])
 }
@@ -81,6 +86,8 @@ hladiny
 
 # ### c) Marginální rozdělení
 
+# c) Zadání: určete marginální rozdělení X a Y.
+# Řešení: Sečteme sdružené hmotnosti přes řádky a sloupce a kumulujeme je.
 p_x <- colSums(pravdepodobnosti)
 p_y <- rowSums(pravdepodobnosti)
 data.frame(x, p_x, distribucni_funkce = cumsum(p_x))
@@ -90,6 +97,8 @@ data.frame(y, p_y, distribucni_funkce = cumsum(p_y))
 #
 # Určíme $P(Y>2{,}1\mid X<5{,}3)$, $P(X=5\mid Y=1)$ a obě celé podmíněné tabulky.
 
+# d) Zadání: určete zadané podmíněné pravděpodobnosti a obě podmíněná rozdělení.
+# Řešení: Každý řádek či sloupec vydělíme kladnou marginální pravděpodobností podmínky.
 sum(pravdepodobnosti[y > 2.1, x < 5.3]) / sum(pravdepodobnosti[, x < 5.3])
 pravdepodobnosti["1", "5"] / p_y["1"]
 p_x_podminene_y <- pravdepodobnosti
@@ -107,6 +116,8 @@ colSums(p_y_podminene_x)
 
 # ### e) Střední hodnoty a rozptyly
 
+# e) Zadání: určete střední hodnoty a rozptyly X a Y.
+# Řešení: Použijeme první a druhé momenty obou marginálních rozdělení.
 stredni_hodnota_x <- sum(x * p_x)
 stredni_hodnota_y <- sum(y * p_y)
 rozptyl_x <- sum(x^2 * p_x) - stredni_hodnota_x^2
@@ -118,6 +129,8 @@ c(
 
 # ### f) Podmíněná střední hodnota
 
+# f) Zadání: určete E(X | Y = 2).
+# Řešení: Hodnoty X vážíme podmíněnými pravděpodobnostmi v řádku Y = 2.
 sum(x * p_x_podminene_y["2", ])
 
 # ### g) Kovariance a korelace
@@ -125,6 +138,8 @@ sum(x * p_x_podminene_y["2", ])
 # Vypočteme E(XY) a odečteme součin středních hodnot. Korelace je kovariance dělená součinem
 # kladných směrodatných odchylek.
 
+# g) Zadání: určete kovarianci a korelaci X a Y.
+# Řešení: Nejprve spočteme E(XY), odečteme E(X)E(Y) a standardizujeme směrodatnými odchylkami.
 stredni_hodnota_xy <- 0
 for (i in seq_along(y)) {
   for (j in seq_along(x)) {

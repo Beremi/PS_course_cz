@@ -275,35 +275,57 @@ prop.test(
 # oboustranně se neliší ($p\doteq0{,}194$), jednostranné srovnání Windows > Linux je na hranici 10%
 # hladiny ($p\doteq0{,}097$).
 
+# Příprava k úloze 1: načteme hráče, vypočteme nárůst a vytvoříme dva nezávislé výběry.
+# Stejné skupiny Linux a Windows použijeme ve všech dílčích otázkách.
 hraci <- readxl::read_excel("data/data_dvouvyberove.xlsx", sheet = "hraci") %>%
   mutate(narust = odehrane_hod_2019 - odehrane_hod_2018) %>%
   filter(system %in% c("Linux", "WIN"))
-by(
-  hraci$narust,
-  hraci$system,
-  function(x) {
-    t.test(x,
-      mu = 0,
-      alternative = "greater",
-      conf.level = .90
-    )
-  }
-)
 narust_linux <- filter(hraci, system == "Linux")$narust
 narust_windows <- filter(hraci, system == "WIN")$narust
-t.test(narust_linux, narust_windows, alternative = "two.sided", conf.level = .90)
-t.test(narust_windows, narust_linux, alternative = "greater", conf.level = .90)
-uspechy <- hraci %>%
-  group_by(system) %>%
-  summarise(x = sum(narust > 10), n = n(), .groups = "drop")
-uspechy %>% mutate(podil = x / n)
-for (i in seq_len(nrow(uspechy))) {
-  print(uspechy$system[i])
-  print(binom.test(uspechy$x[i], uspechy$n[i], conf.level = 0.90))
-}
-prop.test(uspechy$x, uspechy$n, correct = FALSE, conf.level = .90)
 
-mean(narust_linux) - mean(narust_windows) # Bodový odhad rozdílu průměrů.
+# Úloha 1a: pro Linux a Windows určíme 90% dolní interval středního nárůstu.
+# Pro každou skupinu použijeme jednovýběrový t-interval s alternativou kladného nárůstu.
+bind_rows(lapply(split(hraci$narust, hraci$system), function(hodnoty) {
+  interval <- t.test(hodnoty, alternative = "greater", conf.level = 0.90)$conf.int
+  data.frame(prumer = mean(hodnoty), dolni = interval[1], horni = interval[2])
+}), .id = "system")
+
+# Úloha 1b: intervalem i testem posoudíme kladný střední nárůst v každém systému.
+# Z t-testů vypíšeme odhad, dolní mez a p-hodnotu pro H0: mu = 0 proti HA: mu > 0.
+bind_rows(lapply(split(hraci$narust, hraci$system), function(hodnoty) {
+  test <- t.test(hodnoty, mu = 0, alternative = "greater", conf.level = 0.90)
+  data.frame(prumer = unname(test$estimate), dolni = test$conf.int[1],
+    statistika = unname(test$statistic), p_hodnota = test$p.value)
+}), .id = "system")
+
+# Úloha 1c: určíme 90% oboustranný interval rozdílu průměrných nárůstů Linux minus Windows.
+# Welchův interval nevyžaduje shodné rozptyly obou nezávislých skupin.
+test_linux_windows <- t.test(narust_linux, narust_windows,
+  alternative = "two.sided", conf.level = 0.90)
+c(odhad_linux_minus_windows = mean(narust_linux) - mean(narust_windows),
+  dolni = test_linux_windows$conf.int[1], horni = test_linux_windows$conf.int[2])
+
+# Úloha 1d: otestujeme H0 o nulovém rozdílu průměrných nárůstů proti oboustranné alternativě.
+# Použijeme stejný Welchův model jako u intervalu a oddělíme jeho testový výstup.
+test_linux_windows[c("statistic", "parameter", "p.value", "estimate")]
+
+# Úloha 1e: otestujeme, zda je střední nárůst Windows větší než střední nárůst Linuxu.
+# Pořadí argumentů Windows minus Linux zajistí správný směr alternativy „greater“.
+t.test(narust_windows, narust_linux, alternative = "greater", conf.level = 0.90)
+
+# Úloha 1f: odhadneme pravděpodobnost nárůstu nad 10 hodin a přesný 90% interval pro oba systémy.
+# Úspěchy počítáme v každé skupině zvlášť a použijeme Clopperův–Pearsonův interval.
+uspechy <- hraci %>% group_by(system) %>%
+  summarise(x = sum(narust > 10), n = n(), .groups = "drop")
+bind_rows(lapply(seq_len(nrow(uspechy)), function(i) {
+  test <- binom.test(uspechy$x[i], uspechy$n[i], conf.level = 0.90)
+  data.frame(system = uspechy$system[i], x = uspechy$x[i], n = uspechy$n[i],
+    podil = uspechy$x[i] / uspechy$n[i], dolni = test$conf.int[1], horni = test$conf.int[2])
+}))
+
+# Úloha 1g: otestujeme shodu pravděpodobností nárůstu nad 10 hodin mezi systémy.
+# Dvouvýběrový test podílů používá stejné úspěchy a rozsahy jako předchozí intervaly.
+prop.test(uspechy$x, uspechy$n, correct = FALSE, conf.level = 0.90)
 
 # ### Úloha 2 — Výsledek rehabilitace
 #
@@ -316,16 +338,20 @@ mean(narust_linux) - mean(narust_windows) # Bodový odhad rozdílu průměrů.
 # průkazně nižší počáteční skóre ($p<10^{-5}$); průměrný párový nárůst je 10,75 bodu a je průkazně
 # kladný ($p<10^{-7}$).
 
+# Příprava k úloze 2: načteme pacienty a oddělíme počáteční skóre nezávislých skupin A a B.
+# Párovou část ponecháme v pořadí řádků, protože před a po patří stejnému pacientovi.
 pacienti <- readxl::read_excel("data/data_dvouvyberove.xlsx", sheet = "pacienti")
-A <- filter(pacienti, skupina == "A")$pred_rehab
-B <- filter(pacienti, skupina == "B")$pred_rehab
-t.test(A, B, alternative = "less", conf.level = .95)
-t.test(pacienti$po_rehab,
-  pacienti$pred_rehab,
-  paired = TRUE,
-  alternative = "greater",
-  conf.level = .95
-)
+skore_a <- filter(pacienti, skupina == "A")$pred_rehab
+skore_b <- filter(pacienti, skupina == "B")$pred_rehab
+
+# Úloha 2a: testem a intervalem ověříme, zda skupina A měla před rehabilitací nižší skóre než B.
+# Jde o dva nezávislé výběry; Welchův t-test použijeme s alternativou A minus B < 0.
+t.test(skore_a, skore_b, alternative = "less", conf.level = 0.95)
+
+# Úloha 2b: u všech 60 párů ověříme, zda skóre po rehabilitaci vzrostlo.
+# Párový t-test pracuje s rozdíly po minus před a testuje jejich kladný průměr.
+t.test(pacienti$po_rehab, pacienti$pred_rehab, paired = TRUE,
+  alternative = "greater", conf.level = 0.95)
 
 # ## Původní ze sbírky
 # ### Příklad 1.
@@ -575,62 +601,26 @@ t.test(osmolalita$narust_bez, mu = 0, alternative = "greater")
 # ### a)
 # Otestujte tvrzení firmy MM čistým testem významnosti.
 
-x_MM <- 14
-n_MM <- 200
-p_MM <- x_MM / n_MM
-p_MM
+# Příprava k příkladu 4: zapíšeme počty vadných součástek a rozsahy výběrů obou výrobců.
+# Podíly a očekávané četnosti připravíme společně pro test i interval rozdílu.
+x_mm <- 14
+n_mm <- 200
+x_pp <- 10
+n_pp <- 100
+data.frame(vyrobce = c("MM", "PP"), vadne = c(x_mm, x_pp), n = c(n_mm, n_pp),
+  podil = c(x_mm / n_mm, x_pp / n_pp))
 
-x_PP <- 10
-n_PP <- 100
-p_PP <- x_PP / n_PP
-p_PP
-
-# Ověření předpokladů
-9 / (p_MM * (1 - p_MM))
-9 / (p_PP * (1 - p_PP))
-
-# Jednotky v obou firemních výběrech musejí být nezávislé. Pokud jde o výběr bez vracení z konečné
-# produkce, podíl výběru z populace má být malý; tuto podmínku nelze z uvedených četností ověřit.
-# Pro $n_{MM}=200$ a $n_{PP}=100$ odpovídá orientační pětiprocentní hranice populacím alespoň 4 000
-# a 2 000 součástek.
-
-# Pearsonův X2 test
-# H0: pi_PP = pi_MM
-# Ha: pi_PP > pi_MM
-
-prop.test(
-  x = c(x_PP, x_MM), n = c(n_PP, n_MM), alternative = "greater",
-  conf.level = 0.95
-)
-
-# Vzhledem k p-hodnotě > hl. významnosti 0.05 nezamítáme H0 - tedy předpokl.
-# shodné chybovosti. Nelze tedy říci, že firma MM má kvalitnější produkci.
-
-# Pearsonův X2 test
-# H0: pi_PP = pi_MM
-# Ha: pi_PP != pi_MM
-
-prop.test(
-  x = c(x_PP, x_MM), n = c(n_PP, n_MM), alternative = "two.sided",
-  conf.level = 0.95
-)
+# Příklad 4a: čistým testem ověříme tvrzení, že MM má nižší podíl vadných výrobků než PP.
+# Testujeme H0: p_PP = p_MM proti HA: p_PP > p_MM a kontrolujeme očekávané četnosti.
+test_pp_mm <- prop.test(x = c(x_pp, x_mm), n = c(n_pp, n_mm),
+  alternative = "greater", conf.level = 0.95)
+test_pp_mm$expected
+test_pp_mm[c("statistic", "parameter", "p.value", "estimate")]
 
 # ### b)
 # Otestujte tvrzení firmy MM prostřednictvím intervalového odhadu na hladině významnosti 0,05.
 
-# Jednostranný interval pro rozdíl p_PP - p_MM odpovídající testu výše
-test_pp_mm <- prop.test(
-  x = c(
-    x_PP,
-    x_MM
-  ),
-  n = c(
-    n_PP,
-    n_MM
-  ),
-  alternative = "greater",
-  conf.level = .95
-)
+# Příklad 4b: tvrzení MM posoudíme jednostranným 95% intervalem rozdílu p_PP minus p_MM.
+# Kladná dolní mez ve směru alternativy by podpořila nižší vadnost MM.
 test_pp_mm$estimate
 test_pp_mm$conf.int
-# Závěr vyvozujeme z intervalu a p-hodnoty ve výstupu, nikoli z předem zapsaných čísel.

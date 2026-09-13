@@ -1,6 +1,7 @@
 """Numerical regression checks against independently worked course examples."""
 from pathlib import Path
 import nbformat
+import re
 from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,10 +28,18 @@ for name, code_anchor, assertions in cases:
     path = ROOT / name
     notebook = nbformat.read(path, as_version=4)
     if code_anchor:
-        selected = [c for c in notebook.cells if c.cell_type == 'code' and code_anchor in c.source]
-        if len(selected) != 1:
+        matches = [i for i, cell in enumerate(notebook.cells)
+                   if cell.cell_type == 'code' and code_anchor in cell.source]
+        if len(matches) != 1:
             raise ValueError(f'{name}: numerical example anchor is not unique')
-        notebook.cells = selected
+        # A solution may span one cell per subquestion. Include its preparation
+        # and all parts up to the next exercise, together with earlier setup.
+        start = matches[0]
+        end = next((i for i in range(start + 1, len(notebook.cells))
+                    if notebook.cells[i].cell_type == 'markdown'
+                    and re.search(r'^#{1,3} ', notebook.cells[i].source, re.MULTILINE)),
+                   len(notebook.cells))
+        notebook.cells = [c for c in notebook.cells[:end] if c.cell_type == 'code']
     notebook.cells.append(nbformat.v4.new_code_cell(assertions))
     NotebookClient(notebook, kernel_name='ir', timeout=60,
                    resources={'metadata': {'path': str(path.parent)}}).execute()

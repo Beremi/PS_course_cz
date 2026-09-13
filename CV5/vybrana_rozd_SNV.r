@@ -180,7 +180,16 @@ qnorm(p, mean = mu, sd = sigma)
 # **Postup řešení.** Doba čekání má rovnoměrné rozdělení na intervalu 0 až 30 minut; pravděpodobnost
 # je poměr délek 25/30.
 
+# a) Zadání: určete a nakreslete hustotu a distribuční funkci rovnoměrné čekací doby.
+# Řešení: Čekání modelujeme rovnoměrným rozdělením na intervalu 0 až 30 minut.
 x <- seq(-2, 32, length.out = 400)
+par(bg = "white")
+plot(x, dunif(x, 0, 30), type = "l", xlab = "Čekání [min]", ylab = "f(x)")
+plot(x, punif(x, 0, 30), type = "l", xlab = "Čekání [min]", ylab = "F(x)")
+
+# b) Zadání: určete pravděpodobnost čekání delšího než pět minut a vyznačte ji.
+# Řešení: Použijeme pravý ocas rovnoměrného rozdělení a vybarvíme interval od 5 do 30 minut.
+par(bg = "white")
 plot(x, dunif(x, 0, 30), type = "l", xlab = "Čekání [min]", ylab = "f(x)")
 polygon(c(5, 5, 30, 30), c(0, 1 / 30, 1 / 30, 0), col = "grey85")
 plot(x, punif(x, 0, 30), type = "l", xlab = "Čekání [min]", ylab = "F(x)")
@@ -205,15 +214,34 @@ punif(5, 0, 30, lower.tail = FALSE)
 # **Postup řešení.** Procenta získáme vynásobením pravděpodobností stem. 90% kvantil překročí
 # desetina modelové populace, pod dolním a horním kvartilem leží 25 % a 75 % délek.
 
+# a) Zadání: nakreslete hustotu délky těhotenství.
+# Řešení: Použijeme normální hustotu se zadaným průměrem 266 a odchylkou 16 dní.
 x <- seq(210, 325, length.out = 400)
+par(bg = "white")
 plot(x, dnorm(x, 266, 16), type = "l", xlab = "Délka [dny]", ylab = "f(x)")
-vybrana_x <- seq(250, 282, length.out = 100)
-polygon(c(250, vybrana_x, 282), c(0, dnorm(vybrana_x, 266, 16), 0), col = "grey85")
-kvantil_90 <- qnorm(0.9, 266, 16)
-abline(v = kvantil_90, lty = 2)
+
+# b) Zadání: určete procento délek nejvýše 246 dní.
+# Řešení: Distribuční funkci v bodě 246 převedeme na procenta.
 100 * pnorm(246, 266, 16)
+
+# c) Zadání: určete procento délek 250 až 282 dní a vyznačte je.
+# Řešení: Odečteme distribuční hodnoty na koncích a vybarvíme příslušnou plochu pod hustotou.
+vybrana_x <- seq(250, 282, length.out = 100)
+par(bg = "white")
+plot(x, dnorm(x, 266, 16), type = "l", xlab = "Délka [dny]", ylab = "f(x)")
+polygon(c(250, vybrana_x, 282), c(0, dnorm(vybrana_x, 266, 16), 0), col = "grey85")
 100 * (pnorm(282, 266, 16) - pnorm(250, 266, 16))
+
+# d) Zadání: určete délku překročenou pouze u 10 procent a vyznačte ji.
+# Řešení: Jde o 90% kvantil normálního rozdělení.
+kvantil_90 <- qnorm(0.9, 266, 16)
+par(bg = "white")
+plot(x, dnorm(x, 266, 16), type = "l", xlab = "Délka [dny]", ylab = "f(x)")
+abline(v = kvantil_90, lty = 2)
 kvantil_90
+
+# e) Zadání: určete dolní a horní kvartil délky těhotenství.
+# Řešení: Vyhodnotíme 25% a 75% kvantil normálního modelu.
 qnorm(c(0.25, 0.75), 266, 16)
 
 # ### 3. Délka remise
@@ -234,15 +262,35 @@ qnorm(c(0.25, 0.75), 266, 16)
 # **Postup řešení.** Intenzita je 1/12 za měsíc. Medián rozděluje modelové doby na dvě poloviny a je
 # menší než průměr: exponenciální rozdělení má dlouhý pravý ocas.
 
+# a) Zadání: nakreslete hustotu a distribuční funkci délky remise.
+# Řešení: Střední doba 12 měsíců odpovídá exponenciální intenzitě 1/12 za měsíc.
 intenzita <- 1 / 12
 x <- seq(0, 72, length.out = 400)
+par(bg = "white")
 plot(x, dexp(x, intenzita), type = "l", xlab = "Doba [měsíce]", ylab = "f(x)")
+plot(x, pexp(x, intenzita), type = "l", xlab = "Doba [měsíce]", ylab = "F(x)")
+
+# b) Zadání: určete medián délky remise.
+# Řešení: Medián je 50% kvantil exponenciálního rozdělení.
+qexp(0.5, intenzita)
+
+# c) Zadání: porovnejte medián se střední hodnotou.
+# Řešení: Vypíšeme obě hodnoty; pravý ocas exponenciálního rozdělení zvyšuje průměr nad medián.
+c(prumer = 12, median = qexp(0.5, intenzita))
+
+# d) Zadání: určete dobu překročenou pouze u 10 procent remisí.
+# Řešení: Hledaná mez je 90% kvantil.
+qexp(0.9, intenzita)
+
+# e) Zadání: určete pravděpodobnost alespoň dvou let a vyznačte ji.
+# Řešení: Vyhodnotíme pravý ocas od 24 měsíců a vyznačíme jej v hustotě i distribuční funkci.
 vybrana_x <- seq(24, 72, length.out = 200)
+par(bg = "white")
+plot(x, dexp(x, intenzita), type = "l", xlab = "Doba [měsíce]", ylab = "f(x)")
 polygon(c(24, vybrana_x, 72), c(0, dexp(vybrana_x, intenzita), 0), col = "grey85")
 # Ocas pokračuje i za pravý okraj grafu.
 plot(x, pexp(x, intenzita), type = "l", xlab = "Doba [měsíce]", ylab = "F(x)")
 segments(24, pexp(24, intenzita), 24, 1, lwd = 2)
-c(prumer = 12, median = qexp(0.5, intenzita), kvantil_90 = qexp(0.9, intenzita))
 pexp(24, intenzita, lower.tail = FALSE)
 
 # ### 4. Rychlost větru
@@ -261,14 +309,29 @@ pexp(24, intenzita, lower.tail = FALSE)
 # **Postup řešení.** V posledním bodě počítáme podmíněnou pravděpodobnost; čitatel odpovídá
 # intervalu 12,0–13,8 a jmenovatel 10,8–13,8.
 
+# a) Zadání: nakreslete hustotu a distribuční funkci rychlosti větru.
+# Řešení: Použijeme Weibullovo rozdělení s tvarem 2 a měřítkem 7 m/s.
 x <- seq(0, 25, length.out = 400)
+par(bg = "white")
 plot(x, dweibull(x, shape = 2, scale = 7), type = "l", xlab = "Rychlost [m/s]", ylab = "f(x)")
+plot(x, pweibull(x, 2, 7), type = "l", xlab = "Rychlost [m/s]", ylab = "F(x)")
+
+# b) Zadání: určete pravděpodobnost překročení 9 m/s a vyznačte ji.
+# Řešení: Použijeme pravý Weibullův ocas a vybarvíme oblast nad 9 m/s.
 vybrana_x <- seq(9, 25, length.out = 200)
+par(bg = "white")
+plot(x, dweibull(x, shape = 2, scale = 7), type = "l", xlab = "Rychlost [m/s]", ylab = "f(x)")
 polygon(c(9, vybrana_x, 25), c(0, dweibull(vybrana_x, 2, 7), 0), col = "grey85")
 plot(x, pweibull(x, 2, 7), type = "l", xlab = "Rychlost [m/s]", ylab = "F(x)")
 segments(9, pweibull(9, 2, 7), 9, 1, lwd = 2)
 pweibull(9, 2, 7, lower.tail = FALSE)
+
+# c) Zadání: určete pravděpodobnost rychlosti od 8,0 do 10,7 m/s.
+# Řešení: Odečteme Weibullovy distribuční hodnoty na koncích intervalu.
 pweibull(10.7, 2, 7) - pweibull(8, 2, 7)
+
+# d) Zadání: při rychlosti 10,8 až 13,8 m/s určete šanci překročení 12,0 m/s.
+# Řešení: Pravděpodobnost průniku 12,0 až 13,8 vydělíme pravděpodobností podmínky 10,8 až 13,8.
 (pweibull(13.8, 2, 7) - pweibull(12, 2, 7)) /
   (pweibull(13.8, 2, 7) - pweibull(10.8, 2, 7))
 
@@ -294,13 +357,27 @@ pweibull(10.7, 2, 7) - pweibull(8, 2, 7)
 #
 # - **e)** „větší než 3 mm“ znamená $X>3$; prvních čtyři měření musí být neúspěšná.
 
+# a) Zadání: nakreslete hustotu chyby měření.
+# Řešení: Použijeme normální hustotu s nulovou střední hodnotou a odchylkou 3 mm.
 x <- seq(-12, 12, length.out = 400)
+par(bg = "white")
+plot(x, dnorm(x, 0, 3), type = "l", xlab = "Chyba [mm]", ylab = "f(x)")
+
+# b) Zadání: určete P(0 < X < 2,4).
+# Řešení: Odečteme distribuční hodnotu v nule od hodnoty v 2,4 mm.
+pnorm(2.4, 0, 3) - pnorm(0, 0, 3)
+
+# c) Zadání: určete 80% mez absolutní chyby a vyznačte ji.
+# Řešení: Symetrický centrální interval 80 procent končí v 90% kvantilu podepsané chyby.
 mez_absolutni <- qnorm(0.9, mean = 0, sd = 3)
+par(bg = "white")
 plot(x, dnorm(x, 0, 3), type = "l", xlab = "Chyba [mm]", ylab = "f(x)")
 abline(v = c(-mez_absolutni, mez_absolutni), lty = 2)
-pnorm(2.4, 0, 3) - pnorm(0, 0, 3)
 mez_absolutni
-qnorm(0.8, 0, 3) # kvantil podepsané chyby
+qnorm(0.8, 0, 3) # Pro srovnání 80% kvantil podepsané chyby.
+
+# e) Zadání: určete pravděpodobnost alespoň pěti měření do prvního zjištění chyby X > 3 mm.
+# Řešení: První čtyři nezávislá měření musejí mít X nejvýše 3 mm.
 pravdepodobnost_uspechu <- pnorm(3, 0, 3, lower.tail = FALSE)
 (1 - pravdepodobnost_uspechu)^4
 
@@ -334,18 +411,24 @@ lambda <- 1 / 30000
 # **a)**
 # pravděpodobnost, že součástka nevydrží více než 2 000 hodin,
 
+# a) Zadání: určete pravděpodobnost životnosti nejvýše 2000 hodin.
+# Řešení: Vyhodnotíme distribuční funkci exponenciální životnosti.
 # a) P(X<2000)=F(2000)
 pexp(2000, lambda)
 
 # **b)**
 # pravděpodobnost, že součástka vydrží více než 35 000 hodin,
 
+# b) Zadání: určete pravděpodobnost životnosti nad 35000 hodin.
+# Řešení: Použijeme pravý ocas exponenciálního rozdělení.
 # b) P(X>35000)=1-F(35000)
 1 - pexp(35000, lambda)
 
 # **c)**
 #  dobu, do níž se porouchá 95 % součástek.
 
+# c) Zadání: určete dobu, do níž se porouchá 95 procent součástek.
+# Řešení: Jde o 95% kvantil exponenciální životnosti.
 # c) P(X<t)=0,95 -> F(t)=0,95 -> t… 95% kvantil
 qexp(0.95, lambda)
 
@@ -368,6 +451,8 @@ qexp(0.01, lambda)
 # Předpokládáme nezávislé chyby jednotlivých měření. Tato úloha odpovídá podotázce 5d v nových
 # podkladech a není tam opakována.
 
+# d) Zadání: určete pravděpodobnost alespoň jedné chyby v intervalu (0; 2,4) při třech měřeních.
+# Řešení: Nejprve určíme pravděpodobnost intervalu pro jedno normální měření a pak použijeme doplněk k nule úspěchů ve třech nezávislých měřeních.
 # Y… velikost chyby měření (mm)
 # Y ~ N(mu = 0,sigma = 3)
 
@@ -377,7 +462,6 @@ sigma <- 3
 # pravdepodobnost_intervalu… pravd., že chyba měření bude v int. 0,0-2,4 mm
 pravdepodobnost_intervalu <- pnorm(2.4, mean = mu, sd = sigma) - pnorm(0, mean = mu, sd = sigma)
 pravdepodobnost_intervalu
-
 # X … počet chyb měření v int. 0 mm -2,4 mm ve 3 měř.
 # X ~ Bi(n = 3,p = pravdepodobnost_intervalu)
 n <- 3
@@ -394,6 +478,8 @@ p <- pravdepodobnost_intervalu
 # **a)** se nikdo nepřihlásí během 14:30 - 14:36,
 # Předpokládáme homogenní Poissonův proces přihlášení.
 
+# a) Zadání: určete pravděpodobnost nulového přihlášení během šesti minut.
+# Řešení: Hodinovou intenzitu převedeme na šest minut a vyhodnotíme Poissonovu hmotnost v nule.
 # X … počet uživatelů přihlášených za 6 minut
 # X ~ Po(lt = 2.5)
 
@@ -407,6 +493,8 @@ dpois(0, lt)
 # **b)**
 # do dalšího přihlášení uběhnou 2-3 minuty.
 
+# b) Zadání: určete pravděpodobnost čekání dvě až tři minuty.
+# Řešení: Odečteme exponenciální distribuční hodnoty na koncích intervalu.
 # Y … doba do dalšího přihlášení
 # Y ~ Exp(lambda = 25/60), kde E(X)=1/lambda
 lambda <- 25 / 60
@@ -418,6 +506,8 @@ pexp(3, lambda) - pexp(2, lambda)
 # Určete maximální délku časového intervalu tak, aby pravděpodobnost, že se nikdo nepřihlásí byla
 # alespoň 0,90.
 
+# c) Zadání: určete nejdelší interval s alespoň 90% šancí nulového přihlášení.
+# Řešení: Čekání na první přihlášení musí překročit interval; hledáme 10% kvantil a převedeme jej na sekundy.
 # P(Y>t)=0,90 -> 1-F(t)=0,90 -> F(t)=0,10 -> t…10% kv.
 
 qexp(0.10, lambda) * 60
@@ -429,6 +519,8 @@ qexp(0.10, lambda) * 60
 # **a)**
 # $P(\mu − 2\sigma < X < \mu + 2\sigma)$,
 
+# a) Zadání: určete pravděpodobnost pásma dvě směrodatné odchylky kolem průměru.
+# Řešení: Standardizací převedeme úlohu na interval (-2,2) standardního normálního rozdělení.
 # P(µ − 2σ < X < µ + 2σ) = F_X(µ + 2σ) - F_X(µ - 2σ)
 # Z = (X - µ)/σ ~N(0,1)
 # P(µ − 2σ < X < µ + 2σ) = P(-2 < Z < 2) = F_Z(2) - F_Z(-2)
@@ -438,13 +530,14 @@ pnorm(2, mean = 0, sd = 1) - pnorm(-2, mean = 0, sd = 1)
 # **b)**
 # nejmenší $k \in  \mathbb{Z}$, tak, aby $P(\mu − k\sigma < X < \mu + k\sigma) > 0.99$.
 
+# b) Zadání: určete nejmenší celé k pro centrální pravděpodobnost nad 0,99.
+# Řešení: Nejprve najdeme spojitou mez kvantilem a potom ověříme celočíselné kandidáty.
 # normální rozdělení je symetrické
 # P(µ − kσ < X < µ + kσ) = P(-k < Z < k) = F_Z(k) - F_Z(-k) = 2F_Z(k) - 1 = 0.99
 # F_Z(k) = 0.995
 
 k <- qnorm(0.995, mean = 0, sd = 1)
 k
-
 for (k in 1:5) {
   p <- pnorm(k, mean = 0, sd = 1) - pnorm(-k, mean = 0, sd = 1)
   print(paste0(k, ":", p))
@@ -464,18 +557,24 @@ b <- 20
 # **a)**
 # nebudete na začátek filmu čekat víc než 5 minut,
 
+# a) Zadání: určete pravděpodobnost čekání nejvýše pět minut.
+# Řešení: Vyhodnotíme distribuční funkci rovnoměrného čekání.
 # P(X<5)
 punif(5, a, b)
 
 # **b)**
 # budete čekat mezi 5 a 10 minutami,
 
+# b) Zadání: určete pravděpodobnost čekání pět až deset minut.
+# Řešení: Odečteme distribuční hodnoty na koncích intervalu.
 # P(5<X<10)
 punif(10, a, b) - punif(5, a, b)
 
 # **c)**
 # střední hodnotu a směrodatnou odchylku doby čekání na začátek filmu.
 
+# c) Zadání: určete střední hodnotu a směrodatnou odchylku čekání.
+# Řešení: Použijeme vzorce pro rovnoměrné rozdělení na intervalu 0 až 20 minut.
 stredni_hodnota <- (a + b) / 2
 stredni_hodnota
 
@@ -509,6 +608,8 @@ pnorm(27, mean = mu, sd = sigma) - pnorm(26, mean = mu, sd = sigma)
 # **a)** S jakou pravděpodobností bude skok Jakuba (a Aleše) kvalifikační?
 # Předpokládáme nezávislost jednotlivých skoků i obou sportovců.
 
+# a) Zadání: určete pravděpodobnost kvalifikačního skoku Jakuba a Aleše.
+# Řešení: Pro každého sportovce vyhodnotíme pravý normální ocas nad 700 cm.
 # SJ ... délka skoku Jakuba
 # SJ ~ N(mu = 690,sigma = 10)
 prumer_jakub <- 690
@@ -532,6 +633,8 @@ pravdepodobnost_ales
 
 # **b)** S jakou pravděpodobností se kvalifikuje Jakub (a Aleš)?
 
+# b) Zadání: určete pravděpodobnost kvalifikace každého sportovce ze dvou skoků.
+# Řešení: Od jedné odečteme pravděpodobnost dvou neúspěšných nezávislých skoků.
 # KJ … Jakub se kvalifikuje na závody,
 # P(KJ) = 1-(1-P(J))(1-P(J))
 kvalifikace_jakub <- 1 - (1 - pravdepodobnost_jakub) * (1 - pravdepodobnost_jakub)
@@ -545,9 +648,13 @@ kvalifikace_ales
 # **c)**
 # S jakou pravděpodobností se oba dva kvalifikují na závody?
 
+# c) Zadání: určete pravděpodobnost kvalifikace obou sportovců.
+# Řešení: Při předpokládané nezávislosti vynásobíme jejich pravděpodobnosti kvalifikace.
 kvalifikace_jakub * kvalifikace_ales
 
 # **d)**
 # S jakou pravděpodobností se kvalifikuje Aleš, ale Jakub ne?
 
+# d) Zadání: určete pravděpodobnost, že se kvalifikuje Aleš, ale Jakub ne.
+# Řešení: Vynásobíme pravděpodobnost Alešovy kvalifikace doplňkem Jakubovy kvalifikace.
 (1 - kvalifikace_jakub) * kvalifikace_ales

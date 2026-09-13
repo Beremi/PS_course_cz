@@ -161,30 +161,69 @@ efekty %>% arrange(desc(efekt))
 # rozdílu není důkazem rovnosti skupin. Uvedená 1% hladina se vztahuje ke každé ze tří samostatných
 # analýz, nikoli k jejich společné rodině.
 
+# Příprava k úloze 1: načteme herní data a vypočteme meziroční nárůst po jednotlivých hráčích.
+# Tři veličiny uložíme ve společném formátu pro shodné skupinové analýzy.
 hraci <- readxl::read_excel("data/data_vicevyberove.xlsx", sheet = "hraci") %>%
   mutate(narust = odehrane_hod_2019 - odehrane_hod_2018)
-for (promenna in c("odehrane_hod_2018", "odehrane_hod_2019", "narust")) {
-  print(promenna)
-  porovnani <- data.frame(hodnota = hraci[[promenna]], system = hraci$system)
-  print(porovnani %>% group_by(system) %>%
-          rstatix::get_summary_stats(hodnota, type = "full"))
-  print(porovnani %>% group_by(system) %>% rstatix::identify_outliers(hodnota))
-  boxplot(hodnota ~ system, data = porovnani, ylab = promenna, xlab = "Systém")
-  for (system in unique(porovnani$system)) {
-    hodnoty <- porovnani$hodnota[porovnani$system == system]
-    print(system)
-    qqnorm(hodnoty, main = paste(promenna, system))
-    qqline(hodnoty)
-    print(t.test(hodnoty, conf.level = 0.99))
+promenne_hraci <- c("odehrane_hod_2018", "odehrane_hod_2019", "narust")
+data_promenne <- lapply(promenne_hraci, function(promenna) {
+  data.frame(hodnota = hraci[[promenna]], system = hraci$system)
+})
+names(data_promenne) <- promenne_hraci
+
+# Úloha 1a: na hladině 0,01 testujeme shodu středních hodnot mezi systémy pro každou veličinu.
+# Welchovy testy uložíme a vypíšeme jejich statistiky, stupně volnosti a p-hodnoty.
+welch_testy <- lapply(data_promenne, function(data) {
+  oneway.test(hodnota ~ system, data = data, var.equal = FALSE)
+})
+bind_rows(lapply(names(welch_testy), function(promenna) {
+  test <- welch_testy[[promenna]]
+  data.frame(promenna = promenna, statistika = unname(test$statistic),
+    df1 = unname(test$parameter[1]), df2 = unname(test$parameter[2]), p_hodnota = test$p.value)
+}))
+
+# Úloha 1b: zkontrolujeme nezávislost, odlehlé hodnoty, normalitu a homogenitu rozptylů.
+# Nezávislost zdůvodní návrh; graf, Shapirův–Wilkův a Leveneův test doplní diagnostiku.
+cat("Skupiny tvoří různí hráči; dva roky téhož hráče jsou párové, proto analyzujeme rozdíl po řádcích.\n")
+diagnostika <- lapply(names(data_promenne), function(promenna) {
+  data <- data_promenne[[promenna]]
+  par(mfrow = c(1, 1))
+  boxplot(hodnota ~ system, data = data, ylab = promenna, xlab = "Systém")
+  list(promenna = promenna,
+    odlehla = data %>% group_by(system) %>% rstatix::identify_outliers(hodnota),
+    normalita = data %>% group_by(system) %>% summarise(p_shapiro = shapiro.test(hodnota)$p.value, .groups = "drop"),
+    levene = data %>% rstatix::levene_test(hodnota ~ system))
+})
+diagnostika
+
+# Úloha 1c: zvolíme Welchovu ANOVU a doložíme výsledky pro všechny tři veličiny.
+# Metoda porovnává průměry nezávislých systémů a připouští rozdílné skupinové rozptyly.
+cat("Volíme Welchovu ANOVU, protože nevyžaduje homogenitu rozptylů.\n")
+welch_testy
+
+# Úloha 1d: při zamítnutí globálního testu provedeme korigovaná párová srovnání.
+# Gamesův–Howellův postup navazuje na nerovné rozptyly a koriguje více dvojic.
+post_hoc <- lapply(names(data_promenne), function(promenna) {
+  if (welch_testy[[promenna]]$p.value <= 0.01) {
+    vysledek <- data_promenne[[promenna]] %>%
+      rstatix::games_howell_test(hodnota ~ system, conf.level = 0.99)
+  } else {
+    vysledek <- data.frame(zaver = "Globální H0 na hladině 0,01 nezamítnuta; post-hoc se neprovádí.")
   }
-  print(porovnani %>% rstatix::levene_test(hodnota ~ system))
-  # Welchova ANOVA nevyžaduje shodné rozptyly skupin.
-  test_rozdilu <- oneway.test(hodnota ~ system, data = porovnani, var.equal = FALSE)
-  print(test_rozdilu)
-  if (test_rozdilu$p.value <= 0.01) {
-    print(porovnani %>% rstatix::games_howell_test(hodnota ~ system, conf.level = 0.99))
-  }
-}
+  list(promenna = promenna, vysledek = vysledek)
+})
+post_hoc
+
+# Úloha 1e: doplníme bodové a 99% intervalové odhady průměrů pro každý systém a veličinu.
+# V každé skupině vypočteme průměr a t-interval se stejnou požadovanou spolehlivostí.
+intervaly <- lapply(names(data_promenne), function(promenna) {
+  data <- data_promenne[[promenna]]
+  bind_rows(lapply(split(data$hodnota, data$system), function(hodnoty) {
+    interval <- t.test(hodnoty, conf.level = 0.99)$conf.int
+    data.frame(n = length(hodnoty), prumer = mean(hodnoty), dolni = interval[1], horni = interval[2])
+  }), .id = "system") %>% mutate(promenna = promenna, .before = 1)
+})
+bind_rows(intervaly)
 
 # ## Původní ze sbírky
 #

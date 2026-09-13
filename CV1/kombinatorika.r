@@ -180,7 +180,12 @@ kombinace_opak(5, 7)
 #
 # **Postup řešení.** Pokoje rozlišujeme; jde o variace s opakováním a bez opakování.
 
+# a) Vymalujte tři pokoje čtyřmi barvami s opakováním.
+# Každý pokoj má čtyři možnosti; použijeme variace s opakováním.
 variace_opak(4, 3)
+
+# b) Vymalujte pokoje různými barvami.
+# Na pořadí pokojů záleží a barvy neopakujeme; použijeme variace.
 variace(4, 3)
 
 # ### Vedení výboru
@@ -190,7 +195,12 @@ variace(4, 3)
 #
 # **Postup řešení.** Bez funkcí na pořadí nezáleží, s funkcemi záleží.
 
+# a) Vyberte tříčlenné vedení bez rozlišení funkcí.
+# Na pořadí nezáleží; vybíráme kombinaci tří z osmi členů.
 kombinace(8, 3)
+
+# b) Obsaďte tři různé funkce.
+# Přiřazení funkcí rozlišujeme; jde o variace bez opakování.
 variace(8, 3)
 
 # ### Registrační značky
@@ -224,8 +234,16 @@ permutace(9)
 #
 # - **c)** odečteme výbory tvořené pouze dívkami.
 
+# a) Vyberte libovolný čtyřčlenný třídní výbor.
+# Volíme čtyři z celkem dvaceti studentů bez pořadí.
 kombinace(20, 4)
+
+# b) Vyberte dva chlapce a dvě dívky.
+# Počty obou nezávislých výběrů vynásobíme.
 kombinace(12, 2) * kombinace(8, 2)
+
+# c) Vyberte výbor s alespoň jedním chlapcem.
+# Od všech výborů odečteme výbory složené pouze z dívek.
 kombinace(20, 4) - kombinace(8, 4)
 
 # ### Zmrzlinový pohár
@@ -242,9 +260,20 @@ kombinace(20, 4) - kombinace(8, 4)
 #
 # **Postup řešení.** Postupně použijeme kombinace, kombinace s opakováním a oba druhy variací.
 
+# a) Vyberte tři kopečky bez opakování a bez pořadí.
+# Použijeme kombinace tří ze sedmi druhů.
 kombinace(7, 3)
+
+# b) Vyberte tři kopečky s opakováním a bez pořadí.
+# Počítáme kombinace s opakováním ze sedmi druhů.
 kombinace_opak(7, 3)
+
+# c) Vyberte kopečky bez opakování s pořadím.
+# Rozlišujeme pořadí tří různých druhů; použijeme variace.
 variace(7, 3)
+
+# d) Vyberte kopečky s opakováním a s pořadím.
+# Na každé ze tří pozic může být kterýkoli druh.
 variace_opak(7, 3)
 
 # ### Anagramy
@@ -254,7 +283,12 @@ variace_opak(7, 3)
 #
 # **Postup řešení.** Ve slově MATEMATIKA jsou tři A, dvě M a dvě T.
 
+# a) Určete počet anagramů slova VOLANT.
+# Šest písmen je různých; použijeme permutace.
 permutace(6)
+
+# b) Určete počet anagramů slova MATEMATIKA.
+# Opakovaná A, M a T zohledníme permutacemi s opakováním.
 permutace_opak(c(3, 2, 2, 1, 1, 1))
 
 # ## Původní ze sbírky
@@ -265,7 +299,13 @@ permutace_opak(c(3, 2, 2, 1, 1, 1))
 # * Heslo o délce pět znaků složené pouze z písmen anglické abecedy.
 # Předpokládáme náhodnou rovnoměrnou volbu hesla; porovnáváme počet možností pro hrubé hledání.
 
+# a) Spočtěte počet osmimístných číselných hesel.
+# Osm pozic volíme nezávisle z deseti číslic.
 pocet_ciselnych_hesel <- variace_opak(10, 8)
+pocet_ciselnych_hesel
+
+# b) Spočtěte počet pětimístných písmenných hesel a porovnejte bezpečnost.
+# Při rovnoměrné volbě porovnáme počty možností pro hrubé hledání.
 pocet_pismennych_hesel <- variace_opak(26, 5)
 pocet_ciselnych_hesel / pocet_pismennych_hesel
 # Číselné heslo má přibližně 8,42krát více možností.
@@ -279,16 +319,15 @@ pocet_ciselnych_hesel / pocet_pismennych_hesel
 # 2. Pokud jsou cesty symetrické (z A do B je stejná vzdálenost jako z B do A), kolik je unikátních
 # cyklů?
 
+# 1) Spočtěte setřízení deseti měst.
+# Rozlišujeme všechna pořadí; použijeme permutaci.
 n <- 10
-
-# 1.
 permutace(n)
 
-# 2.
+# 2) Spočtěte unikátní symetrické cykly a čas jejich prohledání.
+# Fixujeme počáteční město a ztotožníme oba směry; každá trasa trvá jednu mikrosekundu.
 pocet <- permutace(n - 1) / 2
 pocet
-
-# čas
 cas <- pocet / 1000000
 cas
 
@@ -312,10 +351,16 @@ variace_opak(pocet_loupezniku, pocet_predmetu)
 #
 # Kolik anagramů slova "AUTOMOBILKA" můžeme vytvořit? Kolik z nich začíná na "K"?
 
-permutace(4) # AUTO: čtyři různá písmena
-# AUTOMOBILKA: 11 písmen, A a O se vyskytují dvakrát.
+# a) Určete počet anagramů slova AUTO.
+# Čtyři různá písmena můžeme libovolně permutovat.
+permutace(4)
+
+# b) Určete počet anagramů slova AUTOMOBILKA.
+# Zohledníme dvě A a dvě O mezi jedenácti písmeny.
 permutace_opak(c(2, 2, 1, 1, 1, 1, 1, 1, 1))
-# Pokud pevně umístíme K na začátek, zbývá deset písmen.
+
+# c) Určete počet anagramů začínajících na K.
+# Pevně umístíme K; permutujeme zbývajících deset písmen.
 permutace_opak(c(2, 2, 1, 1, 1, 1, 1, 1))
 
 # ### Příklad 5.
@@ -325,8 +370,16 @@ permutace_opak(c(2, 2, 1, 1, 1, 1, 1, 1))
 # - Kolika různými možnostmi můžeme nakoupit 5 hrníčků (pokud nám nevadí více od stejné barvy)?
 # - Jak se situace změní, pokud budou mít od každého pouze 4 kusy (a nám nevadí více stejné barvy)?
 
+# a) Kupte čtyři různobarevné hrníčky ze šesti druhů.
+# Vybíráme bez pořadí a opakování.
 kombinace(6, 4)
+
+# b) Kupte pět hrníčků s povoleným opakováním barev.
+# Počítáme kombinace s opakováním.
 kombinace_opak(6, 5)
+
+# c) Kupte pět hrníčků, pokud jsou od každé barvy jen čtyři.
+# Odečteme šest nákupů tvořených pěti hrníčky jediné barvy.
 kombinace_opak(6, 5) - 6
 
 # ### Příklad 6. (sbírka kap. 1, př. 7,8)
@@ -337,11 +390,15 @@ kombinace_opak(6, 5) - 6
 # - Je hra férová? Jaké jsou pravděpodobnosti výhry učitele a studenta?
 # - Jakou kouli je třeba přidat, aby hra byla férová?
 
+# a) Posuďte férovost hry a pravděpodobnosti obou výher.
+# Student vyhraje jen při výběru obou červených koulí; učitel při doplňkovém jevu.
 pravdepodobnost_student <- kombinace(2, 2) / kombinace(3, 2)
 pravdepodobnost_ucitel <- 1 - pravdepodobnost_student
 c(student = pravdepodobnost_student, ucitel = pravdepodobnost_ucitel)
-# Přidáme červenou kouli: ze čtyř koulí jsou tři červené.
-kombinace(3, 2) / kombinace(4, 2) # 1/2, hra je férová
+
+# b) Určete, kterou kouli přidat pro férovou hru.
+# Přidáme červenou; dvě červené pak vytáhneme s pravděpodobností 1/2.
+kombinace(3, 2) / kombinace(4, 2)
 
 # ### Příklad 7.
 #
@@ -350,7 +407,12 @@ kombinace(3, 2) / kombinace(4, 2) # 1/2, hra je férová
 # - Kolika různými způsoby se mohu obout? (tj. záleží na tom co je na které noze)
 # Počítáme barevné kombinace; dvě ponožky téhož páru nerozlišujeme.
 
+# a) Spočtěte barevné dvojice ponožek bez pořadí.
+# Stejné ponožky nerozlišujeme; každá z pěti barev smí být zastoupena dvakrát.
 kombinace_opak(n = 5, k = 2)
+
+# b) Spočtěte možnosti obutí při rozlišení levé a pravé nohy.
+# Použijeme variace s opakováním; druhý výraz je ekvivalentní kontrola.
 variace_opak(n = 5, k = 2)
 kombinace_opak(n = 5, k = 2) * 2 - 5
 
@@ -364,16 +426,23 @@ kombinace_opak(n = 5, k = 2) * 2 - 5
 # nich nesmí překročit 40 kg?
 # Hromádky nerozlišujeme a každá musí být neprázdná. V posledních dvou bodech má každá čtyři závaží.
 
-# Každé přiřazení dvěma označeným hromádkám započítá rozdělení dvakrát.
+# 1) Rozdělte dvanáct závaží do dvou neprázdných hromádek.
+# Odečteme dvě prázdná přiřazení a vydělíme záměnou označení hromádek.
 (variace_opak(2, 12) - 2) / permutace(2)
-# Ze všech přiřazení odečteme ta s prázdnou hromádkou (princip inkluze a exkluze).
+
+# 2) Rozdělte závaží do tří neprázdných hromádek.
+# Inkluzí a exkluzí odstraníme prázdné skupiny; poté vydělíme počtem jejich pořadí.
 (variace_opak(3, 12) - 3 * variace_opak(2, 12) + 3) / permutace(3)
 
+# 3) Rozdělte závaží do tří stejně početných hromádek.
+# Počítáme rozdělení do skupin po čtyřech a ztotožníme pořadí skupin.
 # 3.
 permutace_opak(c(4, 4, 4)) / permutace(3)
 # nebo
 kombinace(12, 4) * kombinace(8, 4) * kombinace(4, 4) / permutace(3)
 
+# 4) Navíc omezte hmotnost každé hromádky na 40 kg.
+# Odečteme případy se dvěma možnými příliš těžkými čtveřicemi.
 # 4.
 # kolik je možností, které nejsou validní, tedy obsahují hromádku s více než 40 kg?
 # {9,10,11,12} se součtem 42,
@@ -390,6 +459,8 @@ permutace_opak(c(4, 4, 4)) / permutace(3) - 2 * (permutace_opak(c(4, 4)) / permu
 # - Do truhlíku zasadím 5 náhodných semínek. Jaká je pravděpodobnost, že mezi nimi bude více mrkví
 # než celerů?
 
+# a) Určete pravděpodobnost alespoň tří ředkviček.
+# Sečteme disjunktní případy se třemi, čtyřmi a pěti ředkvičkami.
 # 1.
 # počet všech možností výběru pěti semínek
 kombinace(60, 5)
@@ -421,6 +492,8 @@ kombinace(20, 5)
   5
 )
 
+# b) Určete pravděpodobnost většího počtu mrkví než celerů.
+# Odečteme shodné počty; zbytek se díky symetrii rozdělí napůl.
 # 2.
 # kolik je možností kdy bude přesně stejně mrkví a celerů (0 a 0) (1 a 1) a (2 a 2)
 kombinace(20, 5)

@@ -69,11 +69,21 @@ kombinace_opak <- function(n, k) {
 # U každého kotouče předpokládáme deset číslic. Kódy jsou rovnoměrné; porovnáváme náhodný první
 # pokus.
 
-pocty_kodu <- c(choose(10, 4), choose(10, 6), 10^4)
-data.frame(
-  zamek = 1:3, pocet_kodu = pocty_kodu,
-  pravdepodobnost_otevreni = 1 / pocty_kodu
-)
+# a) Spočtěte možnosti prvního zámku.
+# Čtyři stisknutá tlačítka vybíráme bez pořadí z deseti.
+prvni_zamek <- kombinace(10, 4)
+prvni_zamek
+
+# b) Spočtěte možnosti druhého zámku.
+# Vybíráme šest tlačítek z deseti bez pořadí.
+druhy_zamek <- kombinace(10, 6)
+druhy_zamek
+
+# c) Spočtěte možnosti třetího zámku a porovnejte ochranu.
+# Čtyři kotouče volíme nezávisle; nejvíce kódů znamená nejnižší šanci náhodného otevření.
+treti_zamek <- variace_opak(10, 4)
+pocty_kodu <- c(prvni_zamek, druhy_zamek, treti_zamek)
+data.frame(zamek = 1:3, pocet_kodu = pocty_kodu, pravdepodobnost_otevreni = 1 / pocty_kodu)
 
 # ### Příklad 2.
 #
@@ -82,10 +92,13 @@ data.frame(
 # z nich se skládá ze tří číslic. Určete pro každý kufřík pravděpodobnost otevření zlodějem při
 # prvním pokusu. Který typ zámku je bezpečnější?
 
-pocet_kodu <- c(10^6, 10^3 * 10^3)
-1 / pocet_kodu
-# Při současném náhodném pokusu jsou pravděpodobnosti stejné.
-# Možnost zkoušet každý zámek zvlášť by byla jiná úloha.
+# a) Určete pravděpodobnost otevření šestimístného kódu.
+# Jeden správný kód vybíráme ze všech variací s opakováním.
+1 / variace_opak(10, 6)
+
+# b) Určete pravděpodobnost současného otevření dvou třímístných kódů.
+# Nezávislé počty možností násobíme. Při současném pokusu jsou oba kufříky stejně bezpečné.
+1 / (variace_opak(10, 3) * variace_opak(10, 3))
 
 # ### Příklad 3.
 #
@@ -134,8 +147,13 @@ paste("pravdepodobnost je: ", prob)
 # budou mít koule různou barvu, vyhraje učitel. Je hra férová? Jaké jsou pravděpodobnosti výhry
 # učitele a studenta?
 
+# a) Určete pravděpodobnosti výhry studenta a učitele.
+# Student potřebuje dvě červené koule; různobarevný výběr je doplňkový jev.
 combn(c("cervena", "cervena", "bila"), 2)
-c(student = choose(2, 2) / choose(3, 2), ucitel = 2 / 3)
+c(student = kombinace(2, 2) / kombinace(3, 2), ucitel = 2 / 3)
+
+# b) Posuďte férovost hry.
+# Pravděpodobnosti 1/3 a 2/3 se liší; při stejných sázkách hra není férová.
 
 # ### Příklad 8.
 #
@@ -156,8 +174,13 @@ choose(3, 2) / choose(4, 2)
 # hodnotám kostky. Alternativně rozdělíme 30 karet do šesti pětic; zbylé dvě znamenají opakování
 # tahu.
 
-choose(4, 2)
+# a) Nahraďte kostku čtyřmi různobarevnými kuličkami.
+# Šest stejně pravděpodobných dvojic bez pořadí přiřadíme výsledkům 1 až 6.
+kombinace(4, 2)
 combn(c("cervena", "modra", "zelena", "zluta"), 2)
+
+# b) Nahraďte kostku balíčkem 32 karet.
+# Třicet karet rozdělíme do šesti stejně velkých skupin; zbylé dvě znamenají opakování tahu.
 30 / 6
 
 # ### Příklad 10.
@@ -193,8 +216,16 @@ kombinace(7, 3)
 # - Kolik je možností jak studenty rozesadit, nesmějí-li Pažout a Horáček sedět vedle sebe?
 # Předpokládáme řadu s přesně 12 místy.
 
+# a) Spočtěte všechna rozesazení dvanácti studentů.
+# Studenty rozlišujeme a permutujeme všech dvanáct míst.
 factorial(12)
+
+# b) Umístěte Brahého na kraj.
+# Vybereme jeden ze dvou krajů a permutujeme zbývajících jedenáct studentů.
 2 * factorial(11)
+
+# c) Oddělte Pažouta a Horáčka.
+# Od všech rozesazení odečteme obě pořadí sousední dvojice jako jediného bloku.
 factorial(12) - 2 * factorial(11)
 
 # ### Příklad 13.
@@ -211,9 +242,12 @@ permutace_opak(c(2, 3, 2, 2, 1))
 # - mají-li být všechna různá?
 # - připouští-li, že mohou být všechna stejná?
 
-# a
+# a) Vyberte čtyři různá trika ze šesti druhů.
+# Na pořadí nezáleží a druhy se neopakují.
 kombinace(6, 4)
-# b
+
+# b) Připusťte opakování druhů trik.
+# Použijeme kombinace s opakováním; zásoba každého druhu dostačuje.
 kombinace_opak(6, 4)
 
 # ### Příklad 15.
@@ -221,7 +255,10 @@ kombinace_opak(6, 4)
 # - nejsou-li rozlišována velká a malá písmena?
 # - jsou-li rozlišována velká a malá písmena?
 
-# a
+# a) Spočtěte hesla bez rozlišení velikosti písmen.
+# Na každé z pěti pozic volíme z 26 znaků s opakováním.
 variace_opak(26, 5)
-# b
+
+# b) Rozlišujte velká a malá písmena.
+# Abeceda má nyní 52 znaků; počet pozic zůstává pět.
 variace_opak(52, 5)

@@ -7,6 +7,7 @@ Platí pro všechny pracovníky a všechny lekce této revize (2026-09-12).
 - Používat srozumitelnou češtinu a společný hlas „určíme“, „načteme“, „ověříme“. Definovat symboly, jednotky a předpoklady před použitím. Nezahlcovat začátečníky.
 - Hlavní nadpis `# Cvičení N — Téma`, hlavní sekce `##`, příklady `###`. Markdown tabulky místo obrázků textu/tabulek; matematika `$...$` a `$$...$$`.
 - Po výkladu sekce `## Doplňující úlohy`, potom `## Původní ze sbírky`. Nové úlohy porovnat významově se stávajícími, nejen podle čísel. Duplicitu doložit v auditní tabulce, nepřidávat podruhé.
+- U úloh s více podotázkami (písmena, čísla i nečíslované dílčí otázky) má každá podotázka vlastní code buňku. Buňka začíná českým komentářem se stručným zadáním a slovním vysvětlením konkrétního postupu. Společná data a parametry mohou mít samostatnou přípravnou buňku. Slovní odpověď bez výpočtu může být komentářová buňka; nesmí se nahrazovat umělým výpočtem. Existující průběžný výklad bez samostatných úloh není třeba mechanicky rozdělovat.
 - Každá nová úloha: úplné zadání v Markdownu, krátké vysvětlení postupu, spustitelné R code buňky a interpretace. U testů uvést H0/H1, hladinu, předpoklady a správný závěr; nezaměňovat nezamítnutí a prokázání H0.
 - Evidovat původ jednotlivých nových úloh (soubor a číslo/strana) v auditním přehledu, stručný zdroj také v notebooku. Nedoplňovat smyšlená data za chybějící skutečná.
 

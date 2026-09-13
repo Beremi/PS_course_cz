@@ -52,47 +52,74 @@ integrate(funkce, lower = -1, upper = 2)$value
 #
 # - **g)** hledáme **25% kvantil**, nikoli 75% kvantil.
 
-distribucni_zivotnost <- function(x) ifelse(x < 0, 0, 1 - exp(-x))
-hustota_zivotnost <- function(x) ifelse(x < 0, 0, exp(-x))
+# a) Zadání: určete konstanty A, B a nakreslete distribuční funkci životnosti.
+# Řešení: Limita v nekonečnu dává A = 1 a spojitost v nule B = -1.
+A <- 1
+B <- -1
+distribucni_zivotnost <- function(x) ifelse(x < 0, 0, A + B * exp(-x))
 x <- seq(0, 6, length.out = 300)
-plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
+par(bg = "white")
 plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
-distribucni_zivotnost(2)
-distribucni_zivotnost(4) - distribucni_zivotnost(1)
-(1 - distribucni_zivotnost(2)) / (1 - distribucni_zivotnost(1))
-stredni_zivotnost <- integrate(function(x) x * exp(-x), 0, Inf)$value
-druhy_moment <- integrate(function(x) x^2 * exp(-x), 0, Inf)$value
-c(
-  stredni_hodnota = stredni_zivotnost,
-  smerodatna_odchylka = sqrt(druhy_moment - stredni_zivotnost^2)
-)
-kvantil <- -log(0.75)
-kvantil
+c(A = A, B = B)
 
-# Plocha pod hustotou na intervalu 0 až 2 odpovídá rozdílu hodnot distribuční funkce na jeho
-# krajích.
+# b) Zadání: určete a nakreslete hustotu životnosti.
+# Řešení: Na kladné poloose derivujeme distribuční funkci; mimo ni je hustota nulová.
+hustota_zivotnost <- function(x) ifelse(x < 0, 0, exp(-x))
+par(bg = "white")
+plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
 
+# c) Zadání: určete P(X <= 2) a vyznačte ji v obou grafech.
+# Řešení: Pravděpodobnost je hodnota distribuční funkce v bodě 2; v hustotě vybarvíme integrální oblast.
+pravdepodobnost_do_2 <- distribucni_zivotnost(2)
+par(bg = "white")
 plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
 vybrana_x <- seq(0, 2, length.out = 100)
 polygon(c(0, vybrana_x, 2), c(0, hustota_zivotnost(vybrana_x), 0), col = "grey85")
 plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
-segments(0, distribucni_zivotnost(0), 0, distribucni_zivotnost(2), lwd = 2)
+segments(0, distribucni_zivotnost(0), 0, pravdepodobnost_do_2, lwd = 2)
 abline(v = c(0, 2), h = distribucni_zivotnost(c(0, 2)), lty = 2)
+pravdepodobnost_do_2
 
-# Plocha pod hustotou na intervalu 1 až 4 odpovídá rozdílu hodnot distribuční funkce na jeho
-# krajích.
-
+# d) Zadání: určete P(1 <= X <= 4) a vyznačte ji v obou grafech.
+# Řešení: Odečteme hodnoty distribuční funkce na koncích intervalu a vybarvíme odpovídající plochu.
+pravdepodobnost_1_az_4 <- distribucni_zivotnost(4) - distribucni_zivotnost(1)
+par(bg = "white")
 plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
 vybrana_x <- seq(1, 4, length.out = 100)
 polygon(c(1, vybrana_x, 4), c(0, hustota_zivotnost(vybrana_x), 0), col = "grey85")
 plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
 segments(1, distribucni_zivotnost(1), 1, distribucni_zivotnost(4), lwd = 2)
 abline(v = c(1, 4), h = distribucni_zivotnost(c(1, 4)), lty = 2)
+pravdepodobnost_1_az_4
 
+# e) Zadání: určete P(X > 2 | X > 1).
+# Řešení: Protože X > 2 implikuje X > 1, vydělíme dvě pravostranné pravděpodobnosti.
+(1 - distribucni_zivotnost(2)) / (1 - distribucni_zivotnost(1))
+
+# f) Zadání: určete střední hodnotu a směrodatnou odchylku.
+# Řešení: Integrací prvních dvou momentů hustoty získáme rozptyl a jeho odmocninu.
+stredni_zivotnost <- integrate(function(x) x * exp(-x), 0, Inf)$value
+druhy_moment <- integrate(function(x) x^2 * exp(-x), 0, Inf)$value
+c(
+  stredni_hodnota = stredni_zivotnost,
+  smerodatna_odchylka = sqrt(druhy_moment - stredni_zivotnost^2)
+)
+
+# g) Zadání: určete hodnotu překročenou s pravděpodobností 0,75 a vyznačte ji.
+# Řešení: Hledáme 25% kvantil, protože pravděpodobnost napravo má být 0,75.
+kvantil <- -log(0.75)
+par(bg = "white")
 plot(x, hustota_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "f(x)")
 abline(v = kvantil, lty = 2)
 plot(x, distribucni_zivotnost(x), type = "l", xlab = "Životnost [roky]", ylab = "F(x)")
 abline(v = kvantil, h = 0.25, lty = 2)
+kvantil
+
+# Plocha pod hustotou na intervalu 0 až 2 odpovídá rozdílu hodnot distribuční funkce na jeho
+# krajích.
+
+# Plocha pod hustotou na intervalu 1 až 4 odpovídá rozdílu hodnot distribuční funkce na jeho
+# krajích.
 
 # ### 2. Hustota a transformace
 #
@@ -110,7 +137,17 @@ abline(v = kvantil, h = 0.25, lty = 2)
 # nosiče. Monotónní transformace dává $F_Y(y)=F_X((y+1)/2)$ a $f_Y(y)=f_X((y+1)/2)/2$. Nosič Y je od
 # 1 do $2e-1$.
 
-hustota_x <- function(x) ifelse(x > 1 & x <= exp(1), 1 / x, 0)
+# a) Zadání: určete normovací konstantu a a nakreslete hustotu X.
+# Řešení: Integrál 1/x na intervalu (1,e] je jedna, proto a = 1.
+a <- 1
+hustota_x <- function(x) ifelse(x > 1 & x <= exp(1), a / x, 0)
+x <- seq(0.5, 3.5, length.out = 300)
+par(bg = "white")
+plot(x, hustota_x(x), type = "l", xlab = "x", ylab = "f_X(x)")
+a
+
+# b) Zadání: odvoďte a nakreslete distribuční funkci X.
+# Řešení: Uvnitř nosiče integrujeme 1/x od jedné do x, tedy získáme log(x).
 distribucni_x <- function(x) {
   vysledek <- numeric(length(x))
   uvnitr <- x > 1 & x <= exp(1)
@@ -118,18 +155,28 @@ distribucni_x <- function(x) {
   vysledek[x > exp(1)] <- 1
   vysledek
 }
+par(bg = "white")
+plot(x, distribucni_x(x), type = "l", xlab = "x", ylab = "F_X(x)")
+
+# c) Zadání: pro Y = 2X - 1 určete hustotu i distribuční funkci a nakreslete je.
+# Řešení: Dosadíme inverzní transformaci (y+1)/2 a hustotu vydělíme absolutní derivací 2.
 hustota_y <- function(y) hustota_x((y + 1) / 2) / 2
 distribucni_y <- function(y) distribucni_x((y + 1) / 2)
-x <- seq(0.5, 3.5, length.out = 300)
-plot(x, hustota_x(x), type = "l", xlab = "x", ylab = "f_X(x)")
-plot(x, distribucni_x(x), type = "l", xlab = "x", ylab = "F_X(x)")
 y <- seq(0, 5, length.out = 300)
+par(bg = "white")
+plot(y, hustota_y(y), type = "l", xlab = "y", ylab = "f_Y(y)")
+plot(y, distribucni_y(y), type = "l", xlab = "y", ylab = "F_Y(y)")
+
+# d) Zadání: určete P(0 <= Y < 2) a vyznačte ji v grafech.
+# Řešení: Spojité rozdělení dovoluje odečíst F_Y(0) od F_Y(2); v hustotě vyznačíme skutečný průnik s nosičem.
+pravdepodobnost <- distribucni_y(2) - distribucni_y(0)
+par(bg = "white")
 plot(y, hustota_y(y), type = "l", xlab = "y", ylab = "f_Y(y)")
 vybrana_y <- seq(1, 2, length.out = 100)
 polygon(c(1, vybrana_y, 2), c(0, 1 / (vybrana_y + 1), 0), col = "grey85")
 plot(y, distribucni_y(y), type = "l", xlab = "y", ylab = "F_Y(y)")
 abline(v = 2, h = distribucni_y(2), lty = 2)
-distribucni_y(2) - distribucni_y(0) # log(1.5)
+pravdepodobnost
 
 # ## Původní ze sbírky
 # ### Příklad 1.
@@ -160,10 +207,11 @@ konstanta
 # **2. a)**
 # $F(x)$,
 
+# a) Zadání: určete distribuční funkci X.
+# Řešení: Integrujeme hustotu po částech a výslednou funkci vykreslíme.
 distribucni_funkce <- function(x) {
   ifelse(x < -1, 0, ifelse(x <= 0, (x + 1)^2, 1))
 }
-
 x <- seq(from = -2, to = 1, by = 0.01) # body na ose x
 distribucni_hodnoty <- distribucni_funkce(x) # hodnoty f(x)
 plot(x, distribucni_hodnoty, type = "l") # vykreslit tečky (cex je velikost)
@@ -171,19 +219,17 @@ plot(x, distribucni_hodnoty, type = "l") # vykreslit tečky (cex je velikost)
 # **2. b)**
 # $P(−2 ≤ X ≤ −0.5), P(−2 ≤ X ≤ −1), P(X > 0.5), P(X = 0.3)$
 
+# b) Zadání: určete čtyři zadané pravděpodobnosti.
+# Řešení: Integrujeme hustotu přes průnik intervalů s nosičem; bodová pravděpodobnost spojité veličiny je nula.
 hustota <- function(x) {
   ifelse(x >= -1 & x <= 0, 2 * x + 2, 0)
 }
-
 # P(−2 ≤ X ≤ −0.5)
 integrate(hustota, -2, -0.5)$value
 integrate(hustota, -1, -0.5)$value
-
 # P(−2 ≤ X ≤ −1)
 integrate(hustota, -2, -1)$value
-
 1 - distribucni_funkce(0.5) # mimo nosič, tedy nula
-
 # P(X = 0.3)
 integrate(hustota, 0.3, 0.3)$value
 # je jasné že tato pravděpodobnost je 0
@@ -192,6 +238,8 @@ integrate(hustota, 0.3, 0.3)$value
 # **2. c)**
 # střední hodnotu, rozptyl a směrodatnou odchylku náhodné veličiny X.
 
+# c) Zadání: určete střední hodnotu, rozptyl a směrodatnou odchylku.
+# Řešení: První dva momenty získáme integrací a rozptyl jako E(X^2)-E(X)^2.
 # E(X)
 x_fx <- function(x) {
   fx <- hustota(x)
@@ -200,7 +248,6 @@ x_fx <- function(x) {
 # integrujeme jen tam kde víme, že je f(x) nenulová
 stredni_hodnota_x <- integrate(x_fx, -1, 0)$value
 stredni_hodnota_x
-
 # E(X^2)
 xx_fx <- function(x) {
   fx <- hustota(x)
@@ -209,11 +256,9 @@ xx_fx <- function(x) {
 # integrujeme jen tam kde víme, že je f(x) nenulová
 druhy_moment_x <- integrate(xx_fx, -1, 0)$value
 druhy_moment_x
-
 # D(X)
 rozptyl_x <- druhy_moment_x - stredni_hodnota_x^2
 rozptyl_x
-
 # sigma(x)
 odchylka_x <- sqrt(rozptyl_x)
 odchylka_x
@@ -221,12 +266,16 @@ odchylka_x
 # **2. d)**
 # modus $\hat{x}$
 
+# d) Zadání: určete modus X.
+# Řešení: Rostoucí hustota nabývá maxima na pravém konci nosiče.
 modus <- 0 # hustota je na [-1, 0] rostoucí
 modus
 
 # **2. e)**
 # medián $x_{0,5}$
 
+# e) Zadání: určete medián X.
+# Řešení: Vyřešíme rovnici F(x)=0,5 a výsledek vyznačíme v grafu.
 median <- sqrt(0.5) - 1
 median
 x <- seq(-1.5, 0.5, length.out = 200)
@@ -241,6 +290,8 @@ abline(h = 0.5, v = median, lty = 2)
 # **3. a)**
 # $F_Y(y)$
 
+# a) Zadání: určete distribuční funkci Y = 3X + 1.
+# Řešení: Rostoucí transformaci invertujeme a dosadíme do F_X.
 distribucni_funkce_y <- function(y) distribucni_funkce((y - 1) / 3)
 y <- seq(-3, 2, length.out = 200)
 plot(y, distribucni_funkce_y(y), type = "l", xlab = "y", ylab = "F_Y(y)")
@@ -248,6 +299,8 @@ plot(y, distribucni_funkce_y(y), type = "l", xlab = "y", ylab = "F_Y(y)")
 # **3. b)**
 # $f_Y(y)$
 
+# b) Zadání: určete hustotu Y.
+# Řešení: Do hustoty X dosadíme inverzní transformaci a vydělíme derivací 3.
 hustota_y <- function(y) hustota((y - 1) / 3) / 3
 integrate(hustota_y, -2, 1)$value
 plot(y, hustota_y(y), type = "l", xlab = "y", ylab = "f_Y(y)")
@@ -255,6 +308,8 @@ plot(y, hustota_y(y), type = "l", xlab = "y", ylab = "f_Y(y)")
 # **3. c)**
 # $E(Y), D(Y), \sigma(Y)$
 
+# c) Zadání: určete E(Y), D(Y) a směrodatnou odchylku.
+# Řešení: Momentové integrály ověříme lineárními transformačními vztahy.
 # E(Y)
 y_fy <- function(y) {
   fy <- hustota_y(y)
@@ -264,11 +319,9 @@ y_fy <- function(y) {
 stredni_hodnota_y <- integrate(y_fy, -2, 1)$value
 stredni_hodnota_y
 0
-
 # alternativně
 stredni_hodnota_y <- 3 * stredni_hodnota_x + 1
 stredni_hodnota_y
-
 # E(Y^2)
 yy_fy <- function(y) {
   fy <- hustota_y(y)
@@ -278,16 +331,13 @@ yy_fy <- function(y) {
 druhy_moment_y <- integrate(yy_fy, -2, 1)$value
 druhy_moment_y
 1 / 2
-
 # D(Y)
 rozptyl_y <- druhy_moment_y - stredni_hodnota_y^2
 rozptyl_y
 1 / 2
-
 # alternativně
 rozptyl_y <- 3^2 * rozptyl_x
 rozptyl_y
-
 # sigma(Y)
 sqrt(rozptyl_y)
 sqrt(2) / 2

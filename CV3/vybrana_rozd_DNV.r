@@ -179,14 +179,26 @@ phyper(1, m = 250, n = 150000 - 250, k = 300, lower.tail = FALSE)
 #
 # **Postup řešení.** Počet poruch má binomické rozdělení s n = 4 a p = 0,02.
 
+# a) Zadání: určete a vykreslete pravděpodobnostní a distribuční funkci počtu poruch.
+# Řešení: Počet poruch má binomické rozdělení se čtyřmi nezávislými pokusy.
 x <- 0:4
 pravdepodobnosti <- dbinom(x, 4, 0.02)
 data.frame(x, pravdepodobnosti, distribucni_funkce = pbinom(x, 4, 0.02))
+par(bg = "white")
 plot(x, pravdepodobnosti, type = "h", xlab = "Počet poruch", ylab = "p(x)")
 plot(stepfun(x, c(0, cumsum(pravdepodobnosti))), main = "Distribuční funkce", ylab = "F(x)")
+
+# b) Zadání: určete pravděpodobnost právě dvou poruch.
+# Řešení: Vyhodnotíme binomickou pravděpodobnost v hodnotě 2.
 pravdepodobnost_dve <- dbinom(2, 4, 0.02)
 pravdepodobnost_dve
+
+# c) Zadání: určete pravděpodobnost právě dvou poruch za podmínky alespoň jedné.
+# Řešení: Podmíněnou pravděpodobnost získáme podílem, protože dvě poruchy implikují alespoň jednu.
 pravdepodobnost_dve / pbinom(0, 4, 0.02, lower.tail = FALSE)
+
+# d) Zadání: určete střední hodnotu, směrodatnou odchylku a modus.
+# Řešení: Použijeme charakteristiky binomického rozdělení a maximum jeho hmotnosti.
 c(stredni_hodnota = 4 * 0.02, smerodatna_odchylka = sqrt(4 * 0.02 * 0.98))
 x[pravdepodobnosti == max(pravdepodobnosti)]
 
@@ -231,9 +243,13 @@ ppois(0, lambda = 10 / 10000 * 100, lower.tail = FALSE)
 #
 # - **b)** hledáme nejmenší n s P(Bi(n, 0,05) ≤ 3) < 0,01.
 
+# a) Zadání: určete pravděpodobnost ztráty průkazu během 60 dní.
+# Řešení: Ztráta nastane při nejméně čtyřech pokutách, proto použijeme pravý binomický ocas.
 pbinom(3, size = 60, prob = 0.05, lower.tail = FALSE)
+
+# b) Zadání: určete první den, kdy pravděpodobnost držení průkazu klesne pod 0,01.
+# Řešení: Kvantilem času do čtvrté pokuty najdeme kandidáta a ověříme ostrou mez i minimalitu.
 pocet_dni <- qnbinom(0.99, size = 4, prob = 0.05) + 4
-# Ověříme ostrou mez a minimalitu.
 pbinom(3, size = c(pocet_dni - 1, pocet_dni), prob = 0.05)
 pocet_dni
 
@@ -248,9 +264,14 @@ pocet_dni
 # **Postup řešení.** Kvantilem negativně binomického rozdělení určíme počet neúspěchů, poté přičteme
 # čtyři úspěchy.
 
+# a) Zadání: určete nejmenší počet uchazečů pro alespoň čtyři úspěchy s pravděpodobností 0,9.
+# Řešení: Kvantilem počtu neúspěchů do čtvrtého úspěchu získáme počet oslovených a ověříme sousední hodnoty.
 pocet_uchazecu <- qnbinom(0.9, size = 4, prob = 0.25) + 4
 pocet_uchazecu
 pbinom(3, c(pocet_uchazecu - 1, pocet_uchazecu), 0.25, lower.tail = FALSE)
+
+# b) Zadání: určete pravděpodobnost, že z deseti uchazečů neuspěje nikdo.
+# Řešení: Vyhodnotíme binomickou hmotnost pro nula úspěchů.
 dbinom(0, size = 10, prob = 0.25)
 
 # ### 8. Online poradenství
@@ -263,7 +284,12 @@ dbinom(0, size = 10, prob = 0.25)
 #
 # **Postup řešení.** Hodinový parametr je 4, za osmihodinovou směnu 32.
 
+# a) Zadání: určete pravděpodobnost nulové návštěvy během hodiny.
+# Řešení: Dva zákazníci za půlhodinu dávají Poissonův parametr 4 za hodinu.
 dpois(0, lambda = 4)
+
+# b) Zadání: určete charakteristiky počtu zákazníků za osmihodinovou směnu.
+# Řešení: Parametr za osm hodin je 32 a u Poissonova rozdělení se rovná střední hodnotě i rozptylu.
 c(stredni_hodnota = 32, rozptyl = 32, smerodatna_odchylka = sqrt(32))
 
 #
@@ -422,6 +448,8 @@ distribucni_hodnoty
 # nezávislé pokusy se stejnou pravděpodobností výhry (např. nezávislá slosování). Pevně vybrané
 # různé sloupce v jednom slosování obecně nezávislé nejsou.
 
+# a) Zadání: určete pravděpodobnost výhry v jednom sloupci.
+# Řešení: Počet shod má hypergeometrické rozdělení a výhra znamená alespoň tři shody.
 # Y ... počet uhádnutých čísel v 6 tažených ze 49
 # Y ~ H(N = 49, M = 6, n = 6)
 
@@ -437,10 +465,12 @@ pravdepodobnost_vyhry
 # **b)** Jaká je pravděpodobnost, že proto, aby sázející vyhrál, bude muset vyplnit právě tři
 # sloupce.
 
+# b) Zadání: určete pravděpodobnost výhry právě ve třetím nezávislém pokusu.
+# Řešení: Čas do první výhry modelujeme geometrickým rozdělením v konvenci R.
 # X … počet sloupců, které bude muset sázející vyplnit, aby vyhrál
 # X ~ NB(k = 1, p = pravdepodobnost_vyhry)
 
-# a) P(X = 3)
+# b) P(X = 3)
 k <- 1
 p <- pravdepodobnost_vyhry
 
@@ -449,24 +479,32 @@ dnbinom(3 - k, k, pravdepodobnost_vyhry)
 # **c)** Jaká je pravděpodobnost, že proto, aby sázející vyhrál, bude muset vyplnit alespoň 5
 # sloupců.
 
-# b) P(X >= 5) = 1 - P(X < 5) = 1 - (P(X <= 5) - P(X = 5))
+# c) Zadání: určete pravděpodobnost potřeby alespoň pěti pokusů.
+# Řešení: Použijeme pravý ocas doby do první výhry.
+# c) P(X >= 5) = 1 - P(X < 5) = 1 - (P(X <= 5) - P(X = 5))
 
 pnbinom(4 - k, k, pravdepodobnost_vyhry, lower.tail = FALSE)
 
 # **d)** Jaká je pravděpodobnost, že proto, aby sázející vyhrál, bude muset vyplnit méně než 10
 # sloupců.
 
-# c) P(X < 10) = P(X <= 10) - P(X = 10)
+# d) Zadání: určete pravděpodobnost potřeby méně než deseti pokusů.
+# Řešení: Kumulujeme geometrické rozdělení nejvýše do devátého pokusu.
+# d) P(X < 10) = P(X <= 10) - P(X = 10)
 pnbinom(9 - k, k, pravdepodobnost_vyhry)
 
 # **e)** Jaká je pravděpodobnost, že proto, aby sázející vyhrál, bude muset vyplnit více než 5 a
 # nejvýše 10 sloupců?
 
+# e) Zadání: určete pravděpodobnost více než pěti a nejvýše deseti pokusů.
+# Řešení: Odečteme dvě kumulativní pravděpodobnosti se správnými mezemi.
 # P(5 < X <= 10) = P(X <= 10) - P(X <= 5)
 pnbinom(10 - k, k, pravdepodobnost_vyhry) - pnbinom(5 - k, k, pravdepodobnost_vyhry)
 
 # **f)** Jaký je průměrný počet sloupců které musí hráč vyplnit dokud nevyhraje?
 
+# f) Zadání: určete průměrný počet pokusů do první výhry.
+# Řešení: Střední hodnota geometrického času včetně úspěšného pokusu je převrácená pravděpodobnost výhry.
 # X ~ NB(k = 1, p = pravdepodobnost_vyhry)
 # chceme spočítat E(X)
 # podle vzorce E(X) = k/pi
@@ -478,6 +516,8 @@ pnbinom(10 - k, k, pravdepodobnost_vyhry) - pnbinom(5 - k, k, pravdepodobnost_vy
 #
 # **a)** Jaká je střední hodnota počtu hodů.
 
+# a) Zadání: určete střední počet hodů do desáté šestky.
+# Řešení: Použijeme střední hodnotu celkového počtu pokusů do desátého úspěchu.
 # X … hodů kostkou než hodíme 10 šestek
 # X ~ NB(k = 10, p = 1/6)
 
@@ -491,5 +531,7 @@ stredni_hodnota
 # S kolika hody nejméně musíme počítat, pokud chceme, aby pravděpodobnost, že se nám podaří naházet
 # 10 šestek, byla alespoň 70%.
 
+# b) Zadání: určete nejmenší počet hodů pro alespoň 70% šanci deseti šestek.
+# Řešení: Ke kvantilu počtu neúspěchů přičteme deset úspěšných hodů.
 # P(X <= k) >= 0.7
 qnbinom(0.7, k, p) + k

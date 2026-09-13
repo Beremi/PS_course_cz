@@ -1,31 +1,29 @@
 # Pravděpodobnost a statistika
 
-České materiály ke cvičením z pravděpodobnosti a statistiky. Zdrojové materiály
-jsou notebooky Jupyter v jazyce R; doprovodné soubory `.r` jsou jejich čitelné
-exporty.
+Materiály ke cvičením obsahují český výklad, zadání a řešení v jazyce R. Vyberte si příslušný týden v přehledu níže. Notebooky `.ipynb` umožňují spouštět výpočty a upravovat je; soubory `.r` obsahují stejný kód s komentáři.
 
-## Spuštění
+## Jak začít
+
+### V prohlížeči přes GitHub Codespaces
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Beremi/PS_course_cz?quickstart=1)
 
-V GitHub Codespaces vytvořte nový Codespace pro tento repozitář. Ve VS Code s
-nainstalovaným rozšířením **Dev Containers** otevřete repozitář a zvolte
-**Dev Containers: Reopen in Container**. Po sestavení otevřete notebook a vpravo
-nahoře vyberte kernel **R 4.5**.
+1. Přihlaste se na GitHub a tlačítkem výše vytvořte Codespace.
+2. Počkejte, až se připraví prostředí. R i potřebné balíčky jsou součástí kontejneru.
+3. Otevřete notebook pro dané cvičení a vpravo nahoře vyberte kernel **R 4.5**.
+4. Spouštějte buňky postupně shora dolů pomocí **Shift+Enter**. Tlačítko **Run All** spustí celý notebook.
 
-Balíčky se instalují při sestavení kontejneru. Pokud správce repozitáře zapne
-Codespaces prebuild, stejný krok se provede před vytvořením Codespace; při běžném
-připojení se balíčky znovu neinstalují. Podrobnosti jsou v
-[dokumentaci prostředí](docs/environment.md).
+### Ve VS Code na vlastním počítači
 
-Volitelné rozhraní JupyterLab spustíte v terminálu:
+Potřebujete VS Code, běžící Docker a rozšíření **Dev Containers**. Stáhněte nebo naklonujte tento repozitář, otevřete jeho složku ve VS Code a zvolte **Dev Containers: Reopen in Container**. Po přípravě prostředí otevřete notebook a vyberte kernel **R 4.5** stejně jako v Codespaces.
 
-```bash
-jupyter lab --ip=0.0.0.0 --no-browser --port=8888
-```
+## Jak pracovat s úlohami
 
-VS Code nebo Codespaces nabídne otevření přesměrovaného portu 8888. Pro běžnou
-práci stačí vestavěný editor notebooků ve VS Code.
+Nejprve projděte výklad a vyzkoušejte ukázky. Doplňující úlohy následují po výkladu; část **Původní ze sbírky** najdete na konci. Zkuste úlohu nejdříve vyřešit sami a poté porovnejte postup s řešením.
+
+U vícedílných úloh má každá podotázka vlastní buňku. Úvodní komentář shrnuje zadání a vysvětluje výpočet. Přípravnou buňku s načtením dat spusťte před řešením jednotlivých částí. Datové soubory ponechte na původních místech, aby fungovaly relativní cesty.
+
+Pokud se výsledek liší po spouštění buněk v různém pořadí, restartujte kernel a použijte **Run All**. Podrobnější ovládání najdete v [návodu k notebookům](tutorials/jupyter.ipynb).
 
 ## Obsah kurzu
 
@@ -44,27 +42,8 @@ práci stačí vestavěný editor notebooků ve VS Code.
 | 11 | Porovnání více výběrů | [vícevýběrové testy](CV11/vicevyberove_testy.ipynb), [post-hoc rozšíření](CV11/extra.ipynb) |
 | 12 | Testy dobré shody a kategoriální data | [dobrá shoda a závislost](CV12/testy_dobre_shody_analyza_zavislosti.ipynb) |
 
-Další materiály:
+## Další materiály
 
-- [mapa původu úloh](docs/source-map.md),
-- [pravidla odborné a jazykové revize](docs/revision-guidelines.md),
-- [návod k Jupyteru](tutorials/jupyter.ipynb),
-- [podpůrné notebooky](support_files/),
-- [ukázka zkoušky](zkouska_ukazka/),
-- [neřešené příklady](PL_neresene.pdf).
-
-## Kontrola a export
-
-Z kořene repozitáře lze ověřit prostředí a strukturu notebooků:
-
-```bash
-./scripts/check-environment.sh
-python3 scripts/check_notebooks.py
-python3 scripts/check_language_server.py
-python3 scripts/check_reference_cases.py
-python3 scripts/export_notebooks.py --check
-```
-
-Poslední příkaz pouze oznámí, které exporty `.r` nejsou aktuální. Správce je
-obnoví příkazem `python3 scripts/export_notebooks.py`; zdrojem pro úpravy vždy
-zůstává notebook `.ipynb`.
+- [Materiály Martiny Litschmannové a společné podklady podle týdnů](docs/source-map.md)
+- [Ukázková zkouška s řešením](zkouska_ukazka/raw_reseni.ipynb)
+- [Příklady k samostatnému procvičení](PL_neresene.pdf)

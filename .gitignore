@@ -398,3 +398,8 @@ zkouska_ukazka/test.ipynb
 **/.ipynb_checkpoints/
 **/vystupy/
 __pycache__/
+
+# Pokyny pro asistenty zůstávají pouze lokálně.
+AGENTS.md
+AGENTS.override.md
+agents.md

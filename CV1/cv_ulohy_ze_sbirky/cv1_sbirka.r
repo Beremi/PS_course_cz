@@ -55,6 +55,75 @@ kombinace_opak <- function(n, k) {
   return(choose(n + k - 1, k)) # použijeme známý vzorec
 }
 
+# ## Jak volit kombinatorický postup
+#
+# Nejprve určíme, zda rozlišujeme pořadí a zda se mohou prvky opakovat. Pro výběr $k$ prvků z $n$
+# tak dostáváme
+# $$
+# V(n,k)=\frac{n!}{(n-k)!},\qquad V^*(n,k)=n^k,
+# $$
+# $$
+# P(n)=n!,\qquad
+# P^*(n_1,\ldots,n_r)=\frac{(n_1+\cdots+n_r)!}{n_1!\cdots n_r!},
+# $$
+# a
+# $$
+# C(n,k)=\binom nk,\qquad C^*(n,k)=\binom{n+k-1}{k}.
+# $$
+# V kódu tyto případy zapisujeme pomocí již definovaných funkcí `variace`, `variace_opak`,
+# `permutace`, `permutace_opak`, `kombinace` a `kombinace_opak`. Před použitím vzorce ověříme jeho
+# předpoklady; například výběr bez opakování vyžaduje $k\leq n$.
+#
+# Složené úlohy rozložíme na kroky. Po sobě prováděné nezávislé volby násobíme, vzájemně se
+# vylučující případy sčítáme a podmínku „alespoň“ často řešíme doplňkem. Pokud jsme každé neoznačené
+# rozdělení započítali ve všech $r!$ pořadích skupin, vydělíme počet hodnotou `permutace(r)`. Při
+# zákazu prázdných skupin použijeme princip inkluze a exkluze; pro tři označené skupiny například
+# $$
+# 3^n-\binom31 2^n+\binom32 1^n.
+# $$
+#
+# V konečném prostoru stejně pravděpodobných možností je pravděpodobnost podíl příznivých a všech
+# možností. `combn()` může malé neuspořádané výběry vypsat a `sample()` ukázat náhodné pořadí;
+# `set.seed()` zajišťuje opakovatelnost ukázky. Výpis ani simulace nenahrazují přesný kombinatorický
+# výpočet.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `c()` | `…` | Spojíme hodnoty do vektoru, například počty nebo pravděpodobnosti. |
+# | `data.frame()` | `…` | Vytvoříme tabulku se sloupci, které mohou mít různé datové typy. |
+# | `factorial()` | `x` | Spočteme faktoriál; používáme jej také uvnitř vlastních kombinatorických
+# funkcí. |
+# | `choose()` | `n`, `k` | Spočteme kombinační číslo; v kombinatorických řešeních jej zastupuje
+# funkce `kombinace()`. |
+# | `combn()` | `x`, `m` | Vypíšeme všechny kombinace dané velikosti, například možné dvojice
+# kuliček. |
+# | `variace()` | `n`, `k` | Spočteme uspořádané výběry bez opakování; `n` je počet prvků, `k` délka
+# výběru. |
+# | `variace_opak()` | `n`, `k` | Spočteme uspořádané výběry s opakováním jako mocninu n^k. |
+# | `permutace()` | `n` | Spočteme všechna pořadí `n` různých prvků. |
+# | `permutace_opak()` | `pocty` | Spočteme pořadí při opakování prvků; `pocty` udává četnosti
+# jejich druhů. |
+# | `kombinace()` | `n`, `k` | Spočteme výběry bez pořadí a bez opakování. |
+# | `kombinace_opak()` | `n`, `k` | Spočteme výběry bez pořadí s opakováním druhů. |
+# | `return()` | `value` | Vrátíme výsledek z vlastní funkce. |
+# | `prod()`, `sum()` | `…` | Sečteme (`sum`) nebo vynásobíme (`prod`) hodnoty, například
+# pravděpodobnosti. |
+# | `set.seed()` | `seed` | Nastavíme počáteční stav generátoru pro opakovatelné simulace. |
+# | `sample()` | `x` | Provedeme náhodný výběr; `replace` určuje, zda se prvky mohou opakovat. |
+# | `paste()` | `…` | Sestavíme textové popisky; `paste0` spojuje bez výchozí mezery. |
+# | `par()` | `bg` | Nastavíme vzhled základních grafů, zejména bílé pozadí a rozložení panelů. |
+# | `pdf.options()` | `bg` | Nastavíme bílé pozadí nových grafických zařízení používaných
+# notebookem. |
+
 # ## Původní ze sbírky
 #
 # ### Příklad 1.

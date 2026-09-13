@@ -103,3 +103,35 @@ matice_a - matice_b
 matice_a * matice_b
 
 matice_a %*% matice_c
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `c()` | `…` | Spojíme hodnoty do vektoru, například počty nebo pravděpodobnosti. |
+# | `as.integer()` | `x` | Převedeme hodnoty na celá čísla a ukážeme rozdíl datových typů. |
+# | `class()` | `x` | Zjistíme třídu objektu a způsob, jak s ním R pracuje. |
+# | `cbind()`, `rbind()` | `…` | Spojíme stejně dlouhé údaje po sloupcích (`cbind`) nebo řádcích
+# (`rbind`). |
+# | `data.frame()` | `…` | Vytvoříme tabulku se sloupci, které mohou mít různé datové typy. |
+# | `matrix()` | `data`, `nrow`, `ncol`, `byrow` | Uspořádáme hodnoty do matice; rozměry a pořadí
+# plnění zadáme explicitně. |
+# | `diag()` | `x`, `nrow` | Vytvoříme diagonální matici nebo získáme její diagonálu. |
+# | `factor()` | `x` | Převedeme kategorii na faktor pro četnosti, seskupení a statistické modely. |
+# | `levels()` | `x` | Zjistíme nebo nastavíme úrovně faktoru. |
+# | `rep()` | `x`, `…` | Zopakujeme hodnoty při vytváření dat a skupin. |
+# | `seq()` | `…` | Vytvoříme posloupnost hodnot, například osu grafu. |
+# | `factorial()` | `x` | Spočteme faktoriál; používáme jej také uvnitř vlastních kombinatorických
+# funkcí. |
+# | `choose()` | `n`, `k` | Spočteme kombinační číslo; v kombinatorických řešeních jej zastupuje
+# funkce `kombinace()`. |
+# | `par()` | `bg` | Nastavíme vzhled základních grafů, zejména bílé pozadí a rozložení panelů. |
+# | `pdf.options()` | `bg` | Nastavíme bílé pozadí nových grafických zařízení používaných
+# notebookem. |

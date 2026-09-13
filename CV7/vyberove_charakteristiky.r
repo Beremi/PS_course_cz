@@ -76,7 +76,7 @@ fx <- df(x = x, df1 = n, df2 = m) # hustota pravděpodobnosti Fisherova–Snedec
 
 plot(x, fx, type = "l")
 
-Fx <- pf(q = x, df1 = n, df2 = m) # hustota pravděpodobnosti Fisherova–Snedecorova rozdělení
+Fx <- pf(q = x, df1 = n, df2 = m) # distribuční funkce pravděpodobnosti Fisherova–Snedecorova rozdělení
 
 plot(x, Fx, type = "l")
 
@@ -162,6 +162,55 @@ qqline(prumery)
 mean(prumery)
 sd(prumery)
 sigma / sqrt(velikost_vyberu)
+
+# ## Centrální limitní věta a normální aproximace
+#
+# Pro nezávislé stejně rozdělené veličiny s konečnou střední hodnotou $\mu$ a konečným kladným
+# rozptylem $\sigma^2$ mají průměr a součet charakteristiky
+# $$
+# E(\bar X)=\mu,\quad D(\bar X)=\frac{\sigma^2}{n},\qquad
+# E\!\left(\sum_iX_i\right)=n\mu,\quad D\!\left(\sum_iX_i\right)=n\sigma^2.
+# $$
+# Jsou-li původní veličiny normální, jsou tato rozdělení normální přesně. Jinak centrální limitní
+# věta dává pro dostatečně velké $n$ aproximaci; její kvalita závisí na původním rozdělení a bývá
+# horší v krajních ocasech. Z pouhé střední hodnoty a směrodatné odchylky proto nelze určit
+# pravděpodobnost jednotlivého pozorování.
+#
+# Pro počet úspěchů $Y\sim\operatorname{Bi}(n,p)$ platí $E(Y)=np$ a $D(Y)=np(1-p)$. Pokud jsou $np$
+# i $n(1-p)$ dostatečně velké, můžeme použít normální aproximaci
+# $$
+# Y\approx N\bigl(np,np(1-p)\bigr).
+# $$
+# Při převodu celočíselné meze použijeme korekci na spojitost: například $P(Y\leq k)$ aproximujeme
+# hodnotou $P(Z\leq k+0{,}5)$. Pro výběrový podíl $\hat p=Y/n$ je směrodatná odchylka
+# $\sqrt{p(1-p)/n}$. Přesný výpočet pomocí binomické distribuční funkce použijeme jako referenci,
+# kdykoli je dostupný.
+#
+# Pravděpodobnosti výběrového rozptylu založené na $\chi^2$ vztahu jsou přesné pouze pro nezávislý
+# výběr z normální populace. Pozorovanou výběrovou odchylku nelze bez dalšího dosadit za neznámou
+# populační odchylku a výsledek označit za přesný; takové dosazení je dodatečný modelový odhad.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `dchisq()`, `df()`, `dt()` | `x`, `df` (stupně volnosti), `df1` (čitatelové stupně volnosti),
+# `df2` (jmenovatelové stupně volnosti) | Vykreslíme hustotu chí-kvadrát, Studentova nebo
+# Fisherova–Snedecorova rozdělení. |
+# | `pchisq()`, `pf()`, `pt()` | `q`, `df` (stupně volnosti), `lower.tail` (levý / pravý chvost),
+# `df1` (čitatelové stupně volnosti), `df2` (jmenovatelové stupně volnosti) | Vypočteme kumulativní
+# pravděpodobnosti nebo chvosty rozdělení výběrových charakteristik. |
+# | `pravdepodobnost_jednotlivec()` | `sigma` | Vyjádříme pravděpodobnost přežití jednotlivce jako
+# funkci neznámé populační odchylky. |
+# | `pravdepodobnost_prumer()` | `sigma`, `n` | Vyjádříme pravděpodobnost pro výběrový průměr v
+# závislosti na odchylce a rozsahu. |
 
 # ## Doplňující úlohy
 #

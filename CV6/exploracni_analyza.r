@@ -678,6 +678,141 @@ prumer
 
 round(prumer, digits = 1)
 
+# ## Postup od importu k porovnání skupin
+#
+# Po každém importu ověříme rozměry tabulky, názvy a typy sloupců a několik řádků. Dvě reprezentace
+# stejných dat porovnáváme až po sjednocení názvů, pořadí řádků, typů a jednotek; shodný počet řádků
+# sám shodu dat nedokazuje. `all.equal()` slouží k numerické kontrole s tolerancí a jeho výsledek
+# musíme skutečně vyhodnotit. Při spojování listů přidáme identifikátor zdroje před `bind_rows()`,
+# abychom zachovali původ každého řádku.
+#
+# Novou číselnou veličinu odvozujeme až po sjednocení jednotek; například BMI počítáme jako hmotnost
+# v kilogramech dělenou druhou mocninou výšky v metrech. Kategorie vytváříme z věcně zdůvodněných
+# hranic pomocí podmínek v `if_else()` nebo `case_when()`. Vzájemně se překrývající podmínky se
+# vyhodnocují v pořadí, proto nejprve zapisujeme specifičtější případy a nakonec úplnou výchozí
+# větev. `factor()` používáme tehdy, když potřebujeme zachovat množinu nebo pořadí kategorií; pořadí
+# úrovní ovlivňuje tabulky i osy grafů.
+#
+# Při porovnání skupin počítáme souhrny a pravidla pro odlehlost uvnitř stejné skupiny, kterou
+# ukazuje graf. Boxploty srovnatelných skupin kreslíme na společné ose. Histogramy a Q–Q grafy
+# můžeme rozdělit do facetů, ale zachováme srovnatelné měřítko a uvedeme velikosti skupin. Odlehlé
+# hodnoty pouze označíme; pomocnou variantu bez nich porovnáváme s původními daty a věcný důvod
+# případného vyloučení dokumentujeme. Export zapisujeme do nové cesty a před zápisem vytvoříme
+# cílový adresář, nikdy nepřepisujeme zdrojový soubor.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `min()` | `…`, `na.rm` (vynechání NA) | Najdeme největší (`max`) nebo nejmenší (`min`) hodnotu.
+# |
+# | `seq_len()` | `length.out` | Vytvoříme bezpečnou posloupnost indexů podle objektu nebo zadaného
+# počtu. |
+# | `cat()` | `…` | Zobrazíme výsledek nebo vysvětlující zprávu; `cat` skládá textový výstup. |
+# | `getwd()` | bez argumentů | Zjistíme pracovní složku, vůči níž se vyhodnocují relativní cesty k
+# datům. |
+# | `file.exists()` | `…` | Ověříme, zda existuje požadovaný vstupní soubor. |
+# | `file.path()` | `…` | Sestavíme cestu ke vstupnímu či výstupnímu souboru. |
+# | `list.files()` | `path` | Vypíšeme soubory ve složce a případně je omezíme vzorem názvu. |
+# | `dir.create()` | `path`, `showWarnings` | Vytvoříme složku pro regenerovatelné výstupy. |
+# | `library()` | `package` | Načteme balíček, aby bylo možné volat jeho funkce bez předpony. |
+# | `read.csv()`, `read.csv2()` | `file` | Načteme CSV; varianty se liší výchozím oddělovačem polí a
+# desetinným znakem. |
+# | `openxlsx::read.xlsx()`, `readxl::read_excel()` | `xlsxFile`, `sheet`, `path`, `skip` | Načteme
+# Excel, vybereme list a případně přeskočíme úvodní řádky. |
+# | `write.csv()` | `x`, `file`, `row.names` | Uložíme tabulku do nového CSV souboru. |
+# | `openxlsx::write.xlsx()`, `writexl::write_xlsx()` | `x`, `file`, `rowNames`, `path` | Uložíme
+# tabulku nebo listy do nového souboru Excel. |
+# | `colnames()`, `names()` | `x` | Zjistíme nebo změníme názvy složek objektu, sloupců či řádků. |
+# | `dim()`, `nrow()` | `x` | Zjistíme rozměry tabulky nebo počet jejích řádků či sloupců. |
+# | `head()`, `tail()` | `x` | Prohlédneme začátek nebo konec dat bez výpisu celého souboru. |
+# | `str()` | `object` | Zkontrolujeme strukturu, datové typy a ukázku hodnot objektu. |
+# | `summary()` | `object` | Získáme základní souhrn dat nebo výslednou tabulku statistického
+# modelu. |
+# | `as.data.frame()` | `x` | Převedeme tabulkový objekt na běžný datový rámec pro funkce základního
+# R. |
+# | `stack()` | `x` | Převedeme sloupce na dlouhou tabulku hodnot a označení skupiny. |
+# | `reshape()` | `data`, `direction`, `varying`, `v.names`, `times`, `timevar` | Přeuspořádáme
+# související měření mezi širokým a dlouhým formátem. |
+# | `bind_rows()` | `…` | Spojíme více datových tabulek pod sebe podle názvů sloupců. |
+# | `select()` | `.data`, `…` | Vybereme nebo vynecháme sloupce datové tabulky. |
+# | `filter()` | `.data`, `…` | Vybereme řádky splňující podmínky, například konkrétní skupinu. |
+# | `mutate()` | `.data`, `…` | Vytvoříme či upravíme sloupce, například BMI nebo rozdíl párových
+# měření. |
+# | `if_else()` | `condition`, `true`, `false` | Vytvoříme sloupec podle logické podmínky se
+# zachováním jednotného datového typu. |
+# | `case_when()` | `…` | Vytvoříme kategorie pomocí několika podmínek vyhodnocovaných postupně. |
+# | `summarise()` | `.data`, `…` | Spočteme souhrny celkem nebo po skupinách; `summarize` je
+# alternativní název `summarise`. |
+# | `group_by()` | `.data`, `…` | Určíme skupiny, pro které se mají následující souhrny vypočítat
+# zvlášť. |
+# | `arrange()` | `.data`, `…` | Seřadíme řádky podle zadaných sloupců. |
+# | `desc()` | `x` | Určíme sestupné řazení uvnitř `arrange()`. |
+# | `count()` | `x`, `…`, `name` | Sestavíme tabulku absolutních četností kategorií. |
+# | `n()` | bez argumentů | Vrátíme počet řádků právě zpracovávané skupiny v dplyr. |
+# | `row_number()` | bez argumentů | Přidáme pořadové číslo řádku jako identifikátor pozorování. |
+# | `pull()` | `.data`, `var` | Z tabulky získáme jeden sloupec jako vektor pro další výpočty. |
+# | `reorder()` | `x`, `X`, `FUN`, `na.rm` (vynechání NA) | Seřadíme úrovně faktoru podle souhrnné
+# hodnoty, například mediánu. |
+# | `table()` | `…` | Sestavíme četnosti kategorií nebo kontingenční tabulku. |
+# | `prop.table()` | `x` | Převedeme četnosti na podíly celkem, po řádcích nebo po sloupcích. |
+# | `t()` | `x` | Transponujeme matici, například pro vhodnou orientaci grafu. |
+# | `median()` | `x`, `na.rm` (vynechání NA) | Spočteme medián jako odolnější charakteristiku
+# polohy. |
+# | `quantile()` | `x`, `probs`, `na.rm` (vynechání NA) | Určíme vybrané výběrové kvantily, zejména
+# kvartily. |
+# | `IQR()` | `x`, `na.rm` (vynechání NA) | Spočteme mezikvartilové rozpětí jako míru variability. |
+# | `sd()`, `var()` | `x`, `na.rm` (vynechání NA) | Spočteme výběrový rozptyl (`var`) a výběrovou
+# směrodatnou odchylku (`sd`). |
+# | `moments::skewness()` | `x`, `na.rm` (vynechání NA) | Popíšeme asymetrii rozdělení pomocí
+# výběrové šikmosti. |
+# | `moments::kurtosis()` | `x`, `na.rm` (vynechání NA) | Spočteme špičatost; pro exces v našich
+# výpočtech odečteme 3. |
+# | `rstatix::get_summary_stats()` | `data`, `…`, `type` | Získáme souhrnnou tabulku popisných
+# charakteristik, případně po skupinách. |
+# | `rstatix::identify_outliers()` | `data`, `…` | Označíme odlehlé hodnoty pomocí IQR; jejich
+# odstranění vyžaduje samostatné zdůvodnění. |
+# | `is.na()` | `x` | Zjistíme, které hodnoty chybějí, a zohledníme je při výpočtu. |
+# | `na.omit()` | `object` | Vytvoříme pomocný objekt bez chybějících hodnot. |
+# | `abs()` | `x` | Spočteme absolutní rozdíl, například při porovnání přesnosti souborů. |
+# | `all.equal()` | `target`, `current` | Porovnáme objekty se zohledněním numerické tolerance. |
+# | `stopifnot()` | `…` | Zastavíme výpočet, pokud neplatí požadovaná kontrolní podmínka. |
+# | `ceiling()` | `x` | Zaokrouhlíme číslo nahoru při přípravě požadovaného zobrazení. |
+# | `barplot()` | `height`, `col`, `main`, `space`, `xlab`, `ylab`, `names.arg` | Nakreslíme
+# sloupcový graf četností nebo podílů kategorií. |
+# | `boxplot()` | `x`, `formula` (vztah hodnoty ~ skupina), `data`, `xlab`, `ylab`, `main`, `…`,
+# `names` | Porovnáme polohu, variabilitu a odlehlé hodnoty jedné či více skupin. |
+# | `hist()` | `x`, `main`, `xlab`, `ylab`, `freq`, `breaks`, `probability` | Nakreslíme histogram
+# četností nebo hustoty číselných hodnot. |
+# | `density()` | `x` | Odhadneme hustotu z dat a doplníme ji do histogramu. |
+# | `qqline()`, `qqnorm()` | `y`, `xlab`, `ylab`, `main` | Porovnáme data s normálními kvantily a
+# přidáme orientační přímku. |
+# | `heat.colors()` | `n` | Vytvoříme jednoduchou barevnou nebo šedou paletu pro graf. |
+# | `pdf()`, `png()` | `file`, `encoding`, `width`, `height`, `filename` | Otevřeme výstupní
+# grafické zařízení a uložíme následující grafy do souboru. |
+# | `dev.off()` | bez argumentů | Uzavřeme grafické zařízení a dokončíme zápis obrázku do souboru. |
+# | `ggplot2::ggplot()` | `data`, `mapping` | Založíme graf ze zadané tabulky dat. |
+# | `ggplot2::aes()` | `x`, `sample` | Propojíme proměnné s osami grafu nebo s výběrovými kvantily.
+# |
+# | `ggplot2::geom_histogram()` | `bins`, `na.rm` (vynechání NA) | Přidáme histogram; `bins` určuje
+# požadovaný počet intervalů. |
+# | `ggplot2::facet_wrap()` | `facets` | Rozdělíme graf do panelů podle skupin. |
+# | `ggplot2::labs()` | `x`, `y` | Nastavíme srozumitelné názvy os a další popisky grafu. |
+# | `ggplot2::stat_qq()`, `ggplot2::stat_qq_line()` | `na.rm` (vynechání NA) | Vytvoříme Q–Q graf v
+# ggplot2 a přidáme referenční přímku. |
+# | `rexp()`, `runif()` | `n`, `rate` (intenzita), `min`, `max` | Vygenerujeme ukázkový náhodný
+# výběr z rovnoměrného nebo exponenciálního modelu. |
+# | `exploracni_overeni_normality()` | `data` | Naše pomocná funkce spojí jednoduché grafy a popis
+# tvaru; normalitu neprokazuje. |
+
 # ## Doplňující úlohy
 #
 # Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu

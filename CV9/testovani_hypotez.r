@@ -213,7 +213,49 @@ binom.test(x = x, n = n, p = 0.2, alternative = "greater")$p.value
 # H_A: pi < 0.2
 binom.test(x = x, n = n, p = 0.2, alternative = "less")$p.value
 
+# ## 5. Test průměru z agregovaných údajů
+#
+# Máme-li pouze rozsah $n$, výběrový průměr $\bar x$ a výběrovou směrodatnou odchylku $s$, můžeme
+# jednovýběrový t-test spočítat bez jednotlivých pozorování:
+# $$
+# t=\frac{\bar x-\mu_0}{s/\sqrt n}, \qquad t\sim t_{n-1} \text{ při } H_0.
+# $$
+# Předpokládáme nezávislý náhodný výběr z normálního rozdělení; z agregovaných údajů nelze tvar dat
+# ani odlehlá pozorování zkontrolovat. P-hodnotu získáme funkcí `pt()` ve směru alternativy a mez
+# intervalu funkcí `qt()`. Výsledek musí odpovídat testu `t.test()` nad původními daty se stejnou
+# hypotézou a hladinou.
+
+# ## 6. Ruční test směrodatné odchylky
+#
+# Pro nezávislý výběr z normálního rozdělení testujeme $H_0:\sigma=\sigma_0$ pomocí statistiky
+# $$
+# Q=\frac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}.
+# $$
+# Levostranná alternativa $\sigma<\sigma_0$ používá `pchisq(Q, n - 1)`, pravostranná opačný chvost a
+# oboustranný test oba chvosty. Odpovídající interval získáme inverzí kvantilů `qchisq()`. Funkce
+# `EnvStats::varTest(..., sigma.squared = sigma0^2)` provádí tentýž test a vrací interval rozptylu;
+# pro směrodatnou odchylku odmocníme jeho meze. Metoda je citlivá na nenormalitu.
+#
+# U jedné pravděpodobnosti modelujeme počet úspěchů $X\sim\mathrm{Bin}(n,p)$. `binom.test()` používá
+# přesné binomické pravděpodobnosti a vrací Clopperův–Pearsonův interval; jeho podmínkou jsou
+# nezávislé pokusy se stejnou pravděpodobností úspěchu.
+
 # ---
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | Žádná další funkce | — | Používáme funkce z předchozích cvičení; jejich nové statistické použití
+# vysvětluje výklad výše. |
 
 # ## Doplňující úlohy
 #
@@ -373,19 +415,18 @@ hist(preziti$hodnoty)
 # hodnoty legitimní; případné vyřazení musí mít předem obhajitelné pravidlo a analýza má uvést
 # citlivost závěru.
 
-# Cílovým parametrem je medián, proto použijeme znaménkový test.
-# H0: median = 22,2 měsíce; HA: median > 22,2 měsíce
-BSDA::SIGN.test(preziti$hodnoty, md = 22.2, alternative = "greater", conf.level = .95)
-# Nezamítnutí H0 není důkaz rovnosti mediánu.
+# Příklad 2: testujeme zadaný populační průměr, H0: mu = 22,2 proti HA: mu > 22,2 měsíce.
+# Při n = 100 používáme jednostranný t-test jako aproximaci pro průměr i přes pozorovanou pravostrannou šikmost.
+test_prumeru_preziti <- t.test(
+  preziti$hodnoty, mu = 22.2, alternative = "greater", conf.level = 0.95
+)
+test_prumeru_preziti
+# Výsledek porovnává léčený výběr s historickou hodnotou; bez kontrolní skupiny nedokládá příčinný účinek léku.
 
-# lepší závěr je, že medián doby přežití se statisticky významně neliší od 22,2 měsíců
-
-# H0: median = 22,2 měsíců
-# Ha: median != 22,2 měsíců
-
-BSDA::SIGN.test(preziti$hodnoty,
-  md = 22.2,
-  alternative = "two.sided", conf.level = 0.95
+# Volitelná odlišná otázka: H0: medián = 22,2 proti HA: medián > 22,2 měsíce.
+# Znaménkový test nevyžaduje symetrii, ale odpovídá mediánu, nikoli průměru z původního zadání.
+BSDA::SIGN.test(
+  preziti$hodnoty, md = 22.2, alternative = "greater", conf.level = 0.95
 )
 
 # pokud chceme výsledek zaokrouhlit

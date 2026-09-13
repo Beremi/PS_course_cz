@@ -11,6 +11,58 @@
 # nezáporné a jejich součet je jedna. Marginální rozdělení získáme součty přes druhou proměnnou.
 # Podmíněné pravděpodobnosti dělíme pravděpodobností podmínky, která musí být kladná.
 #
+#
+# ## Výpočetní postup pro náhodný vektor
+#
+# Pro diskrétní dvojici $(Y,X)$ zapisujeme sdruženou pravděpodobnostní funkci $p_{Y,X}(y_i,x_j)$.
+# Chybějící hmotnost dopočítáme z podmínky
+# $$
+# \sum_i\sum_j p_{Y,X}(y_i,x_j)=1.
+# $$
+# Sdružená distribuční funkce je součet hmotností v levém dolním obdélníku,
+# $$
+# F_{Y,X}(y,x)=\sum_{y_i\leq y}\sum_{x_j\leq x}p_{Y,X}(y_i,x_j).
+# $$
+# V matici tedy vybíráme současně odpovídající řádky a sloupce a jejich hodnoty sečteme.
+#
+# Marginální hmotnosti získáme součtem přes druhou veličinu; v R tomu odpovídají `rowSums()` a
+# `colSums()`. Podmíněné rozdělení například
+# $$
+# p_{X\mid Y}(x_j\mid y_i)=\frac{p_{Y,X}(y_i,x_j)}{p_Y(y_i)},\qquad p_Y(y_i)>0,
+# $$
+# vznikne vydělením celého řádku jeho řádkovým součtem. Analogicky normalizujeme sloupce pro $Y\mid
+# X$.
+#
+# Charakteristiky $X$ a $Y$ počítáme z marginálních rozdělení. Pro závislost dvojice použijeme
+# $$
+# E(XY)=\sum_i\sum_j x_jy_i p_{Y,X}(y_i,x_j),\qquad
+# \operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y),
+# $$
+# $$
+# \rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}},
+# $$
+# pokud jsou oba rozptyly kladné. Nulová kovariance obecně neznamená nezávislost; diskrétní veličiny
+# jsou nezávislé právě tehdy, když se všechny sdružené hmotnosti rozloží jako $p_X(x_j)p_Y(y_i)$.
+#
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `distribucni_funkce()` | `mez_y`, `mez_x` | Nová lokální definice sdružené distribuční funkce:
+# sečteme pravděpodobnosti v obdélníku Y≤mez_y, X≤mez_x. Má jiné argumenty než stejnojmenná
+# jednorozměrná funkce v CV4. |
+# | `colSums()`, `rowSums()` | `x` | Sečteme řádky nebo sloupce sdružené tabulky a získáme okrajové
+# pravděpodobnosti. |
+# | `list()` | `…` | Uložíme související výsledky do pojmenovaného seznamu. |
+
 # ## Původní ze sbírky
 #
 # ### Zadání

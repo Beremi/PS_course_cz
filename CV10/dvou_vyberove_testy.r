@@ -248,7 +248,52 @@ prop.test(
   conf.level = 0.95
 )
 
+# ## Párový t-test
+#
+# U dvojího měření téže jednotky nejprve vytvoříme rozdíly $D_i=X_i-Y_i$. Testujeme jejich populační
+# průměr $\mu_D$ statistikou
+# $$
+# t=\frac{\bar D-d_0}{S_D/\sqrt n}.
+# $$
+# Předpokládáme nezávislost jednotlivých párů a pro přesný malovýběrový test přibližnou normalitu
+# rozdílů; normalitu původních sloupců samostatně nepotřebujeme. V R použijeme `t.test(x, y, paired
+# = TRUE, mu = d0, alternative = ...)`. Pořadí `x` a `y` určuje znaménko rozdílu i směr jednostranné
+# alternativy. Výstup obsahuje test i interval pro střední párový rozdíl.
+
+# ## Intervaly a srovnání podílů
+#
+# V jedné skupině odhadujeme pravděpodobnost úspěchu podílem $\hat p=x/n$. `binom.test(x, n,
+# conf.level = ...)` vrací přesný Clopperův–Pearsonův interval, vhodný i pro malé četnosti. Pro dva
+# nezávislé binomické výběry odhadujeme rozdíl $p_1-p_2$; `prop.test(x = c(x1, x2), n = c(n1, n2))`
+# vrací odhady v tomto pořadí a interval rozdílu. Jde o chí-kvadrátovou aproximaci, proto
+# kontrolujeme očekávané počty úspěchů a neúspěchů. Argument `correct = FALSE` vypíná Yatesovu
+# korekci; tuto volbu uvádíme spolu s výsledkem.
+
 # ---
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `as.factor()` | `x` | Převedeme kategorii na faktor pro četnosti, seskupení a statistické
+# modely. |
+# | `prop.test()` | `x`, `n`, `alternative` (směr alternativy), `conf.level` (spolehlivost
+# intervalu), `correct` | Porovnáme pravděpodobnosti dvou skupin a odhadneme jejich rozdíl pomocí
+# aproximace. |
+# | `var.test()` | `x`, `y`, `ratio`, `alternative` (směr alternativy), `conf.level` (spolehlivost
+# intervalu) | F-testem porovnáme dva rozptyly za předpokladu nezávislých normálních výběrů. |
+# | `rstatix::levene_test()` | `data`, `formula` (vztah hodnoty ~ skupina) | Posoudíme shodu
+# rozptylů s výchozím centrováním mediánem; diagnostika sama neurčuje volbu testu. |
+# | `split()` | `x`, `f` | Rozdělíme vektor nebo tabulku na seznam samostatných skupin. |
+# | `unname()` | `obj` | Odstraníme názvy z výsledku při sestavování přehledné výstupní tabulky. |
 
 # ## Doplňující úlohy
 #
@@ -522,20 +567,20 @@ par(mfrow = c(1, 2))
 hist(neuro)
 hist(endo)
 
-# Mannův–Whitneyův test: H0 je shoda rozdělení (při posunovém modelu nulový posun).
-wilcox.test(
-  x = neuro,
-  y = endo,
-  mu = 0,
-  alternative = "two.sided",
-  conf.level = .95,
-  conf.int = TRUE
+# Příklad 2: primárně testujeme H0: mu_neuro - mu_endo = 0 proti oboustranné alternativě.
+# Welchův t-test cílí na rozdíl průměrů; při těchto šikmých datech jej chápeme jako velkovýběrovou aproximaci.
+test_prumeru_remise <- t.test(
+  x = neuro, y = endo, mu = 0, alternative = "two.sided",
+  var.equal = FALSE, conf.level = 0.95
 )
-# Interval ve výstupu odhaduje Hodgesův–Lehmannův posun, nikoli obecně rozdíl mediánů.
+test_prumeru_remise
 
-# Jednostranná alternativa: hodnoty ve skupině neuro mají tendenci být vyšší.
-wilcox.test(x = neuro, y = endo, mu = 0, alternative = "greater", conf.level = .95, conf.int = TRUE)
-# Závěr formulujeme jako rozdíl rozdělení; jako rozdíl polohy jen při podobném tvaru.
+# Volitelná odlišná otázka: porovnáme rozdělení remise Mannovým–Whitneyovým testem.
+# Při posunovém modelu interval odhaduje Hodgesův–Lehmannův posun; obecně nejde o rozdíl průměrů ani mediánů.
+wilcox.test(
+  x = neuro, y = endo, mu = 0, alternative = "two.sided",
+  conf.level = 0.95, conf.int = TRUE
+)
 
 # ### Příklad 3.
 # Sledujeme osmolalitu moči na lůžkové stanici v 08:00 hodin a v 11:00 hodin u 16 mužů. Na základě

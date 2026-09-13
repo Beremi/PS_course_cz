@@ -26,3 +26,7 @@ Platí pro všechny pracovníky a všechny lekce této revize (2026-09-12).
 ## Linting
 
 Konfigurace `.lintr` používá `%>%` v souladu s kurzem. Kontrola `object_usage` je vypnutá kvůli falešným hlášením o sloupcích uvnitř dplyr; správnost názvů ověřujeme během notebooku. Styl explicitního vs. implicitního `return` se nevynucuje. Syntaktická diagnostika a ostatní kontroly zůstávají zapnuté.
+
+## Návaznost výkladu a přehled funkcí
+
+Každou metodu použitou v úlohách nejprve vysvětlete v úvodní výkladové části: cíl, předpoklady, význam výsledku a konkrétní volání R. Rozlišujte průměr, medián a rozdělení; předpoklady nelze ověřit pouhým úspěšným spuštěním. Na konec výkladu před úlohy patří třísloupcová Markdown tabulka „Funkce / Používané parametry / K čemu ji použijeme“. Uvádějte funkce skutečně zavedené v daném notebooku, které se dosud neobjevily v žádném předchozím týdnu. Notebooky téhož týdne porovnávejte se stejnou historií předchozích týdnů; novou lokální definici pomocné funkce vysvětlete znovu. Započítejte spustitelné ukázky v Markdownu, nikoli pouhé odkazy na možné alternativy. Parametry ověřujte podle konkrétních volání, včetně argumentu předaného `%>%`, a podle používané verze R/balíčku. Nepřenášejte do tabulky překlepy či ignorované argumenty. U notebooku bez nových funkcí to výslovně uveďte.

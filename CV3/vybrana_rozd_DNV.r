@@ -148,6 +148,75 @@ distribucni_hodnoty <- ppois(x, lt)
 plot(x, distribucni_hodnoty)
 grid()
 
+# ## Volba rozdělení a výpočet událostí
+#
+# Binomické rozdělení použijeme pro počet úspěchů v pevném počtu nezávislých pokusů se stejnou
+# pravděpodobností $\pi$:
+# $$
+# P(X=x)=\binom nx\pi^x(1-\pi)^{n-x},\qquad x=0,\ldots,n.
+# $$
+# Při výběru bez vracení z $N$ objektů, z nichž $M$ má sledovanou vlastnost, použijeme
+# hypergeometrické rozdělení
+# $$
+# P(X=x)=\frac{\binom Mx\binom{N-M}{n-x}}{\binom Nn}.
+# $$
+# V R proto argumenty `dhyper()` a `phyper()` zapisujeme jako počet sledovaných objektů, počet
+# ostatních objektů a velikost výběru.
+#
+# Poissonovo rozdělení modeluje počet událostí v oblasti při konstantní intenzitě a nezávislých
+# přírůstcích. Pro parametr $\mu=\lambda t$ platí
+# $$
+# P(X=x)=e^{-\mu}\frac{\mu^x}{x!},\qquad x=0,1,\ldots.
+# $$
+# Negativně binomické rozdělení v konvenci R počítá neúspěchy $K$ před $k$-tým úspěchem:
+# $$
+# P(K=j)=\binom{j+k-1}{j}\pi^k(1-\pi)^j.
+# $$
+# Chceme-li celkový počet pokusů $T$, použijeme vztah $T=K+k$.
+#
+# Jednotlivou hmotnost počítají funkce s prefixem `d`, kumulativní pravděpodobnost funkce s prefixem
+# `p`. Pro podmíněnou pravděpodobnost vydělíme pravděpodobnost průniku pravděpodobností podmínky.
+# Modus konečného rozdělení najdeme porovnáním všech hmotností. Kvantil s prefixem `q` vrací
+# nejmenší celočíselnou hodnotu s distribuční funkcí alespoň na zadané hladině; při hledání
+# minimálního počtu pokusů proto ověříme také předchozí celé číslo.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `grid()` | bez argumentů | Přidáme pomocnou mřížku pro odečítání hodnot z grafu. |
+# | `dbinom()` | `x`, `size` (počet pokusů), `prob` (pravděpodobnost úspěchu) | Vypočteme P(X=x) pro
+# počet úspěchů v pevném počtu nezávislých pokusů. |
+# | `pbinom()` | `q`, `size` (počet pokusů), `prob` (pravděpodobnost úspěchu), `lower.tail` (levý /
+# pravý chvost) | Vypočteme P(X≤q) nebo pravý chvost binomického rozdělení. |
+# | `qbinom()` | `p`, `size` (počet pokusů), `prob` (pravděpodobnost úspěchu) | Najdeme nejmenší
+# binomický kvantil s kumulativní pravděpodobností alespoň p. |
+# | `dhyper()` | `x`, `m` (počet prvků sledovaného druhu), `n` (počet ostatních prvků), `k` (rozsah
+# výběru) | Vypočteme pravděpodobnost počtu vybraných prvků daného druhu při výběru bez vracení. |
+# | `phyper()` | `q`, `m` (počet prvků sledovaného druhu), `n` (počet ostatních prvků), `k` (rozsah
+# výběru), `lower.tail` (levý / pravý chvost) | Vypočteme kumulativní pravděpodobnost nebo pravý
+# chvost hypergeometrického rozdělení. |
+# | `dnbinom()` | `x`, `size` (počet požadovaných úspěchů), `prob` (pravděpodobnost úspěchu) |
+# Vypočteme pravděpodobnost počtu neúspěchů před dosažením zadaného počtu úspěchů. |
+# | `pnbinom()` | `q`, `size` (počet požadovaných úspěchů), `prob` (pravděpodobnost úspěchu),
+# `lower.tail` (levý / pravý chvost) | Vypočteme kumulativní pravděpodobnost počtu neúspěchů před
+# posledním úspěchem. |
+# | `qnbinom()` | `p`, `size` (počet požadovaných úspěchů), `prob` (pravděpodobnost úspěchu) |
+# Určíme kvantil počtu neúspěchů; k počtu všech pokusů přičteme počet úspěchů. |
+# | `dpois()` | `x`, `lambda` (průměrný počet událostí) | Vypočteme pravděpodobnost konkrétního
+# počtu událostí v Poissonově modelu. |
+# | `ppois()` | `q`, `lambda` (průměrný počet událostí), `lower.tail` (levý / pravý chvost) |
+# Vypočteme kumulativní pravděpodobnost nebo pravý chvost počtu událostí. |
+# | `rbinom()` | `n`, `size` (počet pokusů), `prob` (pravděpodobnost úspěchu) | Vygenerujeme náhodné
+# počty úspěchů při zadaném počtu nezávislých pokusů. |
+
 # ## Doplňující úlohy
 #
 # Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu

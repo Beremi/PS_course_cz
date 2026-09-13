@@ -23,6 +23,68 @@ par(bg = "white")
 funkce <- function(x) x^2
 integrate(funkce, lower = -1, upper = 2)$value
 
+# ## Charakteristiky, podmínění a transformace
+#
+# Konstanty v distribuční funkci určíme z vlastností $F(-\infty)=0$, $F(\infty)=1$, neklesání a
+# pravostranné spojitosti. Neznámou konstantu v hustotě určíme z normalizační podmínky $\int
+# f(x)\,\mathrm{d}x=1$. Je-li distribuční funkce na části nosiče diferencovatelná, platí tam
+# $f(x)=F'(x)$. Střední hodnotu a rozptyl získáme z momentů
+# $$
+# E(X)=\int_{-\infty}^{\infty}x f(x)\,\mathrm{d}x,\qquad
+# D(X)=\int_{-\infty}^{\infty}x^2f(x)\,\mathrm{d}x-E(X)^2.
+# $$
+# Modus maximalizuje hustotu. Medián $m$ splňuje $F(m)=0{,}5$ a obecný $p$-kvantil je nejmenší
+# hodnota $q_p$ s $F(q_p)\geq p$.
+#
+# Podmíněnou pravděpodobnost spojité veličiny počítáme stejně jako u jevů:
+# $$
+# P(X\in A\mid X\in B)=\frac{P(X\in A\cap B)}{P(X\in B)},\qquad P(X\in B)>0.
+# $$
+# Pro rostoucí transformaci $Y=aX+b$ s $a>0$ dosadíme inverzní vztah
+# $$
+# F_Y(y)=F_X\!\left(\frac{y-b}{a}\right),\qquad
+# f_Y(y)=\frac1a f_X\!\left(\frac{y-b}{a}\right).
+# $$
+# Obecně u prosté diferencovatelné transformace použijeme absolutní hodnotu derivace inverzní
+# funkce. Nosič transformujeme spolu s veličinou. Numerické `integrate()` používáme ke kontrole
+# odvození a integrujeme přes skutečný nosič; funkce předaná integrátoru musí přijímat vektor
+# vstupů.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `integrate()` | `f`, `lower`, `upper` | Numericky integrujeme zadanou funkci pro pravděpodobnost
+# či moment; výsledek čteme z `$value`. |
+# | `exp()`, `log()` | `x` | Pracujeme s exponenciálou (`exp`) a přirozeným logaritmem (`log`) v
+# hustotách a kvantilech. |
+# | `ifelse()` | `test`, `yes`, `no` | Vyhodnotíme po prvcích podmínku, například jednotlivé větve
+# distribuční funkce. |
+# | `numeric()` | `length` | Vytvoříme číselný vektor nul jako základ pro doplnění hodnot funkce. |
+# | `abline()` | `v`, `h`, `lty` | Doplníme referenční přímku, například hranici nebo regresní
+# přímku. |
+# | `lines()` | `x`, `…` | Přidáme spojnici do existujícího grafu, například křivku hustoty. |
+# | `polygon()` | `x`, `y`, `col` | Vybarvíme oblast pod křivkou představující pravděpodobnost. |
+# | `segments()` | `x0`, `y0`, `x1`, `y1`, `lwd` | Vykreslíme úsečky, například skoky a krajní
+# hodnoty distribuční funkce. |
+# | `funkce()` | `x` | Definujeme integrand pro úvodní ukázku numerické integrace. |
+# | `hustota()`, `hustota_x()`, `hustota_y()`, `hustota_zivotnost()` | `x`, `y` | Vlastní funkce
+# vrací hustotu příslušné veličiny včetně správného nosiče. |
+# | `distribucni_funkce()`, `distribucni_funkce_y()`, `distribucni_x()`, `distribucni_y()`,
+# `distribucni_zivotnost()` | `x`, `y` | Vlastní funkce vrací kumulativní pravděpodobnost a správně
+# ošetřuje krajní intervaly. |
+# | `x_fx()`, `y_fy()` | `x`, `y` | Vytvoříme integrand pro první moment, tedy hodnotu krát její
+# hustotu. |
+# | `xx_fx()`, `yy_fy()` | `x`, `y` | Vytvoříme integrand pro druhý moment; z něj a prvního momentu
+# získáme rozptyl. |
+
 # ## Doplňující úlohy
 #
 # Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu

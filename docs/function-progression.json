@@ -1,0 +1,388 @@
+{
+  "date": "2026-09-13",
+  "rule": "Cumulative earlier CV weeks; same-week notebooks compared against the same prior weeks; local definitions listed again. Auxiliary notebooks compared against CV1–CV12.",
+  "notebooks": [
+    {
+      "path": "CV1/cv_ulohy_ze_sbirky/cv1_sbirka.ipynb",
+      "new_functions": [
+        "c",
+        "choose",
+        "combn",
+        "data.frame",
+        "factorial",
+        "kombinace",
+        "kombinace_opak",
+        "par",
+        "paste",
+        "pdf.options",
+        "permutace",
+        "permutace_opak",
+        "prod",
+        "return",
+        "sample",
+        "set.seed",
+        "sum",
+        "variace",
+        "variace_opak"
+      ],
+      "table_lines": 26
+    },
+    {
+      "path": "CV1/kombinatorika.ipynb",
+      "new_functions": [
+        "c",
+        "choose",
+        "factorial",
+        "kombinace",
+        "kombinace_opak",
+        "par",
+        "pdf.options",
+        "permutace",
+        "permutace_opak",
+        "prod",
+        "return",
+        "sum",
+        "variace",
+        "variace_opak"
+      ],
+      "table_lines": 21
+    },
+    {
+      "path": "CV1/pravdepodobnost.ipynb",
+      "new_functions": [
+        "c",
+        "choose",
+        "factorial",
+        "length",
+        "mean",
+        "par",
+        "pdf.options",
+        "porucha_paralelni",
+        "porucha_seriovy",
+        "sample.int",
+        "set.seed",
+        "sqrt"
+      ],
+      "table_lines": 20
+    },
+    {
+      "path": "CV1/uvod_R.ipynb",
+      "new_functions": [
+        "as.integer",
+        "c",
+        "cbind",
+        "choose",
+        "class",
+        "data.frame",
+        "diag",
+        "factor",
+        "factorial",
+        "levels",
+        "matrix",
+        "par",
+        "pdf.options",
+        "rbind",
+        "rep",
+        "seq"
+      ],
+      "table_lines": 23
+    },
+    {
+      "path": "CV2/DNV.ipynb",
+      "new_functions": [
+        "cumsum",
+        "diff",
+        "graf_distribucni_funkce",
+        "graf_pravdepodobnosti",
+        "max",
+        "order",
+        "plot",
+        "points",
+        "round",
+        "seq_along",
+        "sort",
+        "stepfun",
+        "unique",
+        "which.max"
+      ],
+      "table_lines": 22
+    },
+    {
+      "path": "CV3/vybrana_rozd_DNV.ipynb",
+      "new_functions": [
+        "dbinom",
+        "dhyper",
+        "dnbinom",
+        "dpois",
+        "grid",
+        "pbinom",
+        "phyper",
+        "pnbinom",
+        "ppois",
+        "qbinom",
+        "qnbinom",
+        "rbinom"
+      ],
+      "table_lines": 20
+    },
+    {
+      "path": "CV4/SNV.ipynb",
+      "new_functions": [
+        "abline",
+        "distribucni_funkce",
+        "distribucni_funkce_y",
+        "distribucni_x",
+        "distribucni_y",
+        "distribucni_zivotnost",
+        "exp",
+        "funkce",
+        "hustota",
+        "hustota_x",
+        "hustota_y",
+        "hustota_zivotnost",
+        "ifelse",
+        "integrate",
+        "lines",
+        "log",
+        "numeric",
+        "polygon",
+        "segments",
+        "x_fx",
+        "xx_fx",
+        "y_fy",
+        "yy_fy"
+      ],
+      "table_lines": 21
+    },
+    {
+      "path": "CV5/nahodny_vektor.ipynb",
+      "new_functions": [
+        "colSums",
+        "distribucni_funkce",
+        "list",
+        "rowSums"
+      ],
+      "table_lines": 11
+    },
+    {
+      "path": "CV5/vybrana_rozd_SNV.ipynb",
+      "new_functions": [
+        "dexp",
+        "dnorm",
+        "dunif",
+        "dweibull",
+        "paste0",
+        "pexp",
+        "pnorm",
+        "print",
+        "punif",
+        "pweibull",
+        "qexp",
+        "qnorm",
+        "qunif",
+        "rnorm"
+      ],
+      "table_lines": 22
+    },
+    {
+      "path": "CV6/exploracni_analyza.ipynb",
+      "new_functions": [
+        "IQR",
+        "abs",
+        "all.equal",
+        "arrange",
+        "as.data.frame",
+        "barplot",
+        "bind_rows",
+        "boxplot",
+        "case_when",
+        "cat",
+        "ceiling",
+        "colnames",
+        "count",
+        "density",
+        "desc",
+        "dev.off",
+        "dim",
+        "dir.create",
+        "exploracni_overeni_normality",
+        "file.exists",
+        "file.path",
+        "filter",
+        "getwd",
+        "ggplot2::aes",
+        "ggplot2::facet_wrap",
+        "ggplot2::geom_histogram",
+        "ggplot2::ggplot",
+        "ggplot2::labs",
+        "ggplot2::stat_qq",
+        "ggplot2::stat_qq_line",
+        "group_by",
+        "head",
+        "heat.colors",
+        "hist",
+        "if_else",
+        "is.na",
+        "library",
+        "list.files",
+        "median",
+        "min",
+        "moments::kurtosis",
+        "moments::skewness",
+        "mutate",
+        "n",
+        "na.omit",
+        "names",
+        "nrow",
+        "openxlsx::read.xlsx",
+        "openxlsx::write.xlsx",
+        "pdf",
+        "png",
+        "prop.table",
+        "pull",
+        "qqline",
+        "qqnorm",
+        "quantile",
+        "read.csv",
+        "read.csv2",
+        "readxl::read_excel",
+        "reorder",
+        "reshape",
+        "rexp",
+        "row_number",
+        "rstatix::get_summary_stats",
+        "rstatix::identify_outliers",
+        "runif",
+        "sd",
+        "select",
+        "seq_len",
+        "stack",
+        "stopifnot",
+        "str",
+        "summarise",
+        "summary",
+        "t",
+        "table",
+        "tail",
+        "var",
+        "write.csv",
+        "writexl::write_xlsx"
+      ],
+      "table_lines": 77
+    },
+    {
+      "path": "CV7/vyberove_charakteristiky.ipynb",
+      "new_functions": [
+        "dchisq",
+        "df",
+        "dt",
+        "pchisq",
+        "pf",
+        "pravdepodobnost_jednotlivec",
+        "pravdepodobnost_prumer",
+        "pt"
+      ],
+      "table_lines": 12
+    },
+    {
+      "path": "CV8/uvod_do_teorie_odhadu.ipynb",
+      "new_functions": [
+        "BSDA::SIGN.test",
+        "EnvStats::varTest",
+        "addmargins",
+        "binom.test",
+        "binom::binom.confint",
+        "cp",
+        "lapply",
+        "options",
+        "qchisq",
+        "qt",
+        "shapiro.test",
+        "suppressPackageStartupMessages",
+        "t.test",
+        "wilcox.test"
+      ],
+      "table_lines": 21
+    },
+    {
+      "path": "CV9/testovani_hypotez.ipynb",
+      "new_functions": [],
+      "table_lines": 9
+    },
+    {
+      "path": "CV10/dvou_vyberove_testy.ipynb",
+      "new_functions": [
+        "as.factor",
+        "prop.test",
+        "rstatix::levene_test",
+        "split",
+        "unname",
+        "var.test"
+      ],
+      "table_lines": 14
+    },
+    {
+      "path": "CV11/extra.ipynb",
+      "new_functions": [
+        "TukeyHSD",
+        "aov",
+        "kruskal.test",
+        "rstatix::dunn_test"
+      ],
+      "table_lines": 12
+    },
+    {
+      "path": "CV11/vicevyberove_testy.ipynb",
+      "new_functions": [
+        "TukeyHSD",
+        "aov",
+        "bartlett.test",
+        "kruskal.test",
+        "oneway.test",
+        "rstatix::dunn_test",
+        "rstatix::games_howell_test",
+        "summarize",
+        "weighted.mean"
+      ],
+      "table_lines": 17
+    },
+    {
+      "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
+      "new_functions": [
+        "as.table",
+        "attributes",
+        "chisq.test",
+        "cramers_v",
+        "fisher.test",
+        "gray.colors",
+        "mosaicplot",
+        "ncol",
+        "nortest::pearson.test",
+        "rownames",
+        "rr_or_2x2",
+        "suppressWarnings"
+      ],
+      "table_lines": 20
+    },
+    {
+      "path": "support_files/gen_dat_souboru.ipynb",
+      "new_functions": [],
+      "table_lines": 9
+    },
+    {
+      "path": "tutorials/jupyter.ipynb",
+      "new_functions": [
+        "Sys.sleep",
+        "help"
+      ],
+      "table_lines": 10
+    },
+    {
+      "path": "zkouska_ukazka/raw_reseni.ipynb",
+      "new_functions": [
+        "residuals"
+      ],
+      "table_lines": 9
+    }
+  ]
+}

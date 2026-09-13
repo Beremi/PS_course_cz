@@ -35,6 +35,68 @@
 # Před každým výpočtem určíme model: které výsledky jsou stejně pravděpodobné, co je podmínkou a kde
 # předpokládáme nezávislost.
 
+# ## Postupy používané v úlohách
+#
+# V konečném prostoru stejně pravděpodobných výsledků určíme čitatel i jmenovatel stejnou
+# kombinatorickou konvencí. Nejsou-li výsledky stejně pravděpodobné, přiřadíme jim doložené váhy
+# $w_i$ a normalizujeme je jako $p_i=w_i/\sum_jw_j$; prosté počítání výsledků by bylo chybné. U
+# opakovaných nezávislých pokusů pravděpodobnosti násobíme; událost „alespoň jednou“ obvykle
+# počítáme doplňkem $1-P(\text{ani jednou})$. U sériového systému musejí fungovat všechny prvky,
+# zatímco u paralelního stačí alespoň jeden. Bez předpokladu nezávislosti tyto součiny obecně
+# neplatí.
+#
+# Při rovnoměrném výběru bodu z délky nebo plochy používáme geometrickou pravděpodobnost
+# $$
+# P(A)=\frac{\text{míra příznivé oblasti}}{\text{míra celé oblasti}}.
+# $$
+# Pro hru s možnými čistými výhrami $z_i$ rozhoduje očekávaný čistý zisk $E(Z)=\sum_i z_iP(Z=z_i)$;
+# kladná pravděpodobnost výhry sama výhodnost hry neurčuje.
+#
+# U diagnostického testu označíme prevalenci $p=P(D)$, senzitivitu $\mathrm{Se}=P(+\mid D)$ a
+# specificitu $\mathrm{Sp}=P(-\mid D^c)$. Pozitivní a negativní prediktivní hodnota podmiňují
+# opačným směrem a získáme je Bayesovou větou. Je-li $q=P(+)$ pozorovaný podíl pozitivních, pak při
+# přenositelnosti parametrů testu
+# $$
+# q=\mathrm{Se}\,p+(1-\mathrm{Sp})(1-p),\qquad
+# p=\frac{q+\mathrm{Sp}-1}{\mathrm{Se}+\mathrm{Sp}-1},
+# $$
+# pokud je jmenovatel nenulový. Relativní riziko je $P(D\mid E)/P(D\mid E^c)$; popisuje asociaci,
+# nikoli sám o sobě příčinu.
+#
+# Simulace v R opakuje zadaný pravděpodobnostní mechanismus a relativní četností kontroluje
+# analytický výsledek. Před generováním nastavíme `set.seed(123)`. Simulace poskytuje numerickou
+# aproximaci s náhodnou chybou, ne důkaz ani náhradu přesného výpočtu.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `c()` | `…` | Spojíme hodnoty do vektoru, například počty nebo pravděpodobnosti. |
+# | `factorial()` | `x` | Spočteme faktoriál; používáme jej také uvnitř vlastních kombinatorických
+# funkcí. |
+# | `choose()` | `n`, `k` | Spočteme kombinační číslo; v kombinatorických řešeních jej zastupuje
+# funkce `kombinace()`. |
+# | `mean()` | `x` | Spočteme aritmetický průměr; v simulaci také podíl úspěchů z logických hodnot.
+# |
+# | `length()` | `x` | Zjistíme počet prvků vektoru nebo rozsah výběru. |
+# | `sqrt()` | `x` | Vypočteme odmocninu, například směrodatnou odchylku z rozptylu. |
+# | `set.seed()` | `seed` | Nastavíme počáteční stav generátoru pro opakovatelné simulace. |
+# | `sample.int()` | `n`, `size` (velikost výběru), `replace` | Provedeme náhodný výběr; `replace`
+# určuje, zda se prvky mohou opakovat. |
+# | `par()` | `bg` | Nastavíme vzhled základních grafů, zejména bílé pozadí a rozložení panelů. |
+# | `pdf.options()` | `bg` | Nastavíme bílé pozadí nových grafických zařízení používaných
+# notebookem. |
+# | `porucha_paralelni()` | `p` | Vyjádříme poruchu paralelního bloku při nezávislosti součástek. |
+# | `porucha_seriovy()` | `p` | Vyjádříme poruchu sériového bloku jako doplněk fungování všech
+# součástek. |
+
 # ## Doplňující úlohy
 #
 # Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu

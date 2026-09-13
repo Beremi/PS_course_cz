@@ -32,171 +32,150 @@
   "notebooks": [
     {
       "path": "CV1/cv_ulohy_ze_sbirky/cv1_sbirka.ipynb",
-      "sha256": "3bc172d31256c1ff6d0db844f0bca461ad3f842ed87e75e2a750d5ecb89e9afb",
-      "unverified_data_cells": [],
+      "sha256": "6f6e6806c48bf55897936308fbcd1c453173eaef78a30e6f4881a2108c6ecc88",
       "status": "pass",
       "code_cells": 30,
-      "seconds": 1.29
+      "seconds": 1.85
     },
     {
       "path": "CV1/kombinatorika.ipynb",
-      "sha256": "40abdd7adc4613499cab63fe8ac7272d636ef4097414f1c924577bc91bbe42ad",
-      "unverified_data_cells": [],
+      "sha256": "6b7a41e392fc5f8d0eb3ae40530bcebc2be00adb720ea74acfc177f92c4ae35d",
       "status": "pass",
       "code_cells": 49,
-      "seconds": 1.89
+      "seconds": 1.98
     },
     {
       "path": "CV1/pravdepodobnost.ipynb",
-      "sha256": "ccd5e4aa8056ae36e4f177ecd6130c413353eed557edd8c30f26674b4a512b1e",
-      "unverified_data_cells": [],
+      "sha256": "d687acb8b705b7cac9e8279adfb42949ead780f220dbaf8b7989ece7b41882ec",
       "status": "pass",
       "code_cells": 42,
-      "seconds": 1.37
+      "seconds": 1.99
     },
     {
       "path": "CV1/uvod_R.ipynb",
-      "sha256": "7bc76b43127abc8febe71bcbfb285f61efa641f4fd208ce8052fa7c03fed27d0",
-      "unverified_data_cells": [],
+      "sha256": "b205b2bd78632943a1ef41feb4138e3a738dd72c9cf6c2a62aa3018f8c3db36a",
       "status": "pass",
       "code_cells": 28,
-      "seconds": 1.72
+      "seconds": 1.6
     },
     {
       "path": "CV10/dvou_vyberove_testy.ipynb",
-      "sha256": "d618f950eea444c9a0e09cff3958662c913a35ef2e2b60689c364f20f5a38d67",
-      "unverified_data_cells": [],
+      "sha256": "1d090e142700718f3486e0866c6706ff2cca0f7b7a64fc1155df4a43f11e9c6b",
       "status": "pass",
       "code_cells": 58,
-      "seconds": 1.97
+      "seconds": 3.15
     },
     {
       "path": "CV11/extra.ipynb",
-      "sha256": "77850e54196ceecfc6ff7af011757ed554399a260cc7973d6138e2e18be4d0a7",
-      "unverified_data_cells": [],
+      "sha256": "17c5c7c817132319b336eacc11703f07e18c3fe7c575d64adf987fc79623638b",
       "status": "pass",
       "code_cells": 5,
-      "seconds": 1.7
+      "seconds": 1.53
     },
     {
       "path": "CV11/vicevyberove_testy.ipynb",
-      "sha256": "de576ddef966f00f4f7bb2654c78253d626b29dc8e44babfecb80caf2a9b0b89",
-      "unverified_data_cells": [],
+      "sha256": "bca7bcd7caef018b34c72dca4e46912c399b4fc9db19dce2f7b5cdaa3eabfa98",
       "status": "pass",
       "code_cells": 73,
-      "seconds": 2.76
+      "seconds": 4.54
     },
     {
       "path": "CV12/testy_dobre_shody_analyza_zavislosti.ipynb",
-      "sha256": "d589ca8b420aa8cf1b90a8614cfcfa9938d8e12d1da50d4876b696021867476a",
-      "unverified_data_cells": [],
+      "sha256": "7a964ff1517ba81b41721d7f4600135c21fefc8ce053faecb03ff0984a32cd3f",
       "status": "pass",
       "code_cells": 79,
-      "seconds": 2.41
+      "seconds": 3.75
     },
     {
       "path": "CV2/DNV.ipynb",
-      "sha256": "e0915b7bfbb26bc14d2dd55d124c357e167f1d75a5cb1602f2867129d1839e26",
-      "unverified_data_cells": [],
+      "sha256": "ea64b4e812dce7e74a1c7c4820e399af16499cb0d911b64141c7be7bb484b558",
       "status": "pass",
       "code_cells": 20,
-      "seconds": 1.56
+      "seconds": 2.21
     },
     {
       "path": "CV3/vybrana_rozd_DNV.ipynb",
-      "sha256": "9d9f1f785b640490579abf49827872c6a0c6f8897699147d45a8d88d06d54f68",
-      "unverified_data_cells": [],
+      "sha256": "2341ab29417f5707e97b058edb9dbdcdb1ce428187812dbe66d4ce4ed3540585",
       "status": "pass",
       "code_cells": 43,
-      "seconds": 1.67
+      "seconds": 2.43
     },
     {
       "path": "CV4/SNV.ipynb",
-      "sha256": "f4154e2ba52d34f7c26c9f8cc789ce1793961726f410a35ff3b905b2f17b442a",
-      "unverified_data_cells": [],
+      "sha256": "74aaa2f810382736faaa9564ec76c932c6ed3483e5a91ef746fb4b7df2bb60a1",
       "status": "pass",
       "code_cells": 25,
-      "seconds": 1.84
+      "seconds": 2.45
     },
     {
       "path": "CV5/nahodny_vektor.ipynb",
-      "sha256": "9bf3d8af845cc6677b701c797fc0ca73297bd5442e3fa6b16948b23a58c7d46b",
-      "unverified_data_cells": [],
+      "sha256": "2f14fadb212597199e8ad0d109367f7504dcbc96db6d87585f895edd20195df1",
       "status": "pass",
       "code_cells": 8,
-      "seconds": 1.09
+      "seconds": 1.38
     },
     {
       "path": "CV5/vybrana_rozd_SNV.ipynb",
-      "sha256": "5e59a87ac7d42586c8383e7a428c118e3dfb64087d01e9c249eb2361dd35b657",
-      "unverified_data_cells": [],
+      "sha256": "d1f7e90caaa64504509ac162daf3e724418b96b9cbeb7d180b9e8e7177a902fe",
       "status": "pass",
       "code_cells": 56,
-      "seconds": 2.1
+      "seconds": 3.03
     },
     {
       "path": "CV6/exploracni_analyza.ipynb",
-      "sha256": "aaa888ce8d6072411dd7e515bac6d1c18da0747f28a162bb702a5b7523c5549c",
-      "unverified_data_cells": [],
+      "sha256": "806b57269a3d8818735a77767d98d4ea17cdf438c446eade04a9ef5d5ab77667",
       "status": "pass",
       "code_cells": 107,
-      "seconds": 6.11
+      "seconds": 7.83
     },
     {
       "path": "CV7/vyberove_charakteristiky.ipynb",
-      "sha256": "baf2b5e08c1d940d8ed13c5d29ae085bb0d3b416ca41261178b7fa9a7e0655da",
-      "unverified_data_cells": [],
+      "sha256": "6ce641b68270060bb045c12e185b123e38ec05186f09d16aa68e9cda061d8c10",
       "status": "pass",
       "code_cells": 47,
-      "seconds": 1.7
+      "seconds": 2.24
     },
     {
       "path": "CV8/uvod_do_teorie_odhadu.ipynb",
-      "sha256": "f937de1e09760739548b24e5cce84e243a608222330d58c3cfd871ed03b631cc",
-      "unverified_data_cells": [],
+      "sha256": "701ed6b12167b2ce11a8cf6e43ca3d3e3ebb4ce6f031ec6cdeb8796e02da6d90",
       "status": "pass",
       "code_cells": 78,
-      "seconds": 2.65
+      "seconds": 4.09
     },
     {
       "path": "CV9/testovani_hypotez.ipynb",
-      "sha256": "4c972de760939314bae50f02a2b70db02f02d5af7791413e8992433196a08142",
-      "unverified_data_cells": [],
+      "sha256": "f67e1b8baf0ec06255da05e22155f9fc305dd7ea9ef2be9023736666035e156a",
       "status": "pass",
       "code_cells": 58,
-      "seconds": 1.84
+      "seconds": 2.78
     },
     {
       "path": "support_files/gen_dat_souboru.ipynb",
-      "sha256": "8e7cd3df3a0bdbf158fc7cc9a9ca992ef93db0fc1eda0cbc462d41ed39f1dadc",
-      "unverified_data_cells": [],
+      "sha256": "785aa253f9aadf7444684d353503526bc2c4be5264a7a02243729dd6d93bd53a",
       "status": "pass",
       "code_cells": 2,
-      "seconds": 1.17
+      "seconds": 1.45
     },
     {
       "path": "support_files/ipynb2R.ipynb",
       "sha256": "4f8e19e8702c0ede110bcb7f33592ac641ca2d7fb87188d675a93dbc475fb695",
-      "unverified_data_cells": [],
       "status": "pass",
       "code_cells": 1,
-      "seconds": 1.03
+      "seconds": 0.88
     },
     {
       "path": "tutorials/jupyter.ipynb",
-      "sha256": "f8013ca2fdec5efd759abaf5150721fbe193b28cbb20b38ebe68a2bc04741dfd",
-      "unverified_data_cells": [],
+      "sha256": "7b0f9915184bf1b4f07557397f61cbd4a198e8300f6757eb808dab6cb67749b7",
       "status": "pass",
       "code_cells": 4,
-      "seconds": 2.18
+      "seconds": 2.42
     },
     {
       "path": "zkouska_ukazka/raw_reseni.ipynb",
-      "sha256": "f76da654ded0f88157230f07cd4030c0bd3ded94472b8122f073a944202a59af",
-      "unverified_data_cells": [],
+      "sha256": "357fb9f4424c4100696c4f48da8b25da3478f0cafd815150672a4a54ae7e49c9",
       "status": "pass",
       "code_cells": 18,
-      "seconds": 1.45
+      "seconds": 2.32
     }
   ],
   "display_followup": {
@@ -240,5 +219,15 @@
     "numerical_checks": "CV2/CV5 independent reference cases passed. Probability comparisons tolerance 1e-12; 11 statistics checks passed at 1e-10 for exact references and 5e-4 for rounded published values.",
     "review": "docs/subquestion-review.md",
     "saved_outputs": "Untouched user outputs preserved in worktree; committed source copies are clean."
+  },
+  "exposition_review": {
+    "date": "2026-09-13",
+    "r_function_tables": 20,
+    "cumulative_weeks": 12,
+    "execution": "All21 notebooks executed in isolated kernels; CV8 and CV11 reexecuted after final code corrections. Subsequent table-only changes do not change executed code.",
+    "rendering": "20 three-column Markdown function tables checked in HTML; representative CV6/CV11 tables visually reviewed.",
+    "hashes": "SHA256 values refer to clean committed sources; saved local outputs are excluded.",
+    "review": "docs/exposition-review.md",
+    "function_progression": "docs/function-progression.json"
   }
 }

@@ -159,6 +159,56 @@ kombinace_opak <- function(n, k) {
 # řešení příkladu:
 kombinace_opak(5, 7)
 
+# ## Skládání početních kroků
+#
+# Vzorce výše řeší jeden typ výběru. Ve slovní úloze nejprve pojmenujeme jednotlivé volby a až potom
+# je skládáme. Následují-li po sobě volby s $a_1,\ldots,a_r$ možnostmi, má celý postup $a_1\cdots
+# a_r$ možností. Navzájem se vylučující případy naopak sčítáme. Počet možností splňujících podmínku
+# „alespoň jedna“ bývá nejjednodušší získat jako počet všech možností minus počet možností bez
+# požadované vlastnosti.
+#
+# U neoznačených skupin musíme odstranit vícenásobné započtení. Jestliže se každé rozdělení objeví
+# ve všech pořadích $r$ skupin, vydělíme hodnotou $r!$, v kódu `permutace(r)`. Zákaz prázdných
+# skupin řešíme inkluzí a exkluzí: od všech přiřazení odečteme případy s prázdnou skupinou a
+# opravíme překryvy. Omezenou zásobu nelze obecně řešit neomezenými kombinacemi s opakováním; smíme
+# je použít jen tehdy, když omezení není aktivní, nebo když přesně odečteme všechny zakázané
+# případy.
+#
+# Pro pravděpodobnost v konečném prostoru stejně pravděpodobných výsledků vydělíme počet příznivých
+# možností počtem všech možností. Tento krok používá stejné funkce `kombinace`, `variace` a
+# `permutace`, ale navíc vyžaduje ověření stejné pravděpodobnosti všech počítaných výsledků.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `c()` | `…` | Spojíme hodnoty do vektoru, například počty nebo pravděpodobnosti. |
+# | `factorial()` | `x` | Spočteme faktoriál; používáme jej také uvnitř vlastních kombinatorických
+# funkcí. |
+# | `choose()` | `n`, `k` | Spočteme kombinační číslo; v kombinatorických řešeních jej zastupuje
+# funkce `kombinace()`. |
+# | `variace()` | `n`, `k` | Spočteme uspořádané výběry bez opakování; `n` je počet prvků, `k` délka
+# výběru. |
+# | `variace_opak()` | `n`, `k` | Spočteme uspořádané výběry s opakováním jako mocninu n^k. |
+# | `permutace()` | `n` | Spočteme všechna pořadí `n` různých prvků. |
+# | `permutace_opak()` | `pocty` | Spočteme pořadí při opakování prvků; `pocty` udává četnosti
+# jejich druhů. |
+# | `kombinace()` | `n`, `k` | Spočteme výběry bez pořadí a bez opakování. |
+# | `kombinace_opak()` | `n`, `k` | Spočteme výběry bez pořadí s opakováním druhů. |
+# | `return()` | `value` | Vrátíme výsledek z vlastní funkce. |
+# | `prod()`, `sum()` | `…` | Sečteme (`sum`) nebo vynásobíme (`prod`) hodnoty, například
+# pravděpodobnosti. |
+# | `par()` | `bg` | Nastavíme vzhled základních grafů, zejména bílé pozadí a rozložení panelů. |
+# | `pdf.options()` | `bg` | Nastavíme bílé pozadí nových grafických zařízení používaných
+# notebookem. |
+
 # ## Doplňující úlohy
 #
 # Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu

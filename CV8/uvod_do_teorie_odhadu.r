@@ -228,8 +228,7 @@ median(vyber)
 # IO
 
 BSDA::SIGN.test(vyber,
-  alternative = "two.sided", conf.level = 1 - alpha,
-  conf.int = TRUE
+  alternative = "two.sided", conf.level = 1 - alpha
 )$conf.int
 
 # ## 4. Směrodatná odchylka
@@ -340,7 +339,76 @@ p - dol_q * sqrt(p * (1 - p) / n) # horní mez IO
 
 binom::binom.confint(n = celk_pocet, x = pocet_poz)
 
+# ## 6. Známá směrodatná odchylka a plánování rozsahu výběru
+#
+# Známe-li populační směrodatnou odchylku $\sigma$ a předpokládáme nezávislý výběr z normálního
+# rozdělení, používáme pro průměr normální kvantily. Oboustranný interval má tvar
+# $$
+# \bar x \pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}.
+# $$
+# Požadujeme-li chybu odhadu nejvýše $E$, musí platit
+# $$
+# n \geq \left(\frac{z_{1-\alpha/2}\sigma}{E}\right)^2.
+# $$
+# V R získáme kvantil pomocí `qnorm(1 - alpha / 2)` a vypočtený rozsah vždy zaokrouhlíme nahoru
+# funkcí `ceiling()`. Pokud $\sigma$ pouze odhadujeme z pilotních dat, jde o plánovací aproximaci a
+# tuto nejistotu je třeba uvést.
+
+# ## 7. Senzitivita a specificita diagnostického testu
+#
+# Při porovnání testu s referenční metodou rozlišujeme správně pozitivní ($TP$), falešně negativní
+# ($FN$), správně negativní ($TN$) a falešně pozitivní ($FP$) výsledky. Senzitivita a specificita
+# jsou podmíněné pravděpodobnosti
+# $$
+# \mathrm{Se}=\frac{TP}{TP+FN}, \qquad
+# \mathrm{Sp}=\frac{TN}{TN+FP}.
+# $$
+# Falešná negativita je $1-\mathrm{Se}$ a falešná pozitivita $1-\mathrm{Sp}$. Každý ukazatel proto
+# musí mít správný jmenovatel podle referenčního stavu. Bodový odhad je výběrový podíl a
+# `binom.test(x, n, conf.level = ...)` poskytne přesný Clopperův–Pearsonův interval. Výsledky
+# předpokládají nezávislé vzorky a spolehlivě určený referenční stav; přenos do jiné populace může
+# změnit složení případů i dosaženou přesnost.
+
 # ---
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `qchisq()`, `qt()` | `p`, `df` (stupně volnosti) | Najdeme kritické kvantily pro intervaly
+# rozptylu nebo průměru. |
+# | `t.test()` | `x`, `alternative` (směr alternativy), `conf.level` (spolehlivost intervalu) |
+# Odhadneme průměr t-intervalem a otestujeme hypotézu o střední hodnotě. |
+# | `wilcox.test()` | `x`, `alternative` (směr alternativy), `conf.level` (spolehlivost intervalu),
+# `conf.int` | Použijeme Wilcoxonův pořadový test a případný interval polohového parametru za jeho
+# předpokladů. |
+# | `BSDA::SIGN.test()` | `x`, `alternative` (směr alternativy), `conf.level` (spolehlivost
+# intervalu) | Použijeme znaménkový test a interval pro medián nezávislého výběru. |
+# | `EnvStats::varTest()` | `x`, `alternative` (směr alternativy), `conf.level` (spolehlivost
+# intervalu) | Odhadneme či otestujeme rozptyl normální populace. |
+# | `binom.test()` | `x`, `n`, `alternative` (směr alternativy), `conf.level` (spolehlivost
+# intervalu) | Odhadneme jednu pravděpodobnost přesným intervalem a otestujeme její zadanou hodnotu.
+# |
+# | `binom::binom.confint()` | `n`, `x` | Porovnáme metody konstrukce intervalu jedné
+# pravděpodobnosti. |
+# | `cp()` | `x`, `n`, `nazev` | Naše pomocná funkce vrátí odhad a přesný interval podílu s popiskem
+# ukazatele. |
+# | `shapiro.test()` | `x` | Posoudíme odchylku dat od normality; nezamítnutí není důkazem
+# normality. |
+# | `addmargins()` | `A` | Doplníme řádkové a sloupcové součty tabulky. |
+# | `lapply()` | `X`, `FUN` | Použijeme stejnou funkci na jednotlivé prvky seznamu a vrátíme seznam
+# výsledků. |
+# | `options()` | `repr.plot.width` | Nastavíme způsob zobrazení, zde šířku grafu v notebooku. |
+# | `suppressPackageStartupMessages()` | `expr` | Načteme balíček bez úvodních zpráv, aby byl výklad
+# přehlednější. |
 
 # ## Doplňující úlohy
 #
@@ -649,7 +717,7 @@ shapiro.test(hem$hodnoty)$p.value
 
 # 95% oboustranný intervalový odhad střední hodnoty
 mean(hem$hodnoty)
-t.test(hem$hodnoty, altarnative = "two.sided", conf.level = 0.95)$conf.int
+t.test(hem$hodnoty, alternative = "two.sided", conf.level = 0.95)$conf.int
 
 ## 95% oboustranný intervalový odhad směrodatné odchylky
 sd(hem$hodnoty)
@@ -714,16 +782,23 @@ hist(data$cas_h)
 # dle histogramu to vypadá, že data pocházejí z exponenciálního rozdělení
 # tedy identifikované "OP" jsou ve skutečnosti "správná" data
 
-# můžeme jít rovnou bodový a intervalový odhad mediánu
-# tedy znaménkový test, exponenciální rozdělení není symetrické
-median(data$cas_h)
-# IO
+# Primárním cílovým parametrem v zadání je **průměr**. Histogram ukazuje výraznou pravostrannou
+# šikmost, takže přesnost t-intervalu založená na normalitě zde není zaručena. Pro 30 nezávislých
+# pozorování jej použijeme jako přibližný interval pro průměr a výsledek interpretujeme s výraznou
+# výhradou k tvaru rozdělení. Medián odpovídá jiné otázce a uvádíme jej pouze jako doplňkovou
+# robustní charakteristiku.
 
-alpha <- 0.01
-BSDA::SIGN.test(data$cas_h,
-  alternative = "two.sided", conf.level = 1 - alpha,
-  conf.int = TRUE
-)$conf.int
+# Příklad 8: odhadneme průměrnou životnost a její 99% interval podle zadání.
+# T-interval je při normalitě přesný; zde jej při n = 30 používáme jako aproximaci pro průměr navzdory šikmosti.
+prumer_zivotnosti <- mean(data$cas_h)
+interval_prumeru <- t.test(data$cas_h, alternative = "two.sided", conf.level = 0.99)$conf.int
+prumer_zivotnosti
+interval_prumeru
+
+# Volitelná odlišná otázka: odhad mediánu životnosti a jeho 99% znaménkový interval.
+# Tento interval je vhodný pro medián šikmého rozdělení, ale nenahrazuje požadovaný interval průměru.
+median(data$cas_h)
+BSDA::SIGN.test(data$cas_h, alternative = "two.sided", conf.level = 0.99)$conf.int
 
 # na jakou přesnost můžeme zaokrouhlit?
 length(data$cas_h)

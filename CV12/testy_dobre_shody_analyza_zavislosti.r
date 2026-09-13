@@ -140,7 +140,56 @@ rr_or_2x2 <- function(tab, conf.level = 0.95) {
 # není „kolikrát vyšší pravděpodobnost“ a při častém jevu se může od RR podstatně lišit.
 # `fisher.test()` poskytuje exaktní test a interval pro poměr šancí v tabulce 2 × 2.
 
+# ## Intervaly pro podíly a jejich rozdíl
+#
+# Pro jednu binární proměnnou je bodovým odhadem pravděpodobnosti $\hat p=x/n$. `binom.test(x, n,
+# conf.level = ...)` poskytuje přesný Clopperův–Pearsonův interval a nevyžaduje velké očekávané
+# četnosti. Předpokládáme nezávislé Bernoulliho pokusy se stejnou pravděpodobností úspěchu.
+#
+# Pro dva nezávislé výběry odhadujeme $p_1-p_2$. Volání `prop.test(x = c(x_1, x_2), n = c(n_1, n_2),
+# correct = FALSE)` vrací odhady v zadaném pořadí a skórový interval jejich rozdílu bez Yatesovy
+# korekce. Aproximaci použijeme jen při dostatečných očekávaných počtech. Interval pro rozdíl,
+# relativní riziko a poměr šancí odpovídají různým parametrům a nejsou vzájemně zaměnitelné.
+
+# ## Simulovaná p-hodnota u chí-kvadrát testu
+#
+# Jsou-li očekávané četnosti řídké a věcně odůvodněné slučování kategorií není vhodné, lze v
+# `chisq.test(..., simulate.p.value = TRUE, B = ...)` odhadnout p-hodnotu Monte Carlo simulací za
+# nulové hypotézy. Použitá statistika a formulace hypotéz zůstávají stejné; simulace řeší aproximaci
+# nulového rozdělení, nikoli závislá pozorování nebo chybně sestavenou tabulku. Pro
+# reprodukovatelnost nastavíme před voláním `set.seed()` a uvedeme počet replikací $B$.
+
 # ukázka v příkladu 7
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `rownames()` | `x` | Zjistíme nebo změníme názvy řádků tabulky. |
+# | `ncol()` | `x` | Zjistíme počet sloupců tabulky. |
+# | `gray.colors()` | `n` | Vytvoříme paletu odstínů šedé pro graf. |
+# | `as.table()` | `x` | Převedeme matici četností na objekt tabulky. |
+# | `attributes()` | `x` | Prohlédneme doplňkové vlastnosti objektu, například rozměry a názvy. |
+# | `chisq.test()` | `x`, `correct`, `simulate.p.value`, `B`, `p` | Otestujeme dobrou shodu četností
+# nebo nezávislost v kontingenční tabulce; zkontrolujeme očekávané četnosti. |
+# | `fisher.test()` | `x` | Pro malé tabulky použijeme přesný test; může vracet interval poměru
+# šancí. |
+# | `nortest::pearson.test()` | `x`, `n.classes` | Posoudíme normalitu Pearsonovým testem dobré
+# shody s rozdělením hodnot do tříd. |
+# | `mosaicplot()` | `x`, `color`, `las` | Zobrazíme vztah kategorií pomocí mozaikového grafu. |
+# | `cramers_v()` | `tab` | Naše pomocná funkce vypočte Cramérovo V jako popis síly asociace. |
+# | `rr_or_2x2()` | `tab`, `conf.level` (spolehlivost intervalu) | Naše pomocná funkce vypočte
+# relativní riziko a poměr šancí s intervaly pro orientovanou tabulku 2×2. |
+# | `suppressWarnings()` | `expr` | Potlačíme očekávané varování; vhodnost metody a jejích
+# předpokladů musíme posoudit zvlášť. |
 
 # ## Doplňující úlohy
 #

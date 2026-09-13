@@ -48,3 +48,26 @@ data %>%
 #
 # Globální test ukáže, zda je rozdíl někde mezi skupinami. Korigovaná párová srovnání určí konkrétní
 # dvojice. Statistická významnost sama nevyjadřuje velikost ani praktickou důležitost rozdílu.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `aov()` | `formula` (vztah hodnoty ~ skupina), `data` | Sestavíme model klasické ANOVY pro
+# srovnání středních hodnot skupin. |
+# | `TukeyHSD()` | `x` | Porovnáme dvojice průměrů po klasické ANOVĚ se současnou kontrolou více
+# porovnání. |
+# | `kruskal.test()` | `formula` (vztah hodnoty ~ skupina), `data` | Porovnáme skupiny pořadově; bez
+# dalších předpokladů výsledek neinterpretujeme jako pouhý test mediánů. |
+# | `rstatix::dunn_test()` | `data`, `formula` (vztah hodnoty ~ skupina), `p.adjust.method` (korekce
+# více testů) | Provedeme pořadová párová porovnání s určenou korekcí p-hodnot. |
+
+# ---

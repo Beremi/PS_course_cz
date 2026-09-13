@@ -93,7 +93,7 @@ grid()
 # kvantilová funkce F^(-1)(p) = x: P(X<x)=p
 lambda <- 2
 p <- 0.5
-qexp(p, a, b)
+qexp(p, rate = lambda)
 
 # ### Weibullovo rozdělení
 #
@@ -159,6 +159,68 @@ mu <- 2
 sigma <- 3
 p <- 0.5
 qnorm(p, mean = mu, sd = sigma)
+
+# ## Výpočty pravděpodobností
+#
+# Pro spojitou veličinu počítáme interval pomocí rozdílu distribuční funkce,
+# $$
+# P(a<X\leq b)=F(b)-F(a),
+# $$
+# a pravý ocas jako $1-F(a)$, v R přesněji argumentem `lower.tail = FALSE`. Hodnota překročená pouze
+# s pravděpodobností $\alpha$ je kvantil $q_{1-\alpha}$. U symetrického normálního rozdělení je mez
+# absolutní odchylky s centrální pravděpodobností $1-\alpha$ rovna hornímu kvantilu
+# $q_{1-\alpha/2}$.
+#
+# Podmíněnou intervalovou pravděpodobnost získáme jako
+# $$
+# P(X\in A\mid X\in B)=\frac{P(X\in A\cap B)}{P(X\in B)},
+# $$
+# pokud má podmínka kladnou pravděpodobnost. U normálního rozdělení můžeme standardizovat
+# $Z=(X-\mu)/\sigma\sim N(0,1)$; přímé volání `pnorm(..., mean = mu, sd = sigma)` provede tentýž
+# přepočet.
+#
+# Při opakovaných nezávislých měřeních se stejnou pravděpodobností úspěchu $p$ má počet úspěchů
+# binomické rozdělení. Pravděpodobnost alespoň jednoho úspěchu ve $n$ pokusech je $1-(1-p)^n$.
+# Čekáme-li na první úspěch, událost „potřebujeme alespoň $k$ pokusů“ znamená, že prvních $k-1$
+# pokusů neuspělo, a má tedy pravděpodobnost $(1-p)^{k-1}$. Tyto vztahy vyžadují nezávislost a
+# stejnou hodnotu $p$ v každém pokusu.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `paste0()` | `…` | Sestavíme textové popisky; `paste0` spojuje bez výchozí mezery. |
+# | `dunif()` | `x`, `min`, `max` | Vypočteme hustotu rovnoměrného rozdělení na zadaném intervalu. |
+# | `punif()` | `q`, `min`, `max`, `lower.tail` (levý / pravý chvost) | Určíme pravděpodobnost
+# pomocí distribuční funkce rovnoměrného rozdělení. |
+# | `qunif()` | `p`, `min`, `max` | Najdeme kvantil rovnoměrného rozdělení, například hranici
+# čekání. |
+# | `dnorm()` | `x`, `mean` (střední hodnota), `sd` (směrodatná odchylka) | Vypočteme hustotu
+# normálního rozdělení; parametr `sd` je směrodatná odchylka. |
+# | `pnorm()` | `q`, `mean` (střední hodnota), `sd` (směrodatná odchylka), `lower.tail` (levý /
+# pravý chvost) | Určíme normální kumulativní pravděpodobnost nebo pravý chvost. |
+# | `qnorm()` | `p`, `mean` (střední hodnota), `sd` (směrodatná odchylka) | Najdeme normální kvantil
+# pro hranici hodnot či interval spolehlivosti. |
+# | `dexp()` | `x`, `rate` (intenzita) | Vypočteme exponenciální hustotu; `rate` je intenzita,
+# převrácená hodnota průměru. |
+# | `pexp()` | `q`, `rate` (intenzita), `lower.tail` (levý / pravý chvost) | Určíme pravděpodobnost
+# exponenciální doby čekání. |
+# | `qexp()` | `p`, `rate` (intenzita) | Najdeme kvantil exponenciální doby, například délku
+# přestávky. |
+# | `dweibull()` | `x`, `shape` (tvar), `scale` (měřítko) | Vypočteme Weibullovu hustotu s parametry
+# tvaru a měřítka. |
+# | `pweibull()` | `q`, `shape` (tvar), `scale` (měřítko), `lower.tail` (levý / pravý chvost) |
+# Určíme pravděpodobnost ve Weibullově modelu rychlosti větru. |
+# | `print()` | `x` | Zobrazíme výsledek nebo vysvětlující zprávu; `cat` skládá textový výstup. |
+# | `rnorm()` | `n`, `mean` (střední hodnota), `sd` (směrodatná odchylka) | Vygenerujeme ukázkový
+# náhodný výběr z normálního rozdělení. |
 
 # ## Doplňující úlohy
 #

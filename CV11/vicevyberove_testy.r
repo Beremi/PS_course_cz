@@ -116,6 +116,33 @@ kruskal.test(data$hodnota ~ data$typ)
 
 data %>% rstatix::dunn_test(hodnota ~ typ, p.adjust.method = "bonferroni")
 
+# ## Volba globálního testu a navazujících srovnání
+#
+# Při shodných rozptylech používá klasická jednofaktorová ANOVA poměr
+# $$
+# F=\frac{MS_{\mathrm{mezi}}}{MS_{\mathrm{uvnitř}}}.
+# $$
+# V R model vytvoří `aov(hodnota ~ skupina)` a po zamítnutí globální hypotézy porovná dvojice
+# `TukeyHSD()`. Bartlettův test (`bartlett.test()`) je vhodný při věrohodné normalitě; mediánový
+# `rstatix::levene_test()` je vůči nenormalitě odolnější. Tyto diagnostické testy samy neurčují
+# věcnou vhodnost ANOVY.
+#
+# Welchova ANOVA porovnává střední hodnoty nezávislých skupin bez předpokladu shodných rozptylů.
+# Skupiny váží přibližně pomocí $w_j=n_j/s_j^2$ a upravuje stupně volnosti podle
+# Welchovy–Satterthwaiteovy aproximace. Vyžaduje nezávislá pozorování a pro malé skupiny přibližnou
+# normalitu; výrazná šikmost a odlehlé hodnoty mohou být problém. V R ji volá `oneway.test(hodnota ~
+# skupina, var.equal = FALSE)`.
+#
+# Po zamítnutí Welchovy ANOVY použijeme Gamesův–Howellův postup. Každou dvojici průměrů
+# standardizuje směrodatnou chybou založenou na samostatných skupinových rozptylech, používá
+# Welchovy stupně volnosti a studentizované rozpětí pro korigované p-hodnoty a intervaly.
+# `rstatix::games_howell_test()` již korekci pro rodinu dvojic obsahuje, další korekci nepřidáváme.
+#
+# Pokud je cílem obecné porovnání rozdělení a parametrické předpoklady nejsou věrohodné, použijeme
+# `kruskal.test()`. Po zamítnutí globální hypotézy navazuje `rstatix::dunn_test()` s uvedenou
+# korekcí násobného testování. Tento postup obecně neporovnává průměry a jako porovnání mediánů jej
+# vykládáme jen při obdobném tvaru rozdělení.
+
 # počítání efektů
 
 # celkový median
@@ -132,6 +159,38 @@ efekty$efekt <- efekty$median_skup - median_vsech
 
 # vypsat setřízené
 efekty %>% arrange(desc(efekt))
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Při zápisu s `%>%` se datová tabulka předává jako první
+# argument automaticky. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `summarize()` | `.data`, `…`, `.groups` | Spočteme souhrny celkem nebo po skupinách; `summarize`
+# je alternativní název `summarise`. |
+# | `aov()` | `formula` (vztah hodnoty ~ skupina) | Sestavíme model klasické ANOVY pro srovnání
+# středních hodnot skupin. |
+# | `oneway.test()` | `formula` (vztah hodnoty ~ skupina), `data`, `var.equal` (shodné rozptyly) |
+# Provedeme Welchovu ANOVU bez předpokladu shodných rozptylů (`var.equal = FALSE`). |
+# | `TukeyHSD()` | `x` | Porovnáme dvojice průměrů po klasické ANOVĚ se současnou kontrolou více
+# porovnání. |
+# | `rstatix::games_howell_test()` | `data`, `formula` (vztah hodnoty ~ skupina), `conf.level`
+# (spolehlivost intervalu) | Porovnáme dvojice průměrů při neshodných rozptylech; metoda již
+# zohledňuje více porovnání. |
+# | `kruskal.test()` | `formula` (vztah hodnoty ~ skupina), `data` | Porovnáme skupiny pořadově; bez
+# dalších předpokladů výsledek neinterpretujeme jako pouhý test mediánů. |
+# | `rstatix::dunn_test()` | `data`, `formula` (vztah hodnoty ~ skupina), `p.adjust.method` (korekce
+# více testů) | Provedeme pořadová párová porovnání s určenou korekcí p-hodnot. |
+# | `bartlett.test()` | `formula` (vztah hodnoty ~ skupina) | Testujeme shodu rozptylů; test je
+# citlivý na porušení normality. |
+# | `weighted.mean()` | `x`, `w` | Spočteme celkový průměr ze skupinových průměrů vážených rozsahy
+# výběrů. |
 
 # ## Doplňující úlohy
 #
@@ -403,85 +462,69 @@ colnames(kralici_s) <- c("hodnoty", "skupina")
 kralici_s <- na.omit(kralici_s)
 head(kralici_s)
 
+# Příklad 3: graficky zkontrolujeme rozdělení hmotností ve skupinách.
+# Body označené krabicovým grafem jsou kandidáti k prověření, ne automaticky chybné hodnoty.
 boxplot(kralici_s$hodnoty ~ kralici_s$skupina)
-# data obsahojí OP
 
-# Odstranění odlehlého pozorování
+# Vypíšeme hodnoty označené krabicovým grafem, ale bez doložené chyby je neodstraňujeme.
 pom <- boxplot(kralici_s$hodnoty ~ kralici_s$skupina, plot = FALSE)
 pom$out
 
-kralici_s$hodnoty_bez <- kralici_s$hodnoty
-kralici_s$hodnoty_bez[kralici_s$hodnoty_bez %in% pom$out] <- NA
+# Primární diagnostika i inference dále používají všechna původní pozorování.
+par(mfrow = c(1, 1))
+boxplot(kralici_s$hodnoty ~ kralici_s$skupina)
 
-# Krabicový graf
-boxplot(kralici_s$hodnoty_bez ~ kralici_s$skupina)
-
-library(dplyr)
-
+# Normalitu posoudíme v každém plemeni Shapirovým–Wilkovým testem a spolu s grafy.
+# P-hodnoty vypíšeme bez předem zapsaného závěru; rozhodnutí vychází z aktuálního výstupu.
 kralici_s %>%
   group_by(skupina) %>%
-  summarise(norm_pval = shapiro.test(hodnoty_bez)$p.value)
+  summarise(norm_pval = shapiro.test(hodnoty)$p.value)
 
-# Na hladině významnosti 0,05 nezamítáme předpoklad normality.
-
-# Informace potřebné pro nastavení zaokrouhlování
+# Pro všechna pozorování určíme rozsah a směrodatnou odchylku každého plemene.
 kralici_s %>%
   group_by(skupina) %>%
   summarize(
-    len = sum(!is.nan(hodnoty_bez)),
-    sd = sd(hodnoty_bez, na.rm = TRUE)
+    len = sum(!is.na(hodnoty)),
+    sd = sd(hodnoty, na.rm = TRUE)
   )
 
-# sd zaokrouhlujeme na 2 platné cifry
-# sd a míry polohy zaok. na setiny (sjednocení napříč druhy králíků)
-
-# Ověření shody rozptylů
+# Exploračně porovnáme skupinové rozptyly bez vyřazení označených hodnot.
 s2 <- kralici_s %>%
   group_by(skupina) %>%
-  summarize(var = sd(hodnoty_bez, na.rm = TRUE)^2)
+  summarize(var = sd(hodnoty, na.rm = TRUE)^2)
 s2
-
 max(s2$var) / min(s2$var)
-# Dle krabicového grafu a informace o poměru největšího a nejmenšího rozpt.
-# (blízký 2, avšak rozsah výběrů < 30) je těžší odhadnout, zda lze
-# předpokládat shodu rozptylů. Rozhodnout nám pomůže test.
 
-# Předpoklad normality nebyl zamítnut -> Bartlettův test
-bartlett.test(kralici_s$hodnoty_bez ~ kralici_s$skupina)
+# Při věrohodné normalitě testujeme shodu rozptylů Bartlettovým testem.
+# Aktuální p-hodnotu interpretujeme společně s grafy; nezamítnutí shodu rozptylů nedokazuje.
+bartlett.test(kralici_s$hodnoty ~ kralici_s$skupina)
 
-# Na hladině významnosti 0,05 nelze zamítnout předpoklad o shodě rozptylů
-# (Bartlettův test, x_OBS = 3,1, df = 2, p-hodnota viz výstup).
+# Diagnostika původních hodnot nepodporuje předpoklady klasické ANOVY.
+# Pro obecnou otázku rozdílu mezi plemeny použijeme Kruskalův–Wallisův test všech pozorování.
+# H0: rozdělení hmotností jsou ve všech plemenech shodná; HA: alespoň jedno se liší.
+vysledky <- kruskal.test(kralici_s$hodnoty ~ kralici_s$skupina)
+vysledky
+# Bez podobného tvaru skupin vykládáme výsledek jako rozdíl rozdělení, nikoli pouze mediánů.
 
-# Chceme srovnávat stř. hodnoty nezávislých výběrů z normálních
-# rozdělení se stejnými rozptyly -> ANOVA
-# příkaz aov() vyžaduje data ve standardním datovém formátu
+# Po zamítnutí globálního testu určíme rozdílné dvojice Dunnovým testem.
+# Bonferroniho korekce omezuje chybu I. druhu v rodině tří párových srovnání.
+rstatix::dunn_test(
+  kralici_s, hodnoty ~ skupina, p.adjust.method = "bonferroni"
+)
 
-vysledky <- aov(kralici_s$hodnoty_bez ~ kralici_s$skupina)
-summary(vysledky)
-
-# Na hladině významnosti 0,05 zamítáme hypotézu o shodě středních hodnot
-# (p-hodnota<<0,001, ANOVA) -> mnohonásobné porovnávání
-
-# post-hoc analýza
-TukeyHSD(vysledky)
-
-# počítání efektů
-library(dplyr)
-
-# celkový průměr
-prumer_vsech <- mean(kralici_s$hodnoty_bez, na.rm = TRUE)
+# Popíšeme všechna původní pozorování průměrem, mediánem a efektem průměru.
+# U silně nesymetrické skupiny je průměr citlivý na extrémní hodnotu, proto uvádíme i medián.
+prumer_vsech <- mean(kralici_s$hodnoty, na.rm = TRUE)
 prumer_vsech
 
-# průměry ve skupinách
 efekty <- kralici_s %>%
   group_by(skupina) %>%
-  summarize(mean_skup = mean(hodnoty_bez, na.rm = TRUE))
-
-# efekty
-efekty$efekt <- efekty$mean_skup - prumer_vsech
-
-# vypsat setřízené
-efekty %>% arrange(desc(efekt))
+  summarize(
+    mean_skup = mean(hodnoty, na.rm = TRUE),
+    median_skup = median(hodnoty, na.rm = TRUE)
+  )
+efekty$efekt_prumeru <- efekty$mean_skup - prumer_vsech
+efekty %>% arrange(desc(efekt_prumeru))
 
 # ### Příklad 4.
 # Soutěž o nejlepší jakost výrobků obeslali čtyři výrobci A, B, C, D celkem 66 výrobky. Porota
@@ -567,11 +610,14 @@ trombin_s %>%
 # Leveneův test je doplňková kontrola homogenity rozptylů.
 rstatix::levene_test(trombin_s, hodnoty ~ skupina)
 
-# Pořadí jsou ordinální data; porovnáváme jejich rozdělení mezi výrobci.
-kruskal.test(poradi ~ skupina, data = jakost_s)
+# Příklad 5: globálně porovnáme rozdělení trombinového času mezi třemi preparáty.
+# Kruskalův–Wallisův test používá původní hodnoty a testuje shodu skupinových rozdělení.
+test_trombin <- kruskal.test(hodnoty ~ skupina, data = trombin_s)
+test_trombin
 
-# Které dvojice výrobců se liší, posoudíme korigovanými párovými testy.
-jakost_s %>% rstatix::dunn_test(poradi ~ skupina, p.adjust.method = "bonferroni")
+# Příklad 5: podle p-hodnoty globálního testu rozhodneme, zda pokračovat párovými srovnáními.
+# Je-li globální H0 zamítnuta, následující buňka provede jedinou Dunnovu analýzu s korekcí.
+test_trombin$p.value
 
 trombin_s %>% rstatix::dunn_test(hodnoty ~ skupina, p.adjust.method = "bonferroni")
 
@@ -608,18 +654,18 @@ head(zlato)
 boxplot(zlato$hodnota ~ zlato$typ)
 # data neobsahují OP
 
-# Popis tvaru rozdělení a velikostí skupin; grafy posuzujeme věcně
-trombin_s %>%
-  group_by(skupina) %>%
+# Příklad 6: popíšeme tvar rozdělení a množství zlata vytěženého jednotlivými trpaslíky.
+# Souhrny počítáme z dat zlato podle proměnné typ; grafy a statistiky posuzujeme společně.
+zlato %>%
+  group_by(typ) %>%
   summarize(
-    n = n(), prumer = mean(hodnoty), median = median(hodnoty), sd = sd(hodnoty),
-    q1 = quantile(hodnoty, .25), q3 = quantile(hodnoty, .75), .groups = "drop"
+    n = n(), prumer = mean(hodnota), median = median(hodnota), sd = sd(hodnota),
+    q1 = quantile(hodnota, 0.25), q3 = quantile(hodnota, 0.75), .groups = "drop"
   )
 
-# Předpoklad normality nebyl zamítnut -> Bartlettův test
+# Příklad 6: doplňkově otestujeme shodu rozptylů množství zlata Bartlettovým testem.
+# Test předpokládá normalitu v každé skupině; samotný krabicový graf ji nepotvrzuje.
 bartlett.test(zlato$hodnota ~ zlato$typ)
-
-# Na hladině významnosti 0,05 nelze zamítnout předpoklad o shodě rozptylů
 
 # ANOVA
 vysledky <- aov(zlato$hodnota ~ zlato$typ)

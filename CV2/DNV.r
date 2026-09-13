@@ -44,6 +44,66 @@ graf_distribucni_funkce <- function(hodnoty, pravdepodobnosti) {
   )
 }
 
+# ## Výpočetní postup pro diskrétní veličinu
+#
+# Je-li zadána distribuční funkce s uspořádanými body skoku $x_1<\cdots<x_m$, získáme jednotlivé
+# hmotnosti jako velikosti skoků
+# $$
+# p(x_i)=F(x_i)-F(x_i^-).
+# $$
+# V konečné tabulce proto odečteme sousední hladiny pomocí `diff()` a ověříme nezápornost i součet
+# jedna. Opačným směrem vytváří `cumsum()` hodnoty distribuční funkce. Před `stepfun()` musejí být
+# hodnoty seřazené; při transformaci, která sloučí více původních hodnot do jednoho bodu, nejprve
+# sečteme jejich pravděpodobnosti.
+#
+# Pro transformaci $Y=g(X)$ ponecháme každé nové hodnotě součet hmotností všech jejích vzorů:
+# $$
+# P(Y=y)=\sum_{x_i:\,g(x_i)=y}p(x_i).
+# $$
+# To je důležité například pro druhou mocninu, která může sloučit $x$ a $-x$. Pro lineární
+# transformaci $Y=aX+b$ navíc platí
+# $$
+# E(Y)=aE(X)+b,\qquad D(Y)=a^2D(X),
+# $$
+# a modus získáme transformací modálních hodnot jen tehdy, když je zobrazení na nosiči prosté. V
+# obecném případě znovu porovnáme sloučené hmotnosti.
+#
+# U několika nezávislých jevů sestavíme hmotnosti součinem pravděpodobností jednotlivých výsledků a
+# sečteme alternativy vedoucí ke stejné hodnotě veličiny. Nezávislost musí být součástí modelu; ze
+# samotných okrajových pravděpodobností ji nelze odvodit.
+
+# ## Nové funkce R v tomto cvičení
+#
+# Přehled uvádí funkce použité nebo definované v tomto notebooku, které se neobjevily v žádném
+# předchozím cvičení. Více notebooků téhož týdne porovnáváme se stejnými předchozími týdny; lokální
+# pomocné funkce uvádíme při jejich nové definici.
+#
+# U společného řádku jsou uvedeny argumenty používané alespoň u jedné z funkcí. Znak `…` označuje
+# předávané hodnoty, sloupce či výrazy. Nejde o úplný seznam všech možností funkcí.
+#
+# | Funkce | Používané parametry | K čemu ji použijeme |
+# | --- | --- | --- |
+# | `cumsum()` | `x` | Vytvoříme kumulativní součty pravděpodobností pro distribuční funkci. |
+# | `diff()` | `x` | Spočteme rozdíly sousedních hodnot, například skoky distribuční funkce. |
+# | `max()` | `…` | Najdeme největší (`max`) nebo nejmenší (`min`) hodnotu. |
+# | `order()` | `…` | Získáme pořadí indexů pro společné seřazení hodnot a jejich pravděpodobností.
+# |
+# | `sort()` | `x` | Seřadíme hodnoty vektoru. |
+# | `unique()` | `x` | Vybereme různé hodnoty bez opakování. |
+# | `which.max()` | `x` | Najdeme index největší pravděpodobnosti, a tedy jeden modus. |
+# | `round()` | `x`, `digits` | Zaokrouhlíme až výsledný výstup na zadaný počet desetinných míst. |
+# | `seq_along()` | `along.with` | Vytvoříme bezpečnou posloupnost indexů podle objektu nebo
+# zadaného počtu. |
+# | `stepfun()` | `x`, `y` | Sestavíme schodovou funkci pro distribuční funkci diskrétní veličiny. |
+# | `graf_pravdepodobnosti()` | `hodnoty`, `pravdepodobnosti` | Naše pomocná funkce vykreslí hodnoty
+# diskrétní veličiny a jejich pravděpodobnosti. |
+# | `graf_distribucni_funkce()` | `hodnoty`, `pravdepodobnosti` | Naše pomocná funkce vykreslí
+# kumulativní pravděpodobnosti jako schodovou funkci. |
+# | `plot()` | `x`, `y`, `type`, `lwd`, `xlab`, `ylab`, `main` | Vykreslíme body, spojnicový graf,
+# schodovou funkci nebo objekt statistického modelu. |
+# | `points()` | `x`, `…`, `pch` | Doplníme do již vytvořeného grafu body, například hodnoty
+# pravděpodobností. |
+
 # ## Doplňující úlohy
 #
 # Úlohy vycházejí z materiálů Martiny Litschmannové ke cvičením. Přehled podkladů dostupných v kurzu
